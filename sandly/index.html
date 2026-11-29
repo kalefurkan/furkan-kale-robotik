@@ -162,9 +162,9 @@ function pour(px, py) {
 function line(a, b, x, y) { // hızlı sürüklemede boşluk kalmasın (duvar/silgi)
   const n = Math.ceil(Math.hypot(x - a, y - b) / 3); for (let k = 1; k <= n; k++) pour(a + (x - a) * k / n, b + (y - b) * k / n);
 }
-cv.addEventListener('pointerdown', e => { e.preventDefault(); if (!ptrs.size) snapshot(); ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY }); cv.setPointerCapture(e.pointerId); hideHint(); });
+cv.addEventListener('pointerdown', e => { if (e.pointerType === 'mouse' && e.button !== 0) return; e.preventDefault(); if (!ptrs.size) snapshot(); pour(e.clientX, e.clientY); ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY }); cv.setPointerCapture(e.pointerId); hideHint(); });
 cv.addEventListener('pointermove', e => { const p = ptrs.get(e.pointerId); if (!p) return; if (tool !== 'sand') line(p.x, p.y, e.clientX, e.clientY); p.x = e.clientX; p.y = e.clientY; });
-const up = e => ptrs.delete(e.pointerId); cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
+const up = e => ptrs.delete(e.pointerId); cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up); cv.addEventListener('lostpointercapture', up);
 
 /* ---------- döngü ---------- */
 function render() { for (let i = 0; i < type.length; i++) img32[i] = type[i] ? col[i] : 0; ctx.putImageData(img, 0, 0); }
