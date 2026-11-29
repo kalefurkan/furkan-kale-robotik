@@ -35,6 +35,7 @@ button:focus-visible{outline:3px solid #3A86FF;outline-offset:3px}
 #picker canvas{width:100%;height:100%;display:block}
 #picker .bar{z-index:11}
 .hint{position:fixed;left:50%;bottom:max(22px,env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--glass);backdrop-filter:blur(8px);padding:10px 18px;border-radius:999px;font-size:15px;font-weight:600;box-shadow:0 4px 14px -6px rgba(0,0,0,.3);pointer-events:none;transition:opacity .6s;white-space:nowrap}
+.app-credit{position:fixed;inset:auto max(10px,env(safe-area-inset-right)) max(4px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left));text-align:center;color:#312940;font-size:clamp(9px,2vw,11px);pointer-events:none}
 .toast{position:fixed;left:50%;top:84px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:8px 16px;border-radius:999px;font-size:14px;font-weight:600;z-index:20;transition:opacity .4s}
 @media (max-width:640px){.btn{width:46px;height:46px}.btn svg{width:22px;height:22px}#swatch{width:52px;height:52px}.back span{display:none}.bar{gap:7px;flex-wrap:wrap;row-gap:7px}.sp{flex-basis:100%;height:0;order:6}.size{display:flex;order:7;height:46px;width:104px;gap:6px;padding:0 9px}.size input{width:54px}.size i{width:6px;height:6px}.size i.b{width:13px;height:13px}#bSave{order:8}#bRainbow{order:9}#swatch{order:10}}
 @media (prefers-reduced-motion: reduce){*{transition:none!important}}
@@ -65,6 +66,7 @@ button:focus-visible{outline:3px solid #3A86FF;outline-offset:3px}
     <button id="pClose" class="btn" aria-label="Paleti kapat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
   </div>
 </div>
+<footer class="app-credit">Sandly, Furkan Kale tarafından geliştirilmiştir. © 2026 Furkan Kale. Tüm hakları saklıdır.</footer>
 <div class="hint" id="hint">Basılı tut, kum dökülsün</div>
 
 <script>
