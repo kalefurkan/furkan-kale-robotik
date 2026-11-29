@@ -120,11 +120,18 @@ function step() {
       let j = below + x;
       if (type[j] === EMPTY) { // serbest düşüş: tane her adımda birkaç hücre iner, akış dağınık görünür
         const maxd = 2 + ((Math.random() * 4) | 0); let d = 1;
-        while (d < maxd && y + d + 1 < H && type[j + W * d] === EMPTY) d++;
+        while (d < maxd && y + d < H && type[j + W * d] === EMPTY) d++;
         move(i, j + W * (d - 1)); continue; }
-      const d = Math.random() < .5 ? -1 : 1, x1 = x + d, x2 = x - d;
-      if (x1 >= 0 && x1 < W && type[below + x1] === EMPTY && type[row + x1] === EMPTY) { move(i, below + x1); continue; }
-      if (x2 >= 0 && x2 < W && type[below + x2] === EMPTY && type[row + x2] === EMPTY) { move(i, below + x2); }
+      const direction = Math.random() < .5 ? -1 : 1;
+      for (const offset of [direction, -direction]) {
+        const nextX = x + offset;
+        if (nextX < 0 || nextX >= W) continue;
+        // Kum taneleri birbirinin üzerinden kayabilir, çizilen duvarların içinden geçemez.
+        if (type[row + nextX] !== WALL && type[below + nextX] === EMPTY) {
+          move(i, below + nextX);
+          break;
+        }
+      }
     }
   }
 }
@@ -147,7 +154,7 @@ function pour(px, py) {
     const rr = tool === 'wall' ? Math.max(1, Math.round(r * .6)) : r + 2;
     for (let y = cy - rr; y <= cy + rr; y++) for (let x = cx - rr; x <= cx + rr; x++) {
       if (x < 0 || y < 0 || x >= W || y >= H || (x - cx) ** 2 + (y - cy) ** 2 > rr * rr) continue; const i = y * W + x;
-      if (tool === 'wall') { type[i] = WALL; const v = 70 + ((x * 7 + y * 13) % 9) * 3; col[i] = pack(v, v - 6, v - 14); }
+      if (tool === 'wall') { if (type[i] === SAND) rowCount[y]--; type[i] = WALL; const v = 70 + ((x * 7 + y * 13) % 9) * 3; col[i] = pack(v, v - 6, v - 14); }
       else { if (type[i] === SAND) rowCount[y]--; type[i] = EMPTY; col[i] = BG; }
     }
   }
