@@ -1,0 +1,222 @@
+{
+  "schemaVersion": 1,
+  "circuit": {
+    "schemaVersion": 1,
+    "components": [
+      {
+        "id": "pi",
+        "type": "raspberrypi",
+        "x": 90,
+        "y": 230,
+        "rotation": 0,
+        "props": {}
+      },
+      {
+        "id": "led1",
+        "type": "led",
+        "x": 75,
+        "y": 115,
+        "rotation": 0,
+        "props": {
+          "color": "#e84545"
+        }
+      },
+      {
+        "id": "r1",
+        "type": "resistor",
+        "x": 100,
+        "y": 65,
+        "rotation": 0,
+        "props": {
+          "ohms": 330
+        }
+      },
+      {
+        "id": "adc",
+        "type": "mcp3008",
+        "x": 205,
+        "y": 70,
+        "rotation": 0,
+        "props": {}
+      },
+      {
+        "id": "analog",
+        "type": "pot",
+        "x": 460,
+        "y": 80,
+        "rotation": 0,
+        "props": {}
+      }
+    ],
+    "wires": [
+      {
+        "id": "w1",
+        "color": "#e84545",
+        "from": {
+          "componentId": "pi",
+          "pinId": "P11"
+        },
+        "to": {
+          "componentId": "led1",
+          "pinId": "A"
+        }
+      },
+      {
+        "id": "w2",
+        "color": "#d4a545",
+        "from": {
+          "componentId": "led1",
+          "pinId": "K"
+        },
+        "to": {
+          "componentId": "r1",
+          "pinId": "A"
+        }
+      },
+      {
+        "id": "w3",
+        "color": "#6c7480",
+        "from": {
+          "componentId": "r1",
+          "pinId": "B"
+        },
+        "to": {
+          "componentId": "pi",
+          "pinId": "P6"
+        }
+      },
+      {
+        "id": "w4",
+        "color": "#5296e8",
+        "from": {
+          "componentId": "pi",
+          "pinId": "P1"
+        },
+        "to": {
+          "componentId": "adc",
+          "pinId": "VDD"
+        }
+      },
+      {
+        "id": "w5",
+        "color": "#5296e8",
+        "from": {
+          "componentId": "pi",
+          "pinId": "P17"
+        },
+        "to": {
+          "componentId": "adc",
+          "pinId": "VREF"
+        }
+      },
+      {
+        "id": "w6",
+        "color": "#5296e8",
+        "from": {
+          "componentId": "pi",
+          "pinId": "P20"
+        },
+        "to": {
+          "componentId": "adc",
+          "pinId": "AGND"
+        }
+      },
+      {
+        "id": "w7",
+        "color": "#5296e8",
+        "from": {
+          "componentId": "pi",
+          "pinId": "P25"
+        },
+        "to": {
+          "componentId": "adc",
+          "pinId": "DGND"
+        }
+      },
+      {
+        "id": "w8",
+        "color": "#5296e8",
+        "from": {
+          "componentId": "pi",
+          "pinId": "P23"
+        },
+        "to": {
+          "componentId": "adc",
+          "pinId": "CLK"
+        }
+      },
+      {
+        "id": "w9",
+        "color": "#5296e8",
+        "from": {
+          "componentId": "pi",
+          "pinId": "P21"
+        },
+        "to": {
+          "componentId": "adc",
+          "pinId": "DOUT"
+        }
+      },
+      {
+        "id": "w10",
+        "color": "#5296e8",
+        "from": {
+          "componentId": "pi",
+          "pinId": "P19"
+        },
+        "to": {
+          "componentId": "adc",
+          "pinId": "DIN"
+        }
+      },
+      {
+        "id": "w11",
+        "color": "#5296e8",
+        "from": {
+          "componentId": "pi",
+          "pinId": "P24"
+        },
+        "to": {
+          "componentId": "adc",
+          "pinId": "CS"
+        }
+      },
+      {
+        "id": "w12",
+        "color": "#e84545",
+        "from": {
+          "componentId": "pi",
+          "pinId": "P1"
+        },
+        "to": {
+          "componentId": "analog",
+          "pinId": "A"
+        }
+      },
+      {
+        "id": "w13",
+        "color": "#d4a545",
+        "from": {
+          "componentId": "analog",
+          "pinId": "W"
+        },
+        "to": {
+          "componentId": "adc",
+          "pinId": "CH0"
+        }
+      },
+      {
+        "id": "w14",
+        "color": "#6c7480",
+        "from": {
+          "componentId": "analog",
+          "pinId": "B"
+        },
+        "to": {
+          "componentId": "pi",
+          "pinId": "P30"
+        }
+      }
+    ]
+  }
+}

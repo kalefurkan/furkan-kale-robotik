@@ -1,0 +1,246 @@
+{
+  "schemaVersion": 1,
+  "circuit": {
+    "schemaVersion": 1,
+    "components": [
+      {
+        "id": "pi",
+        "type": "raspberrypi",
+        "x": 90,
+        "y": 230,
+        "rotation": 0,
+        "props": {}
+      },
+      {
+        "id": "shift",
+        "type": "ahct125",
+        "x": 220,
+        "y": 95,
+        "rotation": 0,
+        "props": {}
+      },
+      {
+        "id": "matrix",
+        "type": "max7219matrix",
+        "x": 462,
+        "y": 110,
+        "rotation": 0,
+        "props": {}
+      },
+      {
+        "id": "bypass",
+        "type": "capacitor",
+        "x": 390,
+        "y": 185,
+        "rotation": 0,
+        "props": {}
+      }
+    ],
+    "wires": [
+      {
+        "id": "w1",
+        "color": "#5296e8",
+        "from": {
+          "componentId": "pi",
+          "pinId": "P19"
+        },
+        "to": {
+          "componentId": "shift",
+          "pinId": "A1"
+        }
+      },
+      {
+        "id": "w2",
+        "color": "#d4a545",
+        "from": {
+          "componentId": "shift",
+          "pinId": "Y1"
+        },
+        "to": {
+          "componentId": "matrix",
+          "pinId": "DIN"
+        }
+      },
+      {
+        "id": "w3",
+        "color": "#6c7480",
+        "from": {
+          "componentId": "pi",
+          "pinId": "P9"
+        },
+        "to": {
+          "componentId": "shift",
+          "pinId": "OE1"
+        }
+      },
+      {
+        "id": "w4",
+        "color": "#5296e8",
+        "from": {
+          "componentId": "pi",
+          "pinId": "P24"
+        },
+        "to": {
+          "componentId": "shift",
+          "pinId": "A2"
+        }
+      },
+      {
+        "id": "w5",
+        "color": "#d4a545",
+        "from": {
+          "componentId": "shift",
+          "pinId": "Y2"
+        },
+        "to": {
+          "componentId": "matrix",
+          "pinId": "CS"
+        }
+      },
+      {
+        "id": "w6",
+        "color": "#6c7480",
+        "from": {
+          "componentId": "pi",
+          "pinId": "P9"
+        },
+        "to": {
+          "componentId": "shift",
+          "pinId": "OE2"
+        }
+      },
+      {
+        "id": "w7",
+        "color": "#5296e8",
+        "from": {
+          "componentId": "pi",
+          "pinId": "P23"
+        },
+        "to": {
+          "componentId": "shift",
+          "pinId": "A3"
+        }
+      },
+      {
+        "id": "w8",
+        "color": "#d4a545",
+        "from": {
+          "componentId": "shift",
+          "pinId": "Y3"
+        },
+        "to": {
+          "componentId": "matrix",
+          "pinId": "CLK"
+        }
+      },
+      {
+        "id": "w9",
+        "color": "#6c7480",
+        "from": {
+          "componentId": "pi",
+          "pinId": "P9"
+        },
+        "to": {
+          "componentId": "shift",
+          "pinId": "OE3"
+        }
+      },
+      {
+        "id": "w10",
+        "color": "#e84545",
+        "from": {
+          "componentId": "pi",
+          "pinId": "P2"
+        },
+        "to": {
+          "componentId": "shift",
+          "pinId": "VCC"
+        }
+      },
+      {
+        "id": "w11",
+        "color": "#e84545",
+        "from": {
+          "componentId": "pi",
+          "pinId": "P4"
+        },
+        "to": {
+          "componentId": "matrix",
+          "pinId": "VCC"
+        }
+      },
+      {
+        "id": "w12",
+        "color": "#6c7480",
+        "from": {
+          "componentId": "pi",
+          "pinId": "P14"
+        },
+        "to": {
+          "componentId": "shift",
+          "pinId": "GND"
+        }
+      },
+      {
+        "id": "w13",
+        "color": "#6c7480",
+        "from": {
+          "componentId": "pi",
+          "pinId": "P20"
+        },
+        "to": {
+          "componentId": "matrix",
+          "pinId": "GND"
+        }
+      },
+      {
+        "id": "w14",
+        "color": "#e84545",
+        "from": {
+          "componentId": "shift",
+          "pinId": "VCC"
+        },
+        "to": {
+          "componentId": "shift",
+          "pinId": "OE4"
+        }
+      },
+      {
+        "id": "w15",
+        "color": "#6c7480",
+        "from": {
+          "componentId": "shift",
+          "pinId": "GND"
+        },
+        "to": {
+          "componentId": "shift",
+          "pinId": "A4"
+        }
+      },
+      {
+        "id": "w16",
+        "color": "#e84545",
+        "from": {
+          "componentId": "shift",
+          "pinId": "VCC"
+        },
+        "to": {
+          "componentId": "bypass",
+          "pinId": "A"
+        }
+      },
+      {
+        "id": "w17",
+        "color": "#6c7480",
+        "from": {
+          "componentId": "shift",
+          "pinId": "GND"
+        },
+        "to": {
+          "componentId": "bypass",
+          "pinId": "B"
+        }
+      }
+    ]
+  }
+}

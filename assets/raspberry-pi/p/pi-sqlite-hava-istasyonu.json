@@ -1,0 +1,49 @@
+{
+  "parts": [
+    "Raspberry Pi 4 veya 5 ve USB-C güç kaynağı",
+    "1 × DS18B20",
+    "1 × 4,7 kΩ çekme direnci",
+    "5 × ek bağlantı kablosu"
+  ],
+  "wiring": [
+    [
+      "Fiziksel pin 1 · 3,3 V",
+      "4,7 kΩ uç A"
+    ],
+    [
+      "4,7 kΩ uç B",
+      "Fiziksel pin 7 · BCM GPIO4"
+    ],
+    [
+      "Fiziksel pin 1 · 3,3 V",
+      "DS18B20 1 VDD"
+    ],
+    [
+      "Fiziksel pin 7 · BCM GPIO4",
+      "DS18B20 1 DQ"
+    ],
+    [
+      "Fiziksel pin 20 · GND",
+      "DS18B20 1 GND"
+    ]
+  ],
+  "img": "assets/raspberry-pi/pi-sqlite-hava-istasyonu.png",
+  "steps": [
+    "Enerjiyi kes. Bağlantıları tablodaki fiziksel pin numaralarına göre kur.",
+    "Raspberry Pi OS'de gpiozero yoksa sudo apt install python3-gpiozero komutuyla kur.",
+    "sudo raspi-config ile 1-Wire arabirimini etkinleştir ve yeniden başlat.",
+    "Kodu proje.py olarak kaydet, python3 proje.py ile çalıştır. Durdurmak için Ctrl+C kullan.",
+    "Program yeniden başlatıldığında aynı SQLite dosyasındaki önceki ölçümleri de kullanır."
+  ],
+  "code": "from pathlib import Path\nfrom datetime import datetime, timezone\nfrom time import sleep\n\nsensors = sorted(Path('/sys/bus/w1/devices').glob('28-*'))\nif len(sensors) != 1:\n    raise SystemExit('Bir DS18B20 bağla.')\n\ndef read_temperature():\n    lines = (sensors[0] / 'w1_slave').read_text().splitlines()\n    if len(lines) != 2 or not lines[0].endswith('YES') or 't=' not in lines[1]:\n        raise ValueError('Sensör verisi doğrulanamadı.')\n    return int(lines[1].split('t=', 1)[1]) / 1000\n\nfrom contextlib import closing\nimport sqlite3\nfrom time import time\n\nwith closing(sqlite3.connect('istasyon.db')) as db:\n    db.execute('CREATE TABLE IF NOT EXISTS readings (epoch REAL NOT NULL, celsius REAL NOT NULL)')\n    db.execute('CREATE INDEX IF NOT EXISTS readings_epoch ON readings(epoch)')\n    while True:\n        try:\n            value = read_temperature()\n        except (OSError, ValueError) as error:\n            print(error)\n            sleep(30)\n            continue\n        now = time()\n        with db:\n            db.execute('INSERT INTO readings VALUES (?, ?)', (now, value))\n        count, mean = db.execute(\n            'SELECT COUNT(*), AVG(celsius) FROM readings WHERE epoch BETWEEN ? AND ?',\n            (now - 3600, now),\n        ).fetchone()\n        print(f'Son bir saat: {count} ölçüm · ortalama {mean:.2f} °C')\n        sleep(30)\n",
+  "notes": [
+    [
+      "BCM numaralandırma",
+      "LED() çağrısındaki sayılar BCM numaralarıdır. Kabloları fiziksel pin numarasına göre tak."
+    ],
+    [
+      "Beklenen sonuç",
+      "Program yeniden başlatıldığında aynı SQLite dosyasındaki önceki ölçümleri de kullanır."
+    ]
+  ]
+}

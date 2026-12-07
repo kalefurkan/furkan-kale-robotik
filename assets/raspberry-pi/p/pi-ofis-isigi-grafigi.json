@@ -1,0 +1,77 @@
+{
+  "parts": [
+    "Raspberry Pi 4 veya 5 ve USB-C güç kaynağı",
+    "1 × MCP3008 DIP-16",
+    "1 × LDR",
+    "1 × 10 kΩ direnç (gerilim bölücü)"
+  ],
+  "wiring": [
+    [
+      "Fiziksel pin 1 · 3,3 V",
+      "MCP3008 VDD (16)"
+    ],
+    [
+      "Fiziksel pin 17 · 3,3 V",
+      "MCP3008 VREF (15)"
+    ],
+    [
+      "Fiziksel pin 20 · GND",
+      "MCP3008 AGND (14)"
+    ],
+    [
+      "Fiziksel pin 25 · GND",
+      "MCP3008 DGND (9)"
+    ],
+    [
+      "Fiziksel pin 23 · BCM GPIO11 · SCLK",
+      "MCP3008 CLK (13)"
+    ],
+    [
+      "Fiziksel pin 21 · BCM GPIO9 · MISO",
+      "MCP3008 DOUT (12)"
+    ],
+    [
+      "Fiziksel pin 19 · BCM GPIO10 · MOSI",
+      "MCP3008 DIN (11)"
+    ],
+    [
+      "Fiziksel pin 24 · BCM GPIO8 · CE0",
+      "MCP3008 CS (10)"
+    ],
+    [
+      "Fiziksel pin 1 · 3,3 V",
+      "Sensör uç A"
+    ],
+    [
+      "Sensör uç B",
+      "MCP3008 CH0 (1) ve 10 kΩ direnç uç A"
+    ],
+    [
+      "10 kΩ direnç uç B",
+      "Fiziksel pin 30 · GND"
+    ]
+  ],
+  "img": "assets/raspberry-pi/pi-ofis-isigi-grafigi.png",
+  "steps": [
+    "Enerjiyi kes. Bağlantıları tablodaki fiziksel pin numaralarına göre kur.",
+    "Raspberry Pi OS'de gpiozero yoksa sudo apt install python3-gpiozero komutuyla kur.",
+    "Raspberry Pi yapılandırmasından SPI arabirimini etkinleştir. MCP3008'i 3,3 V ile besle.",
+    "Kodu proje.py olarak kaydet, python3 proje.py ile çalıştır. Durdurmak için Ctrl+C kullan.",
+    "isik.svg dosyasını tarayıcıda aç. Eğri kaydedilen saatlerin ortalamasını gösterir. Deneme için beklemeyi kısaltabilirsin."
+  ],
+  "code": "import csv\nfrom collections import defaultdict\nfrom datetime import datetime\nfrom pathlib import Path\nfrom statistics import mean\nfrom time import sleep\nfrom gpiozero import MCP3008\n\npath = Path('isik.csv')\nwith MCP3008(channel=0) as adc:\n    while True:\n        now = datetime.now().astimezone().isoformat(timespec='seconds')\n        with path.open('a', newline='', encoding='utf-8') as file:\n            csv.writer(file).writerow((now, adc.value))\n        hours = defaultdict(list)\n        with path.open(newline='', encoding='utf-8') as file:\n            for stamp, sample in csv.reader(file):\n                hours[stamp[:13]].append(float(sample))\n        values = [mean(hours[key]) for key in sorted(hours)[-24:]]\n        points = ' '.join(f'{20 + i * 20},{130 - val * 100:.1f}' for i, val in enumerate(values))\n        Path('isik.svg').write_text(\n            '<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 520 150\">'\n            '<rect width=\"520\" height=\"150\" fill=\"white\"/>'\n            '<text x=\"20\" y=\"20\" font-size=\"13\">Son 24 kayitli saat · bagil isik</text>'\n            '<path d=\"M20 30V130H500\" fill=\"none\" stroke=\"#aaa\"/>'\n            f'<polyline points=\"{points}\" fill=\"none\" stroke=\"#17644f\" stroke-width=\"3\"/></svg>',\n            encoding='utf-8',\n        )\n        sleep(60)\n",
+  "notes": [
+    [
+      "BCM numaralandırma",
+      "LED() çağrısındaki sayılar BCM numaralarıdır. Kabloları fiziksel pin numarasına göre tak."
+    ],
+    [
+      "Beklenen sonuç",
+      "isik.svg dosyasını tarayıcıda aç. Eğri kaydedilen saatlerin ortalamasını gösterir. Deneme için beklemeyi kısaltabilirsin."
+    ],
+    [
+      "SPI",
+      "Varsayılan SPI0 CE0 kullanılır. MCP3008 pin numaraları DIP-16 kılıfı esas alır."
+    ]
+  ]
+}

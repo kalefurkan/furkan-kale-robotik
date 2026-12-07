@@ -1,0 +1,188 @@
+{
+  "schemaVersion": 1,
+  "circuit": {
+    "schemaVersion": 1,
+    "components": [
+      {
+        "id": "pi",
+        "type": "raspberrypi",
+        "x": 90,
+        "y": 230,
+        "rotation": 0,
+        "props": {}
+      },
+      {
+        "id": "adc",
+        "type": "mcp3008",
+        "x": 205,
+        "y": 70,
+        "rotation": 0,
+        "props": {}
+      },
+      {
+        "id": "analog",
+        "type": "ldr",
+        "x": 460,
+        "y": 80,
+        "rotation": 0,
+        "props": {}
+      },
+      {
+        "id": "divider",
+        "type": "resistor",
+        "x": 460,
+        "y": 145,
+        "rotation": 0,
+        "props": {
+          "ohms": 10000
+        }
+      }
+    ],
+    "wires": [
+      {
+        "id": "w1",
+        "color": "#5296e8",
+        "from": {
+          "componentId": "pi",
+          "pinId": "P1"
+        },
+        "to": {
+          "componentId": "adc",
+          "pinId": "VDD"
+        }
+      },
+      {
+        "id": "w2",
+        "color": "#5296e8",
+        "from": {
+          "componentId": "pi",
+          "pinId": "P17"
+        },
+        "to": {
+          "componentId": "adc",
+          "pinId": "VREF"
+        }
+      },
+      {
+        "id": "w3",
+        "color": "#5296e8",
+        "from": {
+          "componentId": "pi",
+          "pinId": "P20"
+        },
+        "to": {
+          "componentId": "adc",
+          "pinId": "AGND"
+        }
+      },
+      {
+        "id": "w4",
+        "color": "#5296e8",
+        "from": {
+          "componentId": "pi",
+          "pinId": "P25"
+        },
+        "to": {
+          "componentId": "adc",
+          "pinId": "DGND"
+        }
+      },
+      {
+        "id": "w5",
+        "color": "#5296e8",
+        "from": {
+          "componentId": "pi",
+          "pinId": "P23"
+        },
+        "to": {
+          "componentId": "adc",
+          "pinId": "CLK"
+        }
+      },
+      {
+        "id": "w6",
+        "color": "#5296e8",
+        "from": {
+          "componentId": "pi",
+          "pinId": "P21"
+        },
+        "to": {
+          "componentId": "adc",
+          "pinId": "DOUT"
+        }
+      },
+      {
+        "id": "w7",
+        "color": "#5296e8",
+        "from": {
+          "componentId": "pi",
+          "pinId": "P19"
+        },
+        "to": {
+          "componentId": "adc",
+          "pinId": "DIN"
+        }
+      },
+      {
+        "id": "w8",
+        "color": "#5296e8",
+        "from": {
+          "componentId": "pi",
+          "pinId": "P24"
+        },
+        "to": {
+          "componentId": "adc",
+          "pinId": "CS"
+        }
+      },
+      {
+        "id": "w9",
+        "color": "#e84545",
+        "from": {
+          "componentId": "pi",
+          "pinId": "P1"
+        },
+        "to": {
+          "componentId": "analog",
+          "pinId": "A"
+        }
+      },
+      {
+        "id": "w10",
+        "color": "#d4a545",
+        "from": {
+          "componentId": "analog",
+          "pinId": "B"
+        },
+        "to": {
+          "componentId": "adc",
+          "pinId": "CH0"
+        }
+      },
+      {
+        "id": "w11",
+        "color": "#d4a545",
+        "from": {
+          "componentId": "analog",
+          "pinId": "B"
+        },
+        "to": {
+          "componentId": "divider",
+          "pinId": "A"
+        }
+      },
+      {
+        "id": "w12",
+        "color": "#6c7480",
+        "from": {
+          "componentId": "divider",
+          "pinId": "B"
+        },
+        "to": {
+          "componentId": "pi",
+          "pinId": "P30"
+        }
+      }
+    ]
+  }
+}

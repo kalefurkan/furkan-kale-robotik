@@ -170,7 +170,27 @@ const up = e => ptrs.delete(e.pointerId); cv.addEventListener('pointerup', up); 
 
 /* ---------- döngü ---------- */
 function render() { for (let i = 0; i < type.length; i++) img32[i] = type[i] ? col[i] : 0; ctx.putImageData(img, 0, 0); }
-function frame() { ptrs.forEach(p => pour(p.x, p.y)); const n = Math.max(2, Math.round(4 / CS)); for (let k = 0; k < n; k++) step(); render(); requestAnimationFrame(frame); }
+const tickMs = 1000 / 60;
+let lastFrame = null, elapsed = 0;
+document.addEventListener('visibilitychange', () => {
+  lastFrame = null;
+  elapsed = 0;
+  if (document.hidden) ptrs.clear();
+});
+function frame(now) {
+  elapsed += lastFrame === null ? tickMs : Math.min(now - lastFrame, 4 * tickMs);
+  lastFrame = now;
+  const steps = Math.max(2, Math.round(4 / CS));
+  let changed = false;
+  while (elapsed >= tickMs) {
+    ptrs.forEach(p => pour(p.x, p.y));
+    for (let k = 0; k < steps; k++) step();
+    elapsed -= tickMs;
+    changed = true;
+  }
+  if (changed) render();
+  requestAnimationFrame(frame);
+}
 
 /* ---------- araçlar ---------- */
 const $ = id => document.getElementById(id);

@@ -1,0 +1,44 @@
+{
+  "parts": [
+    "Raspberry Pi 4 veya 5 ve USB-C güç kaynağı",
+    "1 × LED (kırmızı)",
+    "1 × 330 Ω direnç",
+    "3 × bağlantı kablosu"
+  ],
+  "wiring": [
+    [
+      "Fiziksel pin 11 · BCM GPIO17",
+      "LED 1 anot (+)"
+    ],
+    [
+      "LED 1 katot (−)",
+      "330 Ω direnç 1, uç A"
+    ],
+    [
+      "Direnç 1, uç B",
+      "Fiziksel pin 6 · GND"
+    ]
+  ],
+  "img": "assets/raspberry-pi/pi-sos.png",
+  "steps": [
+    "Enerjiyi kes. Bağlantıları tablodaki fiziksel pin numaralarına göre kur.",
+    "Raspberry Pi OS'de gpiozero yoksa sudo apt install python3-gpiozero komutuyla kur.",
+    "Kodu proje.py olarak kaydet, python3 proje.py ile çalıştır. Durdurmak için Ctrl+C kullan.",
+    "Üç kısa, üç uzun ve üç kısa darbe görürsün. Sözcükler arasında daha uzun bir ara vardır."
+  ],
+  "code": "from gpiozero import LED\nfrom time import sleep\n\nUNIT = 0.2\nwith LED(17) as led:\n    while True:\n        for letter in ('...', '---', '...'):\n            for i, symbol in enumerate(letter):\n                led.on()\n                sleep(UNIT * (3 if symbol == '-' else 1))\n                led.off()\n                if i < len(letter) - 1:\n                    sleep(UNIT)\n            sleep(3 * UNIT)\n        sleep(4 * UNIT)\n",
+  "notes": [
+    [
+      "BCM numaralandırma",
+      "LED() çağrısındaki sayılar BCM numaralarıdır. Kabloları fiziksel pin numarasına göre tak."
+    ],
+    [
+      "Akım sınırı",
+      "Her LED'in seri direnci kendi hattında kalmalıdır."
+    ],
+    [
+      "Beklenen sonuç",
+      "Üç kısa, üç uzun ve üç kısa darbe görürsün. Sözcükler arasında daha uzun bir ara vardır."
+    ]
+  ]
+}

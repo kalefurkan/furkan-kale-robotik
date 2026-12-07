@@ -1,0 +1,101 @@
+{
+  "parts": [
+    "Raspberry Pi 4 veya 5 ve USB-C güç kaynağı",
+    "1 × MAX7219 8×8 LED matris modülü",
+    "1 × 74AHCT125 DIP-14",
+    "1 × 100 nF bypass kondansatörü",
+    "17 × bağlantı kablosu"
+  ],
+  "wiring": [
+    [
+      "Pi fiziksel pin 19",
+      "74AHCT125 A1"
+    ],
+    [
+      "74AHCT125 Y1",
+      "MAX7219 DIN"
+    ],
+    [
+      "Pi fiziksel pin 9",
+      "74AHCT125 OE1"
+    ],
+    [
+      "Pi fiziksel pin 24",
+      "74AHCT125 A2"
+    ],
+    [
+      "74AHCT125 Y2",
+      "MAX7219 CS"
+    ],
+    [
+      "Pi fiziksel pin 9",
+      "74AHCT125 OE2"
+    ],
+    [
+      "Pi fiziksel pin 23",
+      "74AHCT125 A3"
+    ],
+    [
+      "74AHCT125 Y3",
+      "MAX7219 CLK"
+    ],
+    [
+      "Pi fiziksel pin 9",
+      "74AHCT125 OE3"
+    ],
+    [
+      "Pi fiziksel pin 2",
+      "74AHCT125 VCC"
+    ],
+    [
+      "Pi fiziksel pin 4",
+      "MAX7219 VCC"
+    ],
+    [
+      "Pi fiziksel pin 14",
+      "74AHCT125 GND"
+    ],
+    [
+      "Pi fiziksel pin 20",
+      "MAX7219 GND"
+    ],
+    [
+      "74AHCT125 VCC",
+      "74AHCT125 OE4"
+    ],
+    [
+      "74AHCT125 GND",
+      "74AHCT125 A4"
+    ],
+    [
+      "74AHCT125 VCC",
+      "100 nF kondansatör A"
+    ],
+    [
+      "74AHCT125 GND",
+      "100 nF kondansatör B"
+    ]
+  ],
+  "img": "assets/raspberry-pi/pi-kaydirilan-yazi.png",
+  "steps": [
+    "Enerjiyi kes. Bağlantıları tablodaki fiziksel pin numaralarına göre kur.",
+    "Raspberry Pi OS'de gpiozero yoksa sudo apt install python3-gpiozero komutuyla kur.",
+    "SPI arabirimini etkinleştir. SPI0 için pin 19 MOSI, pin 23 SCLK ve pin 24 CE0 kullanılır.",
+    "74AHCT125 tamponunu 5 V ile besle. Pi çıkışları A tarafına gider; 5 V Y uçları yalnızca matrise gider.",
+    "100 nF kondansatörü 74AHCT125 besleme uçlarının yakınına tak. Matris modülü kendi bypass kondansatörlerini içermelidir.",
+    "Python sanal ortamında python -m pip install luma.led_matrix komutuyla sürücüyü kur.",
+    "Kodu proje.py olarak kaydet, python3 proje.py ile çalıştır. Durdurmak için Ctrl+C kullan.",
+    "MERHABA PI yazısı sağdan sola kayar. Varsa modüldeki giriş (IN) tarafını kullan ve ters görüntüde cihaz yönünü yazılımdan değiştir."
+  ],
+  "code": "from time import sleep\nfrom luma.core.interface.serial import spi, noop\nfrom luma.core.legacy import text\nfrom luma.core.legacy.font import CP437_FONT\nfrom luma.core.render import canvas\nfrom luma.led_matrix.device import max7219\n\nmessage = 'MERHABA PI'\ndevice = max7219(spi(port=0, device=0, gpio=noop()), cascaded=1)\ndevice.contrast(12)\ntry:\n    while True:\n        for x in range(device.width, -8 * len(message), -1):\n            with canvas(device) as draw:\n                text(draw, (x, 0), message, fill='white', font=CP437_FONT)\n            sleep(0.09)\nfinally:\n    device.clear()\n",
+  "notes": [
+    [
+      "BCM numaralandırma",
+      "LED() çağrısındaki sayılar BCM numaralarıdır. Kabloları fiziksel pin numarasına göre tak."
+    ],
+    [
+      "Beklenen sonuç",
+      "MERHABA PI yazısı sağdan sola kayar. Varsa modüldeki giriş (IN) tarafını kullan ve ters görüntüde cihaz yönünü yazılımdan değiştir."
+    ]
+  ]
+}

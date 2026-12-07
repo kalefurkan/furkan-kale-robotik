@@ -1,0 +1,115 @@
+{
+  "parts": [
+    "Raspberry Pi 4 veya 5 ve USB-C güç kaynağı",
+    "1 × MCP3008 DIP-16",
+    "1 × 3,3 V ile çalışan pasif analog joystick",
+    "1 × 3,3 V sinyalle uyumlu mikro servo",
+    "1 × regüle 5 V servo beslemesi",
+    "4 × bağlantı kablosu",
+    "1 × ikinci 3,3 V sinyalle uyumlu mikro servo",
+    "3 × bağlantı kablosu"
+  ],
+  "wiring": [
+    [
+      "Fiziksel pin 1 · 3,3 V",
+      "MCP3008 VDD (16)"
+    ],
+    [
+      "Fiziksel pin 17 · 3,3 V",
+      "MCP3008 VREF (15)"
+    ],
+    [
+      "Fiziksel pin 20 · GND",
+      "MCP3008 AGND (14)"
+    ],
+    [
+      "Fiziksel pin 25 · GND",
+      "MCP3008 DGND (9)"
+    ],
+    [
+      "Fiziksel pin 23 · BCM GPIO11 · SCLK",
+      "MCP3008 CLK (13)"
+    ],
+    [
+      "Fiziksel pin 21 · BCM GPIO9 · MISO",
+      "MCP3008 DOUT (12)"
+    ],
+    [
+      "Fiziksel pin 19 · BCM GPIO10 · MOSI",
+      "MCP3008 DIN (11)"
+    ],
+    [
+      "Fiziksel pin 24 · BCM GPIO8 · CE0",
+      "MCP3008 CS (10)"
+    ],
+    [
+      "Fiziksel pin 1 · 3,3 V",
+      "Joystick VCC"
+    ],
+    [
+      "Fiziksel pin 30 · GND",
+      "Joystick GND"
+    ],
+    [
+      "Joystick VRX",
+      "MCP3008 CH0 (1)"
+    ],
+    [
+      "Joystick VRY",
+      "MCP3008 CH1 (2)"
+    ],
+    [
+      "Fiziksel pin 32 · BCM GPIO12",
+      "Servo SIG"
+    ],
+    [
+      "Harici 5 V +",
+      "Servo VCC"
+    ],
+    [
+      "Harici besleme −",
+      "Servo GND"
+    ],
+    [
+      "Harici besleme −",
+      "Fiziksel pin 34 · GND"
+    ],
+    [
+      "Fiziksel pin 33 · BCM GPIO13",
+      "İkinci servo SIG"
+    ],
+    [
+      "Harici 5 V +",
+      "İkinci servo VCC"
+    ],
+    [
+      "Harici besleme −",
+      "İkinci servo GND"
+    ]
+  ],
+  "img": "assets/raspberry-pi/pi-kamera-sehpasi.png",
+  "steps": [
+    "Enerjiyi kes. Bağlantıları tablodaki fiziksel pin numaralarına göre kur.",
+    "Raspberry Pi OS'de gpiozero yoksa sudo apt install python3-gpiozero komutuyla kur.",
+    "Raspberry Pi yapılandırmasından SPI arabirimini etkinleştir. MCP3008'i 3,3 V ile besle.",
+    "Joysticki çizimdeki +5V etiketine rağmen 3,3 V ile besle.",
+    "İki servo için kalkış akımını karşılayan harici 5 V kaynak kullan. Pi ile ortak GND kur.",
+    "Kodu proje.py olarak kaydet, python3 proje.py ile çalıştır. Durdurmak için Ctrl+C kullan.",
+    "Joystick ortadayken başlat. Önce yüksüz dene. Servo sınırlarını sehpa hareketine göre küçült."
+  ],
+  "code": "from time import sleep\nfrom gpiozero import MCP3008, AngularServo\n\ndef speed(delta):\n    return 2 * delta if abs(delta) > 0.07 else 0\n\nwith MCP3008(channel=0) as x, MCP3008(channel=1) as y, AngularServo(\n    12, min_angle=-40, max_angle=40\n) as pan, AngularServo(13, min_angle=-30, max_angle=30) as tilt:\n    zero_x, zero_y = x.value, y.value\n    a = b = 0.0\n    while True:\n        a = min(40, max(-40, a + speed(x.value - zero_x)))\n        b = min(30, max(-30, b + speed(y.value - zero_y)))\n        pan.angle, tilt.angle = a, b\n        sleep(0.03)\n",
+  "notes": [
+    [
+      "BCM numaralandırma",
+      "LED() çağrısındaki sayılar BCM numaralarıdır. Kabloları fiziksel pin numarasına göre tak."
+    ],
+    [
+      "Beklenen sonuç",
+      "Joystick ortadayken başlat. Önce yüksüz dene. Servo sınırlarını sehpa hareketine göre küçült."
+    ],
+    [
+      "SPI",
+      "Varsayılan SPI0 CE0 kullanılır. MCP3008 pin numaraları DIP-16 kılıfı esas alır."
+    ]
+  ]
+}

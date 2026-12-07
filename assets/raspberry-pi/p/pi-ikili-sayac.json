@@ -1,0 +1,80 @@
+{
+  "parts": [
+    "Raspberry Pi 4 veya 5 ve USB-C güç kaynağı",
+    "4 × LED (kırmızı, sarı, yeşil, mavi)",
+    "4 × 330 Ω direnç",
+    "12 × bağlantı kablosu"
+  ],
+  "wiring": [
+    [
+      "Fiziksel pin 11 · BCM GPIO17",
+      "LED 1 anot (+)"
+    ],
+    [
+      "LED 1 katot (−)",
+      "330 Ω direnç 1, uç A"
+    ],
+    [
+      "Direnç 1, uç B",
+      "Fiziksel pin 6 · GND"
+    ],
+    [
+      "Fiziksel pin 13 · BCM GPIO27",
+      "LED 2 anot (+)"
+    ],
+    [
+      "LED 2 katot (−)",
+      "330 Ω direnç 2, uç A"
+    ],
+    [
+      "Direnç 2, uç B",
+      "Fiziksel pin 9 · GND"
+    ],
+    [
+      "Fiziksel pin 15 · BCM GPIO22",
+      "LED 3 anot (+)"
+    ],
+    [
+      "LED 3 katot (−)",
+      "330 Ω direnç 3, uç A"
+    ],
+    [
+      "Direnç 3, uç B",
+      "Fiziksel pin 14 · GND"
+    ],
+    [
+      "Fiziksel pin 18 · BCM GPIO24",
+      "LED 4 anot (+)"
+    ],
+    [
+      "LED 4 katot (−)",
+      "330 Ω direnç 4, uç A"
+    ],
+    [
+      "Direnç 4, uç B",
+      "Fiziksel pin 25 · GND"
+    ]
+  ],
+  "img": "assets/raspberry-pi/pi-ikili-sayac.png",
+  "steps": [
+    "Enerjiyi kes. Bağlantıları tablodaki fiziksel pin numaralarına göre kur.",
+    "Raspberry Pi OS'de gpiozero yoksa sudo apt install python3-gpiozero komutuyla kur.",
+    "Kodu proje.py olarak kaydet, python3 proje.py ile çalıştır. Durdurmak için Ctrl+C kullan.",
+    "Dört LED 0 ile 15 arasındaki sayıları gösterir. GPIO17 en düşük değerli bittir."
+  ],
+  "code": "from contextlib import ExitStack\nfrom time import sleep\nfrom gpiozero import LED\n\nwith ExitStack() as stack:\n    lights = [stack.enter_context(LED(pin)) for pin in (17, 27, 22, 24)]\n    while True:\n        for value in range(16):\n            for bit, light in enumerate(lights):\n                light.value = bool(value & (1 << bit))\n            print(f'{value:02d}: {value:04b}')\n            sleep(1)\n",
+  "notes": [
+    [
+      "BCM numaralandırma",
+      "LED() çağrısındaki sayılar BCM numaralarıdır. Kabloları fiziksel pin numarasına göre tak."
+    ],
+    [
+      "Akım sınırı",
+      "Her LED'in seri direnci kendi hattında kalmalıdır."
+    ],
+    [
+      "Beklenen sonuç",
+      "Dört LED 0 ile 15 arasındaki sayıları gösterir. GPIO17 en düşük değerli bittir."
+    ]
+  ]
+}

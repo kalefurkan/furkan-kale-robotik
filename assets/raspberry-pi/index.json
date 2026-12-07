@@ -1,0 +1,704 @@
+{
+  "projects": [
+    {
+      "id": "pi-ilk-led",
+      "t": "İlk LED",
+      "d": "GPIO17 üzerinden bir LED'i düzenli aralıklarla yakıp söndür.",
+      "lv": 1,
+      "n": 1
+    },
+    {
+      "id": "pi-sos",
+      "t": "SOS işareti",
+      "d": "Kısa ve uzun ışık darbelerini zamanlayarak SOS deseni oluştur.",
+      "lv": 1,
+      "n": 2
+    },
+    {
+      "id": "pi-trafik-isigi",
+      "t": "Trafik ışığı",
+      "d": "Üç LED ile bir trafik lambasının fazlarını sırayla çalıştır.",
+      "lv": 1,
+      "n": 3
+    },
+    {
+      "id": "pi-yaya-gecidi",
+      "t": "Yaya geçidi",
+      "d": "Düğmeyle geçiş isteği ver ve trafik fazlarını sırayla değiştir.",
+      "lv": 1,
+      "n": 4
+    },
+    {
+      "id": "pi-dugmeyle-led",
+      "t": "Düğmeyle LED",
+      "d": "Dahili pull-up direnciyle bir düğmenin durumunu oku.",
+      "lv": 1,
+      "n": 5
+    },
+    {
+      "id": "pi-ac-kapa",
+      "t": "Aç/kapa düğmesi",
+      "d": "Her yeni basışta LED'in önceki durumunu tersine çevir.",
+      "lv": 1,
+      "n": 6
+    },
+    {
+      "id": "pi-temas-sicramasi",
+      "t": "Temas sıçraması",
+      "d": "Bir düğmenin ham ve filtrelenmiş kenarlarını karşılaştır.",
+      "lv": 1,
+      "n": 7
+    },
+    {
+      "id": "pi-uzun-basis",
+      "t": "Uzun basış menüsü",
+      "d": "Basış süresine göre kısa ve uzun eylemleri ayır.",
+      "lv": 1,
+      "n": 8
+    },
+    {
+      "id": "pi-ikili-sayac",
+      "t": "İkili sayaç",
+      "d": "Sayıları dört LED üzerinde ikili olarak göster.",
+      "lv": 1,
+      "n": 9
+    },
+    {
+      "id": "pi-renk-karistirici",
+      "t": "RGB renk karıştırıcı",
+      "d": "Üç ayrı renk kanalını PWM ile kontrol et. LED’leri aynı beyaz difüzör altında topla.",
+      "lv": 1,
+      "n": 10
+    },
+    {
+      "id": "pi-nefes-alan-led",
+      "t": "Nefes alan LED",
+      "d": "PWM ve parlaklık eğrisi ile yumuşak bir geçiş oluştur.",
+      "lv": 1,
+      "n": 11
+    },
+    {
+      "id": "pi-tuslu-metronom",
+      "t": "Tuşlu metronom",
+      "d": "İki tuşla tempoyu değiştir ve LED'den vuruşu takip et.",
+      "lv": 1,
+      "n": 12
+    },
+    {
+      "id": "pi-sessiz-sayac",
+      "t": "Sessiz çalışma sayacı",
+      "d": "Kalan süreyi ışık ritmiyle takip et.",
+      "lv": 1,
+      "n": 13
+    },
+    {
+      "id": "pi-led-zar",
+      "t": "LED zar",
+      "d": "Bir düğme basışını rastgele zar değerine dönüştür.",
+      "lv": 1,
+      "n": 14
+    },
+    {
+      "id": "pi-hizli-parmak",
+      "t": "Hızlı parmak oyunu",
+      "d": "Erken basışı ayır ve tepki süresini ölç.",
+      "lv": 1,
+      "n": 15
+    },
+    {
+      "id": "pi-iki-kisilik-yaris",
+      "t": "İki kişilik yarış",
+      "d": "İki giriş arasından ilk geçerli basışı zaman damgasıyla seç.",
+      "lv": 1,
+      "n": 16
+    },
+    {
+      "id": "pi-hafiza-dizisi",
+      "t": "Hafıza dizisi",
+      "d": "Her turda uzayan kısa ve uzun ışık dizisini iki tuşla tekrarla.",
+      "lv": 1,
+      "n": 17
+    },
+    {
+      "id": "pi-tuslu-piyano",
+      "t": "Tuşlu piyano",
+      "d": "Pasif piezo üzerinde iki nota çal.",
+      "lv": 1,
+      "n": 18
+    },
+    {
+      "id": "pi-mors-cozucu",
+      "t": "Mors çözücü",
+      "d": "Buton basış süresinden nokta ve çizgiyi ayır.",
+      "lv": 1,
+      "n": 19
+    },
+    {
+      "id": "pi-durdurma-panosu",
+      "t": "Durdurma panosu maketi",
+      "d": "Bir tuşla çıkışı kapat, diğer tuşla elle yeniden başlat.",
+      "lv": 1,
+      "n": 20
+    },
+    {
+      "id": "pi-voltmetre",
+      "t": "Potansiyometre voltmetresi",
+      "d": "10 bit ADC değerini yaklaşık gerilime dönüştür.",
+      "lv": 2,
+      "n": 21
+    },
+    {
+      "id": "pi-isik-olcer",
+      "t": "Işık ölçer",
+      "d": "İki referans ölçümüyle bağıl ışık düzeyi hesapla.",
+      "lv": 2,
+      "n": 22
+    },
+    {
+      "id": "pi-gece-lambasi",
+      "t": "Gece lambası",
+      "d": "Ayrı açma ve kapama eşikleriyle kararsızlığı azalt.",
+      "lv": 2,
+      "n": 23
+    },
+    {
+      "id": "pi-ntc-termometre",
+      "t": "NTC termometre",
+      "d": "ADC seviyesinden termistör direncini ve sıcaklığını hesapla.",
+      "lv": 2,
+      "n": 24
+    },
+    {
+      "id": "pi-basinc-pedi",
+      "t": "Basınç pedi",
+      "d": "FSR sinyalinden kararlı bir basış olayı çıkar.",
+      "lv": 2,
+      "n": 25
+    },
+    {
+      "id": "pi-esneme-olcer",
+      "t": "Esneme ölçer",
+      "d": "Düz ve bükülü ölçümler arasındaki göreli konumu hesapla.",
+      "lv": 2,
+      "n": 26
+    },
+    {
+      "id": "pi-toprak-nemi",
+      "t": "Nemli toprak göstergesi",
+      "d": "Kuru ve nemli toprak örneklerinden bir referans ölçeği oluştur.",
+      "lv": 2,
+      "n": 27
+    },
+    {
+      "id": "pi-yagmur-algilama",
+      "t": "Yağmur algılama",
+      "d": "Bir yağmur plakasıyla kısa sıçramaları kalıcı ıslanmadan ayır.",
+      "lv": 2,
+      "n": 28
+    },
+    {
+      "id": "pi-kapi-acik",
+      "t": "Kapı açık kaldı",
+      "d": "Kapının açık kalma süresini ölç ve gecikmeli uyarı ver.",
+      "lv": 2,
+      "n": 29
+    },
+    {
+      "id": "pi-cekmece-sayaci",
+      "t": "Çekmece sayacı",
+      "d": "Reed anahtarının açılma kenarını say.",
+      "lv": 2,
+      "n": 30
+    },
+    {
+      "id": "pi-egik-kutu",
+      "t": "Eğik kutu uyarısı",
+      "d": "Eğim anahtarında kısa darbeleri kararlılık filtresiyle ele.",
+      "lv": 2,
+      "n": 31
+    },
+    {
+      "id": "pi-hareket-sayaci",
+      "t": "Hareket sayacı",
+      "d": "Birbirine yakın PIR tetiklemelerini tek etkinlik olarak grupla.",
+      "lv": 2,
+      "n": 32
+    },
+    {
+      "id": "pi-mesafe-olcer",
+      "t": "Mesafe ölçer",
+      "d": "ToF sensöründen milimetre oku ve medyanla sıçramaları azalt.",
+      "lv": 2,
+      "n": 33
+    },
+    {
+      "id": "pi-park-yardimcisi",
+      "t": "Park yardımcısı",
+      "d": "Hedef yaklaştıkça ışık uyarısının aralığını kısalt.",
+      "lv": 2,
+      "n": 34
+    },
+    {
+      "id": "pi-hava-basinci",
+      "t": "Hava basıncı",
+      "d": "BME280 ölçümünü başlangıç değerine göre karşılaştır.",
+      "lv": 2,
+      "n": 35
+    },
+    {
+      "id": "pi-ciy-noktasi",
+      "t": "Çiy noktası",
+      "d": "Sıcaklık ve bağıl nemden yoğuşma eşiğini hesapla.",
+      "lv": 2,
+      "n": 36
+    },
+    {
+      "id": "pi-tek-kablolu-termometre",
+      "t": "Tek kablolu termometre",
+      "d": "DS18B20 verisini doğrulayıp dereceye çevir.",
+      "lv": 2,
+      "n": 37
+    },
+    {
+      "id": "pi-iki-bolgeli-sicaklik",
+      "t": "İki bölgeli sıcaklık",
+      "d": "Aynı hat üzerindeki iki sensörü kalıcı kimlikleriyle ayır.",
+      "lv": 2,
+      "n": 38
+    },
+    {
+      "id": "pi-dijital-pusula",
+      "t": "Dijital pusula",
+      "d": "Yatay daire çizerek eksen ofsetlerini ölç ve yönü hesapla.",
+      "lv": 2,
+      "n": 39
+    },
+    {
+      "id": "pi-hareket-gunlugu",
+      "t": "Hareket günlüğü",
+      "d": "İvme büyüklüğündeki kısa değişimleri tarihle kaydet.",
+      "lv": 2,
+      "n": 40
+    },
+    {
+      "id": "pi-tek-haneli-sayac",
+      "t": "Tek haneli sayaç",
+      "d": "Yedi çıkışı bir arada değiştirerek 0–9 rakamlarını göster.",
+      "lv": 3,
+      "n": 41
+    },
+    {
+      "id": "pi-dort-haneli-kronometre",
+      "t": "Dört haneli kronometre",
+      "d": "Tekdüze saatle geçen süreyi dakika ve saniye olarak göster.",
+      "lv": 3,
+      "n": 42
+    },
+    {
+      "id": "pi-kaydirilan-yazi",
+      "t": "Kaydırılan yazı",
+      "d": "SPI LED matris üzerinde harfleri sütun sütun kaydır.",
+      "lv": 3,
+      "n": 43
+    },
+    {
+      "id": "pi-oled-sensor-panosu",
+      "t": "OLED sensör panosu",
+      "d": "Bir girişin durumunu ve toplam basışları iki ekran sayfasına ayır.",
+      "lv": 3,
+      "n": 44
+    },
+    {
+      "id": "pi-mini-histogram",
+      "t": "Mini histogram",
+      "d": "Potansiyometreden alınan son 16 ölçümü çubuklar halinde göster.",
+      "lv": 3,
+      "n": 45
+    },
+    {
+      "id": "pi-saatli-gorev",
+      "t": "Saatli görev",
+      "d": "RTC üzerinden saati okuyup bir zaman aralığında göstergeyi yak.",
+      "lv": 3,
+      "n": 46
+    },
+    {
+      "id": "pi-doner-menu",
+      "t": "Döner menü",
+      "d": "Enkoderi döndürerek menüde gezin, düğmeyle seç.",
+      "lv": 3,
+      "n": 47
+    },
+    {
+      "id": "pi-tus-matrisi",
+      "t": "Tuş matrisi",
+      "d": "Bir satırı etkinleştirip sütunları okuyarak 16 tuşu tara.",
+      "lv": 3,
+      "n": 48
+    },
+    {
+      "id": "pi-kumanda-cozumleyici",
+      "t": "Kumanda çözümleyici",
+      "d": "Kızılötesi kumandanın Linux giriş olaylarını kaydet.",
+      "lv": 3,
+      "n": 49
+    },
+    {
+      "id": "pi-renk-siniflandirici",
+      "t": "Renk sınıflandırıcı",
+      "d": "Kırmızı, yeşil ve mavi kanallarını beyaz referansa göre karşılaştır.",
+      "lv": 3,
+      "n": 50
+    },
+    {
+      "id": "pi-kart-tanima",
+      "t": "Kart tanıma laboratuvarı",
+      "d": "Laboratuvar etiketlerini bir yerel örnek listesinde sınıflandır.",
+      "lv": 3,
+      "n": 51
+    },
+    {
+      "id": "pi-joystick-cizici",
+      "t": "Joystick çizici",
+      "d": "İki analog ekseni çizim kaleminin hızına dönüştür.",
+      "lv": 3,
+      "n": 52
+    },
+    {
+      "id": "pi-servo-konumlayici",
+      "t": "Servo konumlayıcı",
+      "d": "İstenen servo konumunu güvenli bir açı aralığında sınırla.",
+      "lv": 3,
+      "n": 53
+    },
+    {
+      "id": "pi-isik-yonu",
+      "t": "Işık yönü bulucu",
+      "d": "İki LDR değerinin farkıyla servo açısını küçük adımlarla düzelt.",
+      "lv": 3,
+      "n": 54
+    },
+    {
+      "id": "pi-motor-hiz-ayari",
+      "t": "Motor hız ayarı",
+      "d": "PWM görev oranıyla motoru kademeli çalıştır.",
+      "lv": 3,
+      "n": 55
+    },
+    {
+      "id": "pi-motor-ileri-geri",
+      "t": "İleri/geri motor",
+      "d": "Dönüş yönünü değiştirmeden önce motoru durdur.",
+      "lv": 3,
+      "n": 56
+    },
+    {
+      "id": "pi-adim-motoru-gosterge",
+      "t": "Adım motorlu gösterge",
+      "d": "Uç anahtarıyla başlangıcı bul ve belirli sayıda adım ilerle.",
+      "lv": 3,
+      "n": 57
+    },
+    {
+      "id": "pi-bilye-sayici",
+      "t": "Bilye sayıcı",
+      "d": "Bir optik kapıdan geçen nesneleri say.",
+      "lv": 3,
+      "n": 58
+    },
+    {
+      "id": "pi-devir-gostergesi",
+      "t": "Devir göstergesi",
+      "d": "Hall sensörünün darbeleri arasındaki süreden RPM hesapla.",
+      "lv": 3,
+      "n": 59
+    },
+    {
+      "id": "pi-iki-konumlu-mekanizma",
+      "t": "İki konumlu mekanizma",
+      "d": "Her yöndeki uç anahtarını ve süre sınırını kontrol et.",
+      "lv": 3,
+      "n": 60
+    },
+    {
+      "id": "pi-csv-sicaklik",
+      "t": "CSV sıcaklık kaydı",
+      "d": "Zaman damgalı sıcaklık ölçümlerini tek dosyada biriktir.",
+      "lv": 4,
+      "n": 61
+    },
+    {
+      "id": "pi-gunluk-dosya",
+      "t": "Günlük dosya döndürme",
+      "d": "Yerel tarihe göre ölçüm dosyasını değiştir.",
+      "lv": 4,
+      "n": 62
+    },
+    {
+      "id": "pi-sqlite-hava-istasyonu",
+      "t": "SQLite hava istasyonu",
+      "d": "Yerel veri tabanında son saat içindeki sıcaklığı sorgula.",
+      "lv": 4,
+      "n": 63
+    },
+    {
+      "id": "pi-olcum-hatasi",
+      "t": "Ölçüm hatası günlüğü",
+      "d": "Aykırı değerleri ve okuma hatalarını JSON satırlarına kaydet.",
+      "lv": 4,
+      "n": 64
+    },
+    {
+      "id": "pi-saatlik-istatistik",
+      "t": "Saatlik istatistik",
+      "d": "Son bir saatin en düşük, en yüksek ve ortanca sıcaklığını hesapla.",
+      "lv": 4,
+      "n": 65
+    },
+    {
+      "id": "pi-ofis-isigi-grafigi",
+      "t": "Ofis ışığı grafiği",
+      "d": "LDR ölçümlerini saatlik gruplara ayırıp SVG grafik oluştur.",
+      "lv": 4,
+      "n": 66
+    },
+    {
+      "id": "pi-sensor-karsilastirma",
+      "t": "Sensör karşılaştırma",
+      "d": "İki DS18B20 ölçümü arasındaki ortalama farkı hesapla.",
+      "lv": 4,
+      "n": 67
+    },
+    {
+      "id": "pi-yerel-json-api",
+      "t": "Yerel JSON API",
+      "d": "Son sıcaklık okumasını yalnızca Pi üzerinden erişilen bir JSON yolunda sun.",
+      "lv": 4,
+      "n": 68
+    },
+    {
+      "id": "pi-ortam-paneli",
+      "t": "Tarayıcıda ortam paneli",
+      "d": "Son 60 sıcaklık ölçümünü tarayıcıda tablo halinde göster.",
+      "lv": 4,
+      "n": 69
+    },
+    {
+      "id": "pi-yerel-web-dugmesi",
+      "t": "Yerel web düğmesi",
+      "d": "Pi tarayıcısından LED’i üç saniyeliğine yak.",
+      "lv": 4,
+      "n": 70
+    },
+    {
+      "id": "pi-mqtt-ortam-kaydi",
+      "t": "MQTT ortam kaydı",
+      "d": "Sıcaklık örneklerini yerel broker’da bir konuya yayınla.",
+      "lv": 4,
+      "n": 71
+    },
+    {
+      "id": "pi-mqtt-baglanti-kesintisi",
+      "t": "MQTT bağlantı kesintisi",
+      "d": "Broker yokken ölçümleri diskte sıraya al ve dönünce gönder.",
+      "lv": 4,
+      "n": 72
+    },
+    {
+      "id": "pi-otomatik-kayit",
+      "t": "Açılışta otomatik kayıt",
+      "d": "Sensör verisini kullanıcıya ait systemd servisiyle kaydet.",
+      "lv": 4,
+      "n": 73
+    },
+    {
+      "id": "pi-ayar-dosyali-alarm",
+      "t": "Ayar dosyalı alarm",
+      "d": "Sıcaklık eşiğini JSON ayarından yükle ve değişiklikleri canlı uygula.",
+      "lv": 4,
+      "n": 74
+    },
+    {
+      "id": "pi-olay-ozeti",
+      "t": "Çevrimdışı olay özeti",
+      "d": "Ölçümleri zaman dilimini koruyarak kaydet ve günlük özet çıkar.",
+      "lv": 4,
+      "n": 75
+    },
+    {
+      "id": "pi-simultane-olcum",
+      "t": "Simültane sensör okuma",
+      "d": "Işık ve sıcaklık ölçümlerini birbirini bekletmeden örnekle.",
+      "lv": 4,
+      "n": 76
+    },
+    {
+      "id": "pi-dugme-olay-defteri",
+      "t": "Düğme olay defteri",
+      "d": "İki tuşu iki kategoriye eşle ve basış anını kaydet.",
+      "lv": 4,
+      "n": 77
+    },
+    {
+      "id": "pi-kus-gozlem-sayaci",
+      "t": "Karanlıkta kuş gözlem sayacı",
+      "d": "Maket geçitten geçen nesneleri yalnızca düşük ışıkta kaydet.",
+      "lv": 4,
+      "n": 78
+    },
+    {
+      "id": "pi-enerji-kestirimi",
+      "t": "Enerji kestirimi",
+      "d": "Düşük gerilimli sabit direnç yükünün enerjisini örneklerden hesapla.",
+      "lv": 4,
+      "n": 79
+    },
+    {
+      "id": "pi-arsiv-disa-aktarma",
+      "t": "Arşiv dışa aktarma",
+      "d": "OLED ve iki tuşla ölçüm aralığını seçip CSV kopyası çıkar.",
+      "lv": 4,
+      "n": 80
+    },
+    {
+      "id": "pi-fide-kabini",
+      "t": "Akıllı fide kabini",
+      "d": "Günlük ışık çizelgesini sıcaklık histerezisiyle birleştir.",
+      "lv": 5,
+      "n": 81
+    },
+    {
+      "id": "pi-sulama-teshis",
+      "t": "Sulama teşhis masası",
+      "d": "Analog nem ölçümü geçersizse motor sürücüsünü kapat.",
+      "lv": 5,
+      "n": 82
+    },
+    {
+      "id": "pi-mini-hava-istasyonu",
+      "t": "Mini hava istasyonu",
+      "d": "Sıcaklık, nem ve basıncı terminal panosunda ve SQLite’ta eşle.",
+      "lv": 5,
+      "n": 83
+    },
+    {
+      "id": "pi-havalandirma-onerisi",
+      "t": "Pencere havalandırma önerisi",
+      "d": "İki sıcaklık ve nem sensöründen mutlak nemi karşılaştır.",
+      "lv": 5,
+      "n": 84
+    },
+    {
+      "id": "pi-bitki-buyume-kamerasi",
+      "t": "Bitki büyüme kamerası",
+      "d": "Sabit aralıklarla fotoğraf kaydederek bitki gelişimini izle.",
+      "lv": 5,
+      "n": 85
+    },
+    {
+      "id": "pi-belge-kamerasi",
+      "t": "Masaüstü belge kamerası",
+      "d": "Fiziksel tuşa basıldığında yerel klasöre belge fotoğrafı kaydet.",
+      "lv": 5,
+      "n": 86
+    },
+    {
+      "id": "pi-renk-ayirma",
+      "t": "Renk ayırma istasyonu",
+      "d": "Kalibre edilmiş renk kanallarını okuyup maket yönlendiriciyi üç konuma getir.",
+      "lv": 5,
+      "n": 87
+    },
+    {
+      "id": "pi-laboratuvar-dolabi",
+      "t": "Laboratuvar dolabı",
+      "d": "Maket dolapta bir etiket okumasını kapı açılma olayıyla eşle.",
+      "lv": 5,
+      "n": 88
+    },
+    {
+      "id": "pi-kumandali-mini-arac",
+      "t": "Kumandalı mini araç",
+      "d": "Yerel terminalden kısa hareket darbeleriyle iki motoru yönet.",
+      "lv": 5,
+      "n": 89
+    },
+    {
+      "id": "pi-cizgi-izleyen-arac",
+      "t": "Çizgi izleyen araç",
+      "d": "İki zemin sensöründen motor hızı düzeltmesi çıkar.",
+      "lv": 5,
+      "n": 90
+    },
+    {
+      "id": "pi-engel-algilayan-arac",
+      "t": "Engel algılayan araç",
+      "d": "Ön mesafe azalınca dur, kısa bir dönüş yap ve yeniden ölç.",
+      "lv": 5,
+      "n": 91
+    },
+    {
+      "id": "pi-tekerlekli-odometre",
+      "t": "Tekerlekli odometre",
+      "d": "İki tekerlek darbesinden yaklaşık konum ve yön hesapla.",
+      "lv": 5,
+      "n": 92
+    },
+    {
+      "id": "pi-hiz-kontrollu-motor",
+      "t": "Hız kontrollü motor",
+      "d": "Hall darbeleriyle ölçülen RPM’ye göre PWM değerini düzelt.",
+      "lv": 5,
+      "n": 93
+    },
+    {
+      "id": "pi-mini-tasima-bandi",
+      "t": "Mini taşıma bandı",
+      "d": "Maket bandını tuşla başlat, optik kapı veya zaman aşımıyla durdur.",
+      "lv": 5,
+      "n": 94
+    },
+    {
+      "id": "pi-kamera-sehpasi",
+      "t": "İki eksenli kamera sehpası",
+      "d": "Joystick eksenlerini iki servonun sınırlı hareketine eşle.",
+      "lv": 5,
+      "n": 95
+    },
+    {
+      "id": "pi-yem-dagitim-maketi",
+      "t": "Zamanlı yem dağıtım maketi",
+      "d": "RTC saatine göre servo kapağını aç ve dönüşünü anahtarla doğrula.",
+      "lv": 5,
+      "n": 96
+    },
+    {
+      "id": "pi-istasyonlu-kacis",
+      "t": "İstasyonlu kaçış oyunu",
+      "d": "İki tuş ve ışık istasyonundan bir durum makinesi kur.",
+      "lv": 5,
+      "n": 97
+    },
+    {
+      "id": "pi-sesli-mini-gosteri",
+      "t": "Sesli mini gösteri",
+      "d": "GPIO tuşlarıyla yerel ses kliplerini seç ve sırayla çal.",
+      "lv": 5,
+      "n": 98
+    },
+    {
+      "id": "pi-sinif-cevre-gozlemevi",
+      "t": "Sınıf çevre gözlemevi",
+      "d": "Aynı yerel ağdaki iki istasyonun sıcaklıklarını karşılaştır.",
+      "lv": 5,
+      "n": 99
+    },
+    {
+      "id": "pi-kendi-olcum-istasyonun",
+      "t": "Kendi ölçüm istasyonunu tasarla",
+      "d": "Sensör, OLED, CSV ve eşik alarmını birleştir.",
+      "lv": 5,
+      "n": 100
+    }
+  ]
+}

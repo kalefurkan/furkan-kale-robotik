@@ -1,0 +1,44 @@
+{
+  "parts": [
+    "Raspberry Pi 4 veya 5 ve USB-C güç kaynağı",
+    "1 × LED (kırmızı)",
+    "1 × 330 Ω direnç",
+    "3 × bağlantı kablosu"
+  ],
+  "wiring": [
+    [
+      "Fiziksel pin 11 · BCM GPIO17",
+      "LED 1 anot (+)"
+    ],
+    [
+      "LED 1 katot (−)",
+      "330 Ω direnç 1, uç A"
+    ],
+    [
+      "Direnç 1, uç B",
+      "Fiziksel pin 6 · GND"
+    ]
+  ],
+  "img": "assets/raspberry-pi/pi-ilk-led.png",
+  "steps": [
+    "Enerjiyi kes. Bağlantıları tablodaki fiziksel pin numaralarına göre kur.",
+    "Raspberry Pi OS'de gpiozero yoksa sudo apt install python3-gpiozero komutuyla kur.",
+    "Kodu proje.py olarak kaydet, python3 proje.py ile çalıştır. Durdurmak için Ctrl+C kullan.",
+    "LED bir saniye yanar ve bir saniye söner."
+  ],
+  "code": "from gpiozero import LED\nfrom signal import pause\n\nwith LED(17) as led:\n    led.blink(on_time=1, off_time=1)\n    pause()\n",
+  "notes": [
+    [
+      "BCM numaralandırma",
+      "LED() çağrısındaki sayılar BCM numaralarıdır. Kabloları fiziksel pin numarasına göre tak."
+    ],
+    [
+      "Akım sınırı",
+      "Her LED'in seri direnci kendi hattında kalmalıdır."
+    ],
+    [
+      "Beklenen sonuç",
+      "LED bir saniye yanar ve bir saniye söner."
+    ]
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "parts": [
+    "Raspberry Pi 4 veya 5 ve USB-C güç kaynağı",
+    "1 × MCP3008 DIP-16",
+    "1 × 3,3 V ile beslenebilen, iki pasif potansiyometreli analog joystick"
+  ],
+  "wiring": [
+    [
+      "Fiziksel pin 1 · 3,3 V",
+      "MCP3008 VDD (16)"
+    ],
+    [
+      "Fiziksel pin 17 · 3,3 V",
+      "MCP3008 VREF (15)"
+    ],
+    [
+      "Fiziksel pin 20 · GND",
+      "MCP3008 AGND (14)"
+    ],
+    [
+      "Fiziksel pin 25 · GND",
+      "MCP3008 DGND (9)"
+    ],
+    [
+      "Fiziksel pin 23 · BCM GPIO11 · SCLK",
+      "MCP3008 CLK (13)"
+    ],
+    [
+      "Fiziksel pin 21 · BCM GPIO9 · MISO",
+      "MCP3008 DOUT (12)"
+    ],
+    [
+      "Fiziksel pin 19 · BCM GPIO10 · MOSI",
+      "MCP3008 DIN (11)"
+    ],
+    [
+      "Fiziksel pin 24 · BCM GPIO8 · CE0",
+      "MCP3008 CS (10)"
+    ],
+    [
+      "Fiziksel pin 1 · 3,3 V",
+      "Joystick VCC"
+    ],
+    [
+      "Fiziksel pin 30 · GND",
+      "Joystick GND"
+    ],
+    [
+      "Joystick VRX",
+      "MCP3008 CH0 (1)"
+    ],
+    [
+      "Joystick VRY",
+      "MCP3008 CH1 (2)"
+    ]
+  ],
+  "img": "assets/raspberry-pi/pi-joystick-cizici.png",
+  "steps": [
+    "Enerjiyi kes. Bağlantıları tablodaki fiziksel pin numaralarına göre kur.",
+    "Raspberry Pi OS'de gpiozero yoksa sudo apt install python3-gpiozero komutuyla kur.",
+    "Raspberry Pi yapılandırmasından SPI arabirimini etkinleştir. MCP3008'i 3,3 V ile besle.",
+    "Raspberry Pi masaüstünde çalıştır. Tkinter yoksa sudo apt install python3-tk ile kur.",
+    "MakersHub’daki joystick VCC etiketi +5V görünse de bu devrede pasif potansiyometreli modülü yalnızca 3,3 V ile besle. SW boş kalır.",
+    "Kodu proje.py olarak kaydet, python3 proje.py ile çalıştır. Durdurmak için Ctrl+C kullan.",
+    "Programı açarken joystick ortada olsun. Çubuk hareket ettikçe çizgi oluşur. R ile temizle."
+  ],
+  "code": "from gpiozero import MCP3008\nimport tkinter as tk\n\nroot = tk.Tk()\nroot.title('Joystick çizici · R ile temizle')\ncanvas = tk.Canvas(root, width=640, height=400, background='white')\ncanvas.pack()\nroot.bind('<r>', lambda _event: canvas.delete('all'))\npx, py = 320.0, 200.0\n\nwith MCP3008(channel=0) as horizontal, MCP3008(channel=1) as vertical:\n    center_x, center_y = horizontal.value, vertical.value\n    def velocity(value, center):\n        delta = value - center\n        return 12 * delta if abs(delta) > 0.07 else 0\n\n    def advance():\n        global px, py\n        nx = min(639, max(0, px + velocity(horizontal.value, center_x)))\n        ny = min(399, max(0, py - velocity(vertical.value, center_y)))\n        if (nx, ny) != (px, py):\n            canvas.create_line(px, py, nx, ny, width=2, fill='#246a83')\n        px, py = nx, ny\n        root.after(25, advance)\n\n    root.after(25, advance)\n    root.mainloop()\n",
+  "notes": [
+    [
+      "BCM numaralandırma",
+      "LED() çağrısındaki sayılar BCM numaralarıdır. Kabloları fiziksel pin numarasına göre tak."
+    ],
+    [
+      "Beklenen sonuç",
+      "Programı açarken joystick ortada olsun. Çubuk hareket ettikçe çizgi oluşur. R ile temizle."
+    ],
+    [
+      "SPI",
+      "Varsayılan SPI0 CE0 kullanılır. MCP3008 pin numaraları DIP-16 kılıfı esas alır."
+    ]
+  ]
+}

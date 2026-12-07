@@ -1,0 +1,79 @@
+{
+  "parts": [
+    "Raspberry Pi 4 veya 5 ve USB-C güç kaynağı",
+    "1 × LED (kırmızı)",
+    "1 × 330 Ω direnç",
+    "3 × bağlantı kablosu",
+    "1 × 3,3 V ile çalıştığı belirtilen TCS3200 modülü",
+    "8 × ek bağlantı kablosu"
+  ],
+  "wiring": [
+    [
+      "Fiziksel pin 11 · BCM GPIO17",
+      "LED 1 anot (+)"
+    ],
+    [
+      "LED 1 katot (−)",
+      "330 Ω direnç 1, uç A"
+    ],
+    [
+      "Direnç 1, uç B",
+      "Fiziksel pin 6 · GND"
+    ],
+    [
+      "Fiziksel pin 1 · 3,3 V",
+      "Modül 1 VCC"
+    ],
+    [
+      "Fiziksel pin 20 · GND",
+      "Modül 1 GND"
+    ],
+    [
+      "Fiziksel pin 20 · GND",
+      "Modül 1 S0"
+    ],
+    [
+      "Fiziksel pin 17 · 3,3 V",
+      "Modül 1 S1"
+    ],
+    [
+      "Fiziksel pin 16 · BCM GPIO23",
+      "Modül 1 S2"
+    ],
+    [
+      "Fiziksel pin 18 · BCM GPIO24",
+      "Modül 1 S3"
+    ],
+    [
+      "Fiziksel pin 22 · BCM GPIO25",
+      "Modül 1 OUT"
+    ],
+    [
+      "Fiziksel pin 25 · GND",
+      "Modül 1 OE"
+    ]
+  ],
+  "img": "assets/raspberry-pi/pi-renk-siniflandirici.png",
+  "steps": [
+    "Enerjiyi kes. Bağlantıları tablodaki fiziksel pin numaralarına göre kur.",
+    "Raspberry Pi OS'de gpiozero yoksa sudo apt install python3-gpiozero komutuyla kur.",
+    "S0 düşük ve S1 yüksek olduğunda çıkış %2 frekans ölçeğindedir. Yalnızca 3,3 V OUT veren modül kullan.",
+    "Kodu proje.py olarak kaydet, python3 proje.py ile çalıştır. Durdurmak için Ctrl+C kullan.",
+    "Beyaz kalibrasyondan sonra kırmızı, yeşil ve mavi kartları aynı uzaklıkta dene. Parlaklığı sabit tut."
+  ],
+  "code": "from time import sleep\nfrom gpiozero import DigitalInputDevice, DigitalOutputDevice, LED\nfrom threading import Lock\n\ncounts = 0\nlock = Lock()\ndef pulse():\n    global counts\n    with lock:\n        counts += 1\n\nfilters = {'kirmizi': (0, 0), 'yesil': (1, 1), 'mavi': (0, 1)}\nwith DigitalOutputDevice(23) as s2, DigitalOutputDevice(24) as s3, DigitalInputDevice(25, pull_up=False) as signal, LED(17) as lamp:\n    signal.when_activated = pulse\n    def sample():\n        global counts\n        result = {}\n        for name, (a, b) in filters.items():\n            s2.value, s3.value = a, b\n            sleep(0.05)\n            with lock:\n                counts = 0\n            sleep(0.25)\n            with lock:\n                result[name] = counts\n        return result\n\n    input('Beyaz referansı yerleştir ve Enter: ')\n    white = sample()\n    if min(white.values()) < 5:\n        raise SystemExit('Referans sinyali yetersiz; bağlantıyı ve ışığı kontrol et.')\n    while True:\n        measured = sample()\n        normalized = {key: measured[key] / white[key] for key in white}\n        ranked = sorted(normalized, key=normalized.get, reverse=True)\n        color = ranked[0] if normalized[ranked[0]] - normalized[ranked[1]] > 0.12 else 'belirsiz'\n        lamp.value = color != 'belirsiz'\n        print(color, normalized)\n",
+  "notes": [
+    [
+      "BCM numaralandırma",
+      "LED() çağrısındaki sayılar BCM numaralarıdır. Kabloları fiziksel pin numarasına göre tak."
+    ],
+    [
+      "Akım sınırı",
+      "Her LED'in seri direnci kendi hattında kalmalıdır."
+    ],
+    [
+      "Beklenen sonuç",
+      "Beyaz kalibrasyondan sonra kırmızı, yeşil ve mavi kartları aynı uzaklıkta dene. Parlaklığı sabit tut."
+    ]
+  ]
+}

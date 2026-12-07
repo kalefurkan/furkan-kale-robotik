@@ -1,0 +1,186 @@
+{
+  "schemaVersion": 1,
+  "circuit": {
+    "schemaVersion": 1,
+    "components": [
+      {
+        "id": "pi",
+        "type": "raspberrypi",
+        "x": 90,
+        "y": 230,
+        "rotation": 0,
+        "props": {}
+      },
+      {
+        "id": "led1",
+        "type": "led",
+        "x": 75,
+        "y": 115,
+        "rotation": 0,
+        "props": {
+          "color": "#e84545"
+        }
+      },
+      {
+        "id": "r1",
+        "type": "resistor",
+        "x": 100,
+        "y": 65,
+        "rotation": 0,
+        "props": {
+          "ohms": 330
+        }
+      },
+      {
+        "id": "led2",
+        "type": "led",
+        "x": 195,
+        "y": 115,
+        "rotation": 0,
+        "props": {
+          "color": "#ffd030"
+        }
+      },
+      {
+        "id": "r2",
+        "type": "resistor",
+        "x": 220,
+        "y": 65,
+        "rotation": 0,
+        "props": {
+          "ohms": 330
+        }
+      },
+      {
+        "id": "led3",
+        "type": "led",
+        "x": 315,
+        "y": 115,
+        "rotation": 0,
+        "props": {
+          "color": "#3fca72"
+        }
+      },
+      {
+        "id": "r3",
+        "type": "resistor",
+        "x": 340,
+        "y": 65,
+        "rotation": 0,
+        "props": {
+          "ohms": 330
+        }
+      }
+    ],
+    "wires": [
+      {
+        "id": "w1",
+        "color": "#e84545",
+        "from": {
+          "componentId": "pi",
+          "pinId": "P11"
+        },
+        "to": {
+          "componentId": "led1",
+          "pinId": "A"
+        }
+      },
+      {
+        "id": "w2",
+        "color": "#d4a545",
+        "from": {
+          "componentId": "led1",
+          "pinId": "K"
+        },
+        "to": {
+          "componentId": "r1",
+          "pinId": "A"
+        }
+      },
+      {
+        "id": "w3",
+        "color": "#6c7480",
+        "from": {
+          "componentId": "r1",
+          "pinId": "B"
+        },
+        "to": {
+          "componentId": "pi",
+          "pinId": "P6"
+        }
+      },
+      {
+        "id": "w4",
+        "color": "#ffd030",
+        "from": {
+          "componentId": "pi",
+          "pinId": "P13"
+        },
+        "to": {
+          "componentId": "led2",
+          "pinId": "A"
+        }
+      },
+      {
+        "id": "w5",
+        "color": "#d4a545",
+        "from": {
+          "componentId": "led2",
+          "pinId": "K"
+        },
+        "to": {
+          "componentId": "r2",
+          "pinId": "A"
+        }
+      },
+      {
+        "id": "w6",
+        "color": "#6c7480",
+        "from": {
+          "componentId": "r2",
+          "pinId": "B"
+        },
+        "to": {
+          "componentId": "pi",
+          "pinId": "P9"
+        }
+      },
+      {
+        "id": "w7",
+        "color": "#3fca72",
+        "from": {
+          "componentId": "pi",
+          "pinId": "P15"
+        },
+        "to": {
+          "componentId": "led3",
+          "pinId": "A"
+        }
+      },
+      {
+        "id": "w8",
+        "color": "#d4a545",
+        "from": {
+          "componentId": "led3",
+          "pinId": "K"
+        },
+        "to": {
+          "componentId": "r3",
+          "pinId": "A"
+        }
+      },
+      {
+        "id": "w9",
+        "color": "#6c7480",
+        "from": {
+          "componentId": "r3",
+          "pinId": "B"
+        },
+        "to": {
+          "componentId": "pi",
+          "pinId": "P14"
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "parts": [
+    "Raspberry Pi 4 veya 5 ve USB-C güç kaynağı",
+    "1 × L298N sürücü modülü (koruma diyotlu, 5 V regülatörlü)",
+    "1 × 6–12 V DC motor ve mekanik sabitleme",
+    "1 × akım sınırlamalı 9 V motor beslemesi",
+    "8 × bağlantı kablosu"
+  ],
+  "wiring": [
+    [
+      "Fiziksel pin 32 · BCM GPIO12",
+      "L298N ENA"
+    ],
+    [
+      "Fiziksel pin 35 · BCM GPIO19",
+      "L298N IN1"
+    ],
+    [
+      "Fiziksel pin 36 · BCM GPIO16",
+      "L298N IN2"
+    ],
+    [
+      "Fiziksel pin 34 · GND",
+      "L298N GND"
+    ],
+    [
+      "Harici 9 V +",
+      "L298N motor beslemesi (12V)"
+    ],
+    [
+      "Harici 9 V −",
+      "L298N GND"
+    ],
+    [
+      "L298N OUT1",
+      "Motor A"
+    ],
+    [
+      "L298N OUT2",
+      "Motor B"
+    ]
+  ],
+  "img": "assets/raspberry-pi/pi-motor-hiz-ayari.png",
+  "steps": [
+    "Enerjiyi kes. Bağlantıları tablodaki fiziksel pin numaralarına göre kur.",
+    "Raspberry Pi OS'de gpiozero yoksa sudo apt install python3-gpiozero komutuyla kur.",
+    "Kablolama sırasında her iki besleme kapalı olsun. ENA kısa devre köprüsünü çıkar; PWM sinyali ENA’ya gider.",
+    "Kullandığın modülün kılavuzuna göre 9 V girişte kart üzerindeki 5 V mantık regülatörünü etkinleştir. L298N 5 V ucunu Pi’ye bağlama.",
+    "Motoru sabitle ve dönen parçanın çevresini boş bırak. İlk denemeyi yüksüz yap.",
+    "Kodu proje.py olarak kaydet, python3 proje.py ile çalıştır. Durdurmak için Ctrl+C kullan.",
+    "Motorun PWM oranı yükselir, sonra düşer. PWM yüzdesi doğrudan RPM ölçümü değildir."
+  ],
+  "code": "from gpiozero import Motor\nfrom time import sleep\n\nwith Motor(forward=19, backward=16, enable=12, pwm=True) as motor:\n    try:\n        for percent in range(35, 81, 5):\n            motor.forward(percent / 100)\n            print(f'PWM: {percent}%')\n            sleep(0.5)\n        sleep(2)\n        for percent in range(80, 29, -5):\n            motor.forward(percent / 100)\n            sleep(0.25)\n    finally:\n        motor.stop()\n",
+  "notes": [
+    [
+      "BCM numaralandırma",
+      "LED() çağrısındaki sayılar BCM numaralarıdır. Kabloları fiziksel pin numarasına göre tak."
+    ],
+    [
+      "Beklenen sonuç",
+      "Motorun PWM oranı yükselir, sonra düşer. PWM yüzdesi doğrudan RPM ölçümü değildir."
+    ]
+  ]
+}

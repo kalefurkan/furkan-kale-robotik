@@ -1,0 +1,64 @@
+{
+  "parts": [
+    "Raspberry Pi 4 veya 5 ve USB-C güç kaynağı",
+    "1 × LED (kırmızı)",
+    "1 × 330 Ω direnç",
+    "3 × bağlantı kablosu",
+    "1 × MPU6050 modülü (AD0 düşük, I²C 0x68)",
+    "4 × ek bağlantı kablosu"
+  ],
+  "wiring": [
+    [
+      "Fiziksel pin 11 · BCM GPIO17",
+      "LED 1 anot (+)"
+    ],
+    [
+      "LED 1 katot (−)",
+      "330 Ω direnç 1, uç A"
+    ],
+    [
+      "Direnç 1, uç B",
+      "Fiziksel pin 6 · GND"
+    ],
+    [
+      "Fiziksel pin 1 · 3,3 V",
+      "Modül VCC"
+    ],
+    [
+      "Fiziksel pin 9 · GND",
+      "Modül GND"
+    ],
+    [
+      "Fiziksel pin 3 · BCM GPIO2 · SDA",
+      "Modül SDA"
+    ],
+    [
+      "Fiziksel pin 5 · BCM GPIO3 · SCL",
+      "Modül SCL"
+    ]
+  ],
+  "img": "assets/raspberry-pi/pi-hareket-gunlugu.png",
+  "steps": [
+    "Enerjiyi kes. Bağlantıları tablodaki fiziksel pin numaralarına göre kur.",
+    "Raspberry Pi OS'de gpiozero yoksa sudo apt install python3-gpiozero komutuyla kur.",
+    "Raspberry Pi yapılandırmasından I²C arabirimini etkinleştir.",
+    "sudo apt install python3-smbus2 komutuyla I²C Python paketini kur.",
+    "Kodu proje.py olarak kaydet, python3 proje.py ile çalıştır. Durdurmak için Ctrl+C kullan.",
+    "Kartı güvenli biçimde hafifçe sarsınca LED kısa süre yanar ve hareket.log dosyasına satır eklenir."
+  ],
+  "code": "from datetime import datetime\nfrom math import sqrt\nfrom time import monotonic, sleep\nfrom gpiozero import LED\nfrom smbus2 import SMBus\n\nADDRESS = 0x68\nwith SMBus(1) as bus, LED(17) as lamp, open('hareket.log', 'a', encoding='utf-8') as log:\n    bus.write_byte_data(ADDRESS, 0x6b, 0)\n    bus.write_byte_data(ADDRESS, 0x1c, 0)\n    next_event = lit_until = 0\n    while True:\n        data = bus.read_i2c_block_data(ADDRESS, 0x3b, 6)\n        axes = [int.from_bytes(bytes(data[i:i + 2]), 'big', signed=True) / 16384\n                for i in (0, 2, 4)]\n        magnitude = sqrt(sum(axis ** 2 for axis in axes))\n        now = monotonic()\n        if abs(magnitude - 1) >= 0.35 and now >= next_event:\n            log.write(f'{datetime.now().isoformat(timespec=\"seconds\")} {magnitude:.2f} g' + chr(10))\n            log.flush()\n            next_event, lit_until = now + 1, now + 0.3\n        lamp.value = now < lit_until\n        sleep(0.02)\n",
+  "notes": [
+    [
+      "BCM numaralandırma",
+      "LED() çağrısındaki sayılar BCM numaralarıdır. Kabloları fiziksel pin numarasına göre tak."
+    ],
+    [
+      "Akım sınırı",
+      "Her LED'in seri direnci kendi hattında kalmalıdır."
+    ],
+    [
+      "Beklenen sonuç",
+      "Kartı güvenli biçimde hafifçe sarsınca LED kısa süre yanar ve hareket.log dosyasına satır eklenir."
+    ]
+  ]
+}

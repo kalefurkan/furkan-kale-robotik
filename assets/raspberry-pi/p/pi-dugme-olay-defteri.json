@@ -1,0 +1,45 @@
+{
+  "parts": [
+    "Raspberry Pi 4 veya 5 ve USB-C güç kaynağı",
+    "1 × anlık basmalı buton",
+    "2 × ek bağlantı kablosu",
+    "1 × ikinci anlık basmalı buton",
+    "2 × ek bağlantı kablosu"
+  ],
+  "wiring": [
+    [
+      "Fiziksel pin 16 · BCM GPIO23",
+      "Buton A"
+    ],
+    [
+      "Buton B",
+      "Fiziksel pin 20 · GND"
+    ],
+    [
+      "Fiziksel pin 22 · BCM GPIO25",
+      "İkinci buton A"
+    ],
+    [
+      "İkinci buton B",
+      "Fiziksel pin 30 · GND"
+    ]
+  ],
+  "img": "assets/raspberry-pi/pi-dugme-olay-defteri.png",
+  "steps": [
+    "Enerjiyi kes. Bağlantıları tablodaki fiziksel pin numaralarına göre kur.",
+    "Raspberry Pi OS'de gpiozero yoksa sudo apt install python3-gpiozero komutuyla kur.",
+    "Kodu proje.py olarak kaydet, python3 proje.py ile çalıştır. Durdurmak için Ctrl+C kullan.",
+    "İlk düğmenin olayları basla, ikinci düğmenin olayları bitir olarak kaydedilir."
+  ],
+  "code": "from datetime import datetime, timezone\nfrom queue import SimpleQueue\nfrom gpiozero import Button\nimport csv\n\nevents = SimpleQueue()\nwith Button(23, bounce_time=0.05) as begin, Button(25, bounce_time=0.05) as finish:\n    def event(kind):\n        events.put((datetime.now(timezone.utc).isoformat(), kind))\n    begin.when_pressed = lambda: event('basla')\n    finish.when_pressed = lambda: event('bitir')\n    with open('tus-olaylari.csv', 'a', newline='', encoding='utf-8') as file:\n        writer = csv.writer(file)\n        if file.tell() == 0:\n            writer.writerow(('zaman_utc', 'kategori'))\n        while True:\n            row = events.get()\n            writer.writerow(row)\n            file.flush()\n            print(*row)\n",
+  "notes": [
+    [
+      "BCM numaralandırma",
+      "LED() çağrısındaki sayılar BCM numaralarıdır. Kabloları fiziksel pin numarasına göre tak."
+    ],
+    [
+      "Beklenen sonuç",
+      "İlk düğmenin olayları basla, ikinci düğmenin olayları bitir olarak kaydedilir."
+    ]
+  ]
+}

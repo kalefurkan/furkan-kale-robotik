@@ -1,0 +1,89 @@
+{
+  "parts": [
+    "Raspberry Pi 4 veya 5 ve USB-C güç kaynağı",
+    "1 × ikinci anlık basmalı buton",
+    "2 × ek bağlantı kablosu",
+    "1 × sol 3,3 V uyumlu aktif düşük yansıma modülü",
+    "3 × ek bağlantı kablosu",
+    "1 × L298N sürücü modülü (koruma diyotlu, 5 V regülatörlü)",
+    "1 × 6–12 V DC motor ve mekanik sabitleme",
+    "1 × akım sınırlamalı 9 V motor beslemesi",
+    "8 × bağlantı kablosu"
+  ],
+  "wiring": [
+    [
+      "Fiziksel pin 22 · BCM GPIO25",
+      "İkinci buton A"
+    ],
+    [
+      "İkinci buton B",
+      "Fiziksel pin 30 · GND"
+    ],
+    [
+      "Fiziksel pin 1 · 3,3 V",
+      "Modül 1 VCC"
+    ],
+    [
+      "Fiziksel pin 20 · GND",
+      "Modül 1 GND"
+    ],
+    [
+      "Fiziksel pin 16 · BCM GPIO23",
+      "Modül 1 OUT"
+    ],
+    [
+      "Fiziksel pin 32 · BCM GPIO12",
+      "L298N ENA"
+    ],
+    [
+      "Fiziksel pin 35 · BCM GPIO19",
+      "L298N IN1"
+    ],
+    [
+      "Fiziksel pin 36 · BCM GPIO16",
+      "L298N IN2"
+    ],
+    [
+      "Fiziksel pin 34 · GND",
+      "L298N GND"
+    ],
+    [
+      "Harici 9 V +",
+      "L298N motor beslemesi (12V)"
+    ],
+    [
+      "Harici 9 V −",
+      "L298N GND"
+    ],
+    [
+      "L298N OUT1",
+      "Motor A"
+    ],
+    [
+      "L298N OUT2",
+      "Motor B"
+    ]
+  ],
+  "img": "assets/raspberry-pi/pi-mini-tasima-bandi.png",
+  "steps": [
+    "Enerjiyi kes. Bağlantıları tablodaki fiziksel pin numaralarına göre kur.",
+    "Raspberry Pi OS'de gpiozero yoksa sudo apt install python3-gpiozero komutuyla kur.",
+    "ENA ve ENB köprülerini çıkar; PWM uçlarını tabloya göre bağla.",
+    "L298N’in 5 V mantık regülatörünü 9 V motor kaynağıyla kullanım için modül kılavuzuna göre ayarla. 5 V çıkışını Pi’ye bağlama.",
+    "İlk denemeyi tekerlekler havadayken yap. İleri komutunda bir tekerlek ters dönüyorsa o motorun iki ucunu enerji kapalıyken yer değiştir.",
+    "Küçük, düşük kuvvetli eğitim maketi kullan. Optik çıkış nesne görüldüğünde düşük olmalı.",
+    "Kodu proje.py olarak kaydet, python3 proje.py ile çalıştır. Durdurmak için Ctrl+C kullan.",
+    "İkinci buton bandı başlatır. Nesne optik modülü tetiklerse bant durur. Üç saniyede nesne yoksa da durur."
+  ],
+  "code": "from gpiozero import Button, Motor\nfrom time import monotonic, sleep\n\nwith Button(25, bounce_time=0.04) as start, Button(23, bounce_time=0.02) as gate, Motor(\n    19, 16, enable=12\n) as belt:\n    while True:\n        start.wait_for_press()\n        if gate.is_pressed:\n            print('Kapı dolu; bant başlamadı.')\n        else:\n            try:\n                timeout = monotonic() + 3\n                belt.forward(0.45)\n                while monotonic() < timeout and not gate.is_pressed:\n                    sleep(0.01)\n            finally:\n                belt.stop()\n            print('Nesne bulundu.' if gate.is_pressed else 'Süre doldu.')\n        start.wait_for_release()\n",
+  "notes": [
+    [
+      "BCM numaralandırma",
+      "LED() çağrısındaki sayılar BCM numaralarıdır. Kabloları fiziksel pin numarasına göre tak."
+    ],
+    [
+      "Beklenen sonuç",
+      "İkinci buton bandı başlatır. Nesne optik modülü tetiklerse bant durur. Üç saniyede nesne yoksa da durur."
+    ]
+  ]
+}

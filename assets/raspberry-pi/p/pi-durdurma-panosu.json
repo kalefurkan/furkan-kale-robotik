@@ -1,0 +1,64 @@
+{
+  "parts": [
+    "Raspberry Pi 4 veya 5 ve USB-C güç kaynağı",
+    "1 × LED (kırmızı)",
+    "1 × 330 Ω direnç",
+    "3 × bağlantı kablosu",
+    "1 × anlık basmalı buton",
+    "2 × ek bağlantı kablosu",
+    "1 × ikinci anlık basmalı buton",
+    "2 × ek bağlantı kablosu"
+  ],
+  "wiring": [
+    [
+      "Fiziksel pin 11 · BCM GPIO17",
+      "LED 1 anot (+)"
+    ],
+    [
+      "LED 1 katot (−)",
+      "330 Ω direnç 1, uç A"
+    ],
+    [
+      "Direnç 1, uç B",
+      "Fiziksel pin 6 · GND"
+    ],
+    [
+      "Fiziksel pin 16 · BCM GPIO23",
+      "Buton A"
+    ],
+    [
+      "Buton B",
+      "Fiziksel pin 20 · GND"
+    ],
+    [
+      "Fiziksel pin 22 · BCM GPIO25",
+      "İkinci buton A"
+    ],
+    [
+      "İkinci buton B",
+      "Fiziksel pin 30 · GND"
+    ]
+  ],
+  "img": "assets/raspberry-pi/pi-durdurma-panosu.png",
+  "steps": [
+    "Enerjiyi kes. Bağlantıları tablodaki fiziksel pin numaralarına göre kur.",
+    "Raspberry Pi OS'de gpiozero yoksa sudo apt install python3-gpiozero komutuyla kur.",
+    "Kodu proje.py olarak kaydet, python3 proje.py ile çalıştır. Durdurmak için Ctrl+C kullan.",
+    "Durdurma tuşu LED’i söndürür. Yeniden başlatmak için diğer tuşa yeniden bas. Bu bir LED eğitim maketidir."
+  ],
+  "code": "from gpiozero import Button, LED\nfrom time import sleep\n\nwith Button(23, bounce_time=0.02) as stop, Button(25, bounce_time=0.02) as restart, LED(17) as lamp:\n    running = False\n    previous = False\n    while True:\n        pressed = restart.is_pressed\n        if stop.is_pressed:\n            running = False\n        elif pressed and not previous:\n            running = True\n        lamp.value = running\n        previous = pressed\n        sleep(0.01)\n",
+  "notes": [
+    [
+      "BCM numaralandırma",
+      "LED() çağrısındaki sayılar BCM numaralarıdır. Kabloları fiziksel pin numarasına göre tak."
+    ],
+    [
+      "Akım sınırı",
+      "Her LED'in seri direnci kendi hattında kalmalıdır."
+    ],
+    [
+      "Beklenen sonuç",
+      "Durdurma tuşu LED’i söndürür. Yeniden başlatmak için diğer tuşa yeniden bas. Bu bir LED eğitim maketidir."
+    ]
+  ]
+}

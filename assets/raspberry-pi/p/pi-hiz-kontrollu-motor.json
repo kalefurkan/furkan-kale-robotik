@@ -1,0 +1,79 @@
+{
+  "parts": [
+    "Raspberry Pi 4 veya 5 ve USB-C güç kaynağı",
+    "1 × sol 3,3 V uyumlu aktif düşük Hall modülü",
+    "3 × ek bağlantı kablosu",
+    "1 × L298N sürücü modülü (koruma diyotlu, 5 V regülatörlü)",
+    "1 × 6–12 V DC motor ve mekanik sabitleme",
+    "1 × akım sınırlamalı 9 V motor beslemesi",
+    "8 × bağlantı kablosu"
+  ],
+  "wiring": [
+    [
+      "Fiziksel pin 1 · 3,3 V",
+      "Modül 1 VCC"
+    ],
+    [
+      "Fiziksel pin 20 · GND",
+      "Modül 1 GND"
+    ],
+    [
+      "Fiziksel pin 16 · BCM GPIO23",
+      "Modül 1 DO"
+    ],
+    [
+      "Fiziksel pin 32 · BCM GPIO12",
+      "L298N ENA"
+    ],
+    [
+      "Fiziksel pin 35 · BCM GPIO19",
+      "L298N IN1"
+    ],
+    [
+      "Fiziksel pin 36 · BCM GPIO16",
+      "L298N IN2"
+    ],
+    [
+      "Fiziksel pin 34 · GND",
+      "L298N GND"
+    ],
+    [
+      "Harici 9 V +",
+      "L298N motor beslemesi (12V)"
+    ],
+    [
+      "Harici 9 V −",
+      "L298N GND"
+    ],
+    [
+      "L298N OUT1",
+      "Motor A"
+    ],
+    [
+      "L298N OUT2",
+      "Motor B"
+    ]
+  ],
+  "img": "assets/raspberry-pi/pi-hiz-kontrollu-motor.png",
+  "steps": [
+    "Enerjiyi kes. Bağlantıları tablodaki fiziksel pin numaralarına göre kur.",
+    "Raspberry Pi OS'de gpiozero yoksa sudo apt install python3-gpiozero komutuyla kur.",
+    "ENA ve ENB köprülerini çıkar; PWM uçlarını tabloya göre bağla.",
+    "L298N’in 5 V mantık regülatörünü 9 V motor kaynağıyla kullanım için modül kılavuzuna göre ayarla. 5 V çıkışını Pi’ye bağlama.",
+    "İlk denemeyi tekerlekler havadayken yap. İleri komutunda bir tekerlek ters dönüyorsa o motorun iki ucunu enerji kapalıyken yer değiştir.",
+    "Mıknatısı sabit ve korumalı bir kola tak; önce elle çevirerek darbe aldığını kontrol et.",
+    "Kodu proje.py olarak kaydet, python3 proje.py ile çalıştır. Durdurmak için Ctrl+C kullan.",
+    "Maket diskte tek mıknatıs kullan. PWM hedefe göre değişir. Darbe kesilirse veya 20 saniye dolarsa motor durur."
+  ],
+  "code": "from gpiozero import Button, Motor\nfrom queue import Empty, SimpleQueue\nfrom time import monotonic, sleep\n\nedges = SimpleQueue()\ntarget = 120\nwith Button(23, bounce_time=0.003) as hall, Motor(19, 16, enable=12) as actuator:\n    hall.when_pressed = lambda: edges.put(monotonic())\n    previous = None\n    rpm = 0.0\n    duty = 0.4\n    started = monotonic()\n    try:\n        actuator.forward(duty)\n        while monotonic() - started < 20:\n            try:\n                edge = edges.get(timeout=0.2)\n            except Empty:\n                if monotonic() - (previous if previous is not None else started) > 1.5:\n                    print('Darbe yok: motor durdu.')\n                    break\n                continue\n            if previous is not None:\n                measured = 60 / max(0.05, edge - previous)\n                rpm = measured if rpm == 0 else 0.7 * rpm + 0.3 * measured\n                duty = min(0.75, max(0.25, duty + 0.001 * (target - rpm)))\n                actuator.forward(duty)\n                print(f'Hedef {target} · ölçülen {rpm:.0f} RPM · PWM {duty:.0%}')\n            previous = edge\n    finally:\n        actuator.stop()\n",
+  "notes": [
+    [
+      "BCM numaralandırma",
+      "LED() çağrısındaki sayılar BCM numaralarıdır. Kabloları fiziksel pin numarasına göre tak."
+    ],
+    [
+      "Beklenen sonuç",
+      "Maket diskte tek mıknatıs kullan. PWM hedefe göre değişir. Darbe kesilirse veya 20 saniye dolarsa motor durur."
+    ]
+  ]
+}

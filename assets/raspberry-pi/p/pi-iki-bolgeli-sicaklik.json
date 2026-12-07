@@ -1,0 +1,81 @@
+{
+  "parts": [
+    "Raspberry Pi 4 veya 5 ve USB-C güç kaynağı",
+    "1 × LED (kırmızı)",
+    "1 × 330 Ω direnç",
+    "3 × bağlantı kablosu",
+    "2 × DS18B20",
+    "1 × 4,7 kΩ çekme direnci",
+    "8 × ek bağlantı kablosu"
+  ],
+  "wiring": [
+    [
+      "Fiziksel pin 11 · BCM GPIO17",
+      "LED 1 anot (+)"
+    ],
+    [
+      "LED 1 katot (−)",
+      "330 Ω direnç 1, uç A"
+    ],
+    [
+      "Direnç 1, uç B",
+      "Fiziksel pin 6 · GND"
+    ],
+    [
+      "Fiziksel pin 1 · 3,3 V",
+      "4,7 kΩ uç A"
+    ],
+    [
+      "4,7 kΩ uç B",
+      "Fiziksel pin 7 · BCM GPIO4"
+    ],
+    [
+      "Fiziksel pin 1 · 3,3 V",
+      "DS18B20 1 VDD"
+    ],
+    [
+      "Fiziksel pin 7 · BCM GPIO4",
+      "DS18B20 1 DQ"
+    ],
+    [
+      "Fiziksel pin 20 · GND",
+      "DS18B20 1 GND"
+    ],
+    [
+      "Fiziksel pin 1 · 3,3 V",
+      "DS18B20 2 VDD"
+    ],
+    [
+      "Fiziksel pin 7 · BCM GPIO4",
+      "DS18B20 2 DQ"
+    ],
+    [
+      "Fiziksel pin 20 · GND",
+      "DS18B20 2 GND"
+    ]
+  ],
+  "img": "assets/raspberry-pi/pi-iki-bolgeli-sicaklik.png",
+  "steps": [
+    "Enerjiyi kes. Bağlantıları tablodaki fiziksel pin numaralarına göre kur.",
+    "Raspberry Pi OS'de gpiozero yoksa sudo apt install python3-gpiozero komutuyla kur.",
+    "sudo raspi-config ile 1-Wire arabirimini etkinleştir ve Pi’yi yeniden başlat.",
+    "ls /sys/bus/w1/devices/ komutuyla 28- ile başlayan sensör kimliklerini kontrol et.",
+    "Kodu proje.py olarak kaydet, python3 proje.py ile çalıştır. Durdurmak için Ctrl+C kullan.",
+    "İç sensörü önce tek başına bağlayıp kimliğini not al. İkisini bağlayınca terminal her iki sıcaklığı gösterir; fark 3 °C’ye ulaşırsa LED yanar."
+  ],
+  "code": "from pathlib import Path\nfrom time import sleep\nfrom gpiozero import LED\n\ndef temperature(sensor):\n    lines = (sensor / 'w1_slave').read_text().splitlines()\n    if len(lines) != 2 or not lines[0].endswith('YES') or 't=' not in lines[1]:\n        raise ValueError('Sensör doğrulama veya veri hatası')\n    return int(lines[1].split('t=', 1)[1]) / 1000\n\nsensors = sorted(Path('/sys/bus/w1/devices').glob('28-*'))\n\nif len(sensors) != 2:\n    raise SystemExit('İki DS18B20 bağla.')\nby_id = {sensor.name: sensor for sensor in sensors}\nprint('Sensör kimlikleri:', ', '.join(by_id))\ninside = input('İç sensör kimliği: ').strip()\nif inside not in by_id:\n    raise SystemExit('Kimlik bulunamadı.')\noutside = next(key for key in by_id if key != inside)\nwith LED(17) as lamp:\n    while True:\n        try:\n            a = temperature(by_id[inside])\n            b = temperature(by_id[outside])\n            print(f'İç: {a:.2f} °C · Dış: {b:.2f} °C · Fark: {a-b:+.2f} °C')\n            lamp.value = abs(a - b) >= 3\n        except (OSError, ValueError) as error:\n            print(error)\n            lamp.off()\n        sleep(1)\n",
+  "notes": [
+    [
+      "BCM numaralandırma",
+      "LED() çağrısındaki sayılar BCM numaralarıdır. Kabloları fiziksel pin numarasına göre tak."
+    ],
+    [
+      "Akım sınırı",
+      "Her LED'in seri direnci kendi hattında kalmalıdır."
+    ],
+    [
+      "Beklenen sonuç",
+      "İç sensörü önce tek başına bağlayıp kimliğini not al. İkisini bağlayınca terminal her iki sıcaklığı gösterir; fark 3 °C’ye ulaşırsa LED yanar."
+    ]
+  ]
+}

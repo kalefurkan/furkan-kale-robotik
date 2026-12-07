@@ -1,0 +1,66 @@
+{
+  "parts": [
+    "Raspberry Pi 4 veya 5 ve USB-C güç kaynağı",
+    "1 × LED (kırmızı)",
+    "1 × 330 Ω direnç",
+    "3 × bağlantı kablosu",
+    "1 × anlık basmalı buton",
+    "2 × ek bağlantı kablosu",
+    "1 × ikinci anlık basmalı buton",
+    "2 × ek bağlantı kablosu"
+  ],
+  "wiring": [
+    [
+      "Fiziksel pin 11 · BCM GPIO17",
+      "LED 1 anot (+)"
+    ],
+    [
+      "LED 1 katot (−)",
+      "330 Ω direnç 1, uç A"
+    ],
+    [
+      "Direnç 1, uç B",
+      "Fiziksel pin 6 · GND"
+    ],
+    [
+      "Fiziksel pin 16 · BCM GPIO23",
+      "Buton A"
+    ],
+    [
+      "Buton B",
+      "Fiziksel pin 20 · GND"
+    ],
+    [
+      "Fiziksel pin 22 · BCM GPIO25",
+      "İkinci buton A"
+    ],
+    [
+      "İkinci buton B",
+      "Fiziksel pin 30 · GND"
+    ]
+  ],
+  "img": "assets/raspberry-pi/pi-sesli-mini-gosteri.png",
+  "steps": [
+    "Enerjiyi kes. Bağlantıları tablodaki fiziksel pin numaralarına göre kur.",
+    "Raspberry Pi OS'de gpiozero yoksa sudo apt install python3-gpiozero komutuyla kur.",
+    "sudo apt install alsa-utils ile aplay aracını kur.",
+    "HDMI ekrana veya Pi OS’nin tanıdığı bir ses aygıtına hoparlör bağla. merhaba.wav ve final.wav dosyalarını proje.py yanına koy.",
+    "Kodu proje.py olarak kaydet, python3 proje.py ile çalıştır. Durdurmak için Ctrl+C kullan.",
+    "İki tuş farklı klipleri Pi’nin ses çıkışında oynatır. Çalma sırasında LED yanar."
+  ],
+  "code": "from gpiozero import Button, LED\nfrom pathlib import Path\nfrom queue import Queue, Full\nfrom subprocess import run\n\nclips = ('merhaba.wav', 'final.wav')\nif not all(Path(clip).is_file() for clip in clips):\n    raise SystemExit('İki WAV dosyasını proje klasörüne ekle.')\nevents = Queue(maxsize=3)\nwith Button(23, bounce_time=0.05) as first, Button(25, bounce_time=0.05) as second, LED(17) as busy:\n    def enqueue(index):\n        try:\n            events.put_nowait(index)\n        except Full:\n            pass\n    first.when_pressed = lambda: enqueue(0)\n    second.when_pressed = lambda: enqueue(1)\n    while True:\n        clip = clips[events.get()]\n        busy.on()\n        try:\n            run(['aplay', '-q', clip], check=True)\n        finally:\n            busy.off()\n",
+  "notes": [
+    [
+      "BCM numaralandırma",
+      "LED() çağrısındaki sayılar BCM numaralarıdır. Kabloları fiziksel pin numarasına göre tak."
+    ],
+    [
+      "Akım sınırı",
+      "Her LED'in seri direnci kendi hattında kalmalıdır."
+    ],
+    [
+      "Beklenen sonuç",
+      "İki tuş farklı klipleri Pi’nin ses çıkışında oynatır. Çalma sırasında LED yanar."
+    ]
+  ]
+}

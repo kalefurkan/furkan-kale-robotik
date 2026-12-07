@@ -1,0 +1,107 @@
+{
+  "parts": [
+    "Raspberry Pi 4 veya 5 ve USB-C güç kaynağı",
+    "1 × 3,3 V uyumlu VL53L0X modülü",
+    "4 × ek bağlantı kablosu",
+    "1 × L298N sürücü modülü (koruma diyotlu, 5 V regülatörlü)",
+    "1 × 6–12 V DC motor ve mekanik sabitleme",
+    "1 × akım sınırlamalı 9 V motor beslemesi",
+    "8 × bağlantı kablosu",
+    "1 × ikinci DC motor",
+    "5 × ek bağlantı kablosu"
+  ],
+  "wiring": [
+    [
+      "Fiziksel pin 1 · 3,3 V",
+      "Modül VCC"
+    ],
+    [
+      "Fiziksel pin 9 · GND",
+      "Modül GND"
+    ],
+    [
+      "Fiziksel pin 3 · BCM GPIO2 · SDA",
+      "Modül SDA"
+    ],
+    [
+      "Fiziksel pin 5 · BCM GPIO3 · SCL",
+      "Modül SCL"
+    ],
+    [
+      "Fiziksel pin 32 · BCM GPIO12",
+      "L298N ENA"
+    ],
+    [
+      "Fiziksel pin 35 · BCM GPIO19",
+      "L298N IN1"
+    ],
+    [
+      "Fiziksel pin 36 · BCM GPIO16",
+      "L298N IN2"
+    ],
+    [
+      "Fiziksel pin 34 · GND",
+      "L298N GND"
+    ],
+    [
+      "Harici 9 V +",
+      "L298N motor beslemesi (12V)"
+    ],
+    [
+      "Harici 9 V −",
+      "L298N GND"
+    ],
+    [
+      "L298N OUT1",
+      "Motor A"
+    ],
+    [
+      "L298N OUT2",
+      "Motor B"
+    ],
+    [
+      "Fiziksel pin 33 · BCM GPIO13",
+      "L298N ENB"
+    ],
+    [
+      "Fiziksel pin 38 · BCM GPIO20",
+      "L298N IN3"
+    ],
+    [
+      "Fiziksel pin 40 · BCM GPIO21",
+      "L298N IN4"
+    ],
+    [
+      "L298N OUT3",
+      "İkinci motor A"
+    ],
+    [
+      "L298N OUT4",
+      "İkinci motor B"
+    ]
+  ],
+  "img": "assets/raspberry-pi/pi-engel-algilayan-arac.png",
+  "steps": [
+    "Enerjiyi kes. Bağlantıları tablodaki fiziksel pin numaralarına göre kur.",
+    "Raspberry Pi OS'de gpiozero yoksa sudo apt install python3-gpiozero komutuyla kur.",
+    "Raspberry Pi yapılandırmasından I²C arabirimini etkinleştir.",
+    "ENA ve ENB köprülerini çıkar; PWM uçlarını tabloya göre bağla.",
+    "L298N’in 5 V mantık regülatörünü 9 V motor kaynağıyla kullanım için modül kılavuzuna göre ayarla. 5 V çıkışını Pi’ye bağlama.",
+    "İlk denemeyi tekerlekler havadayken yap. İleri komutunda bir tekerlek ters dönüyorsa o motorun iki ucunu enerji kapalıyken yer değiştir.",
+    "Python sanal ortamına python -m pip install adafruit-circuitpython-vl53l0x ile sürücüyü kur.",
+    "Devreyi yalnızca yerde, kısa bir deney parkurunda kullan. Bir güvenlik sistemi olarak kullanma.",
+    "Kodu proje.py olarak kaydet, python3 proje.py ile çalıştır. Durdurmak için Ctrl+C kullan.",
+    "Engel 220 mm veya daha yakındaysa araç ileri gitmek yerine kısa bir yerinde dönüş yapar. Ölçüm aralık dışındaysa durur."
+  ],
+  "code": "import board\nimport adafruit_vl53l0x\nfrom time import sleep\nfrom gpiozero import Motor\n\nwith Motor(19, 16, enable=12) as left, Motor(20, 21, enable=13) as right:\n\n    sensor = adafruit_vl53l0x.VL53L0X(board.I2C())\n    try:\n        while True:\n            # Her ölçümden önce motorları durdur; geçersiz okuyuşta yürütme.\n            left.stop()\n            right.stop()\n            mm = sensor.range\n            if not 40 <= mm <= 1000:\n                sleep(0.10)\n            elif mm <= 220:\n                left.backward(0.4)\n                right.forward(0.4)\n                sleep(0.2)\n            else:\n                left.forward(0.45)\n                right.forward(0.45)\n                sleep(0.1)\n    finally:\n        left.stop()\n        right.stop()\n",
+  "notes": [
+    [
+      "BCM numaralandırma",
+      "LED() çağrısındaki sayılar BCM numaralarıdır. Kabloları fiziksel pin numarasına göre tak."
+    ],
+    [
+      "Beklenen sonuç",
+      "Engel 220 mm veya daha yakındaysa araç ileri gitmek yerine kısa bir yerinde dönüş yapar. Ölçüm aralık dışındaysa durur."
+    ]
+  ]
+}

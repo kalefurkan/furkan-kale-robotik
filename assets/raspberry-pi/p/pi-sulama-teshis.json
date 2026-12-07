@@ -1,0 +1,133 @@
+{
+  "parts": [
+    "Raspberry Pi 4 veya 5 ve USB-C güç kaynağı",
+    "1 × LED (kırmızı)",
+    "1 × 330 Ω direnç",
+    "3 × bağlantı kablosu",
+    "1 × MCP3008 DIP-16",
+    "1 × 3,3 V kapasitif toprak nem sensörü",
+    "1 × L298N sürücü modülü (koruma diyotlu, 5 V regülatörlü)",
+    "1 × 6–12 V DC motor ve mekanik sabitleme",
+    "1 × akım sınırlamalı 9 V motor beslemesi",
+    "8 × bağlantı kablosu"
+  ],
+  "wiring": [
+    [
+      "Fiziksel pin 11 · BCM GPIO17",
+      "LED 1 anot (+)"
+    ],
+    [
+      "LED 1 katot (−)",
+      "330 Ω direnç 1, uç A"
+    ],
+    [
+      "Direnç 1, uç B",
+      "Fiziksel pin 6 · GND"
+    ],
+    [
+      "Fiziksel pin 1 · 3,3 V",
+      "MCP3008 VDD (16)"
+    ],
+    [
+      "Fiziksel pin 17 · 3,3 V",
+      "MCP3008 VREF (15)"
+    ],
+    [
+      "Fiziksel pin 20 · GND",
+      "MCP3008 AGND (14)"
+    ],
+    [
+      "Fiziksel pin 25 · GND",
+      "MCP3008 DGND (9)"
+    ],
+    [
+      "Fiziksel pin 23 · BCM GPIO11 · SCLK",
+      "MCP3008 CLK (13)"
+    ],
+    [
+      "Fiziksel pin 21 · BCM GPIO9 · MISO",
+      "MCP3008 DOUT (12)"
+    ],
+    [
+      "Fiziksel pin 19 · BCM GPIO10 · MOSI",
+      "MCP3008 DIN (11)"
+    ],
+    [
+      "Fiziksel pin 24 · BCM GPIO8 · CE0",
+      "MCP3008 CS (10)"
+    ],
+    [
+      "Fiziksel pin 1 · 3,3 V",
+      "Sensör VCC"
+    ],
+    [
+      "Sensör OUT",
+      "MCP3008 CH0 (1)"
+    ],
+    [
+      "Sensör GND",
+      "Fiziksel pin 30 · GND"
+    ],
+    [
+      "Fiziksel pin 32 · BCM GPIO12",
+      "L298N ENA"
+    ],
+    [
+      "Fiziksel pin 35 · BCM GPIO19",
+      "L298N IN1"
+    ],
+    [
+      "Fiziksel pin 36 · BCM GPIO16",
+      "L298N IN2"
+    ],
+    [
+      "Fiziksel pin 34 · GND",
+      "L298N GND"
+    ],
+    [
+      "Harici 9 V +",
+      "L298N motor beslemesi (12V)"
+    ],
+    [
+      "Harici 9 V −",
+      "L298N GND"
+    ],
+    [
+      "L298N OUT1",
+      "Motor A"
+    ],
+    [
+      "L298N OUT2",
+      "Motor B"
+    ]
+  ],
+  "img": "assets/raspberry-pi/pi-sulama-teshis.png",
+  "steps": [
+    "Enerjiyi kes. Bağlantıları tablodaki fiziksel pin numaralarına göre kur.",
+    "Raspberry Pi OS'de gpiozero yoksa sudo apt install python3-gpiozero komutuyla kur.",
+    "Raspberry Pi yapılandırmasından SPI arabirimini etkinleştir. MCP3008'i 3,3 V ile besle.",
+    "İlk denemede pompa yerine devre görselindeki DC motoru kullan. Bu proje motorlu bir sulama maketidir.",
+    "ENA köprüsünü çıkar. L298N 5 V mantık beslemesini modül talimatına göre yapılandır. Pi ile sürücünün GND’si ortak olmalı.",
+    "Kodu proje.py olarak kaydet, python3 proje.py ile çalıştır. Durdurmak için Ctrl+C kullan.",
+    "Kuru örnekte motor en fazla bir saniye döner. Sinyal 0 V veya 3,3 V’a yaklaşırsa motor durur ve LED yanar."
+  ],
+  "code": "from collections import deque\nfrom statistics import median\nfrom time import monotonic, sleep\nfrom gpiozero import MCP3008, Motor, LED\n\nwith MCP3008(channel=0) as adc, LED(17) as warning, Motor(\n    forward=19, backward=16, enable=12, pwm=True\n) as pump:\n    def reference(prompt):\n        input(prompt)\n        values = []\n        for _ in range(12):\n            values.append(adc.value)\n            sleep(0.05)\n        return median(values)\n\n    dry = reference('Prob kuru topraktayken Enter: ')\n    wet = reference('Prob nemli topraktayken Enter: ')\n    if not (0.02 < dry < 0.98 and 0.02 < wet < 0.98 and abs(wet - dry) >= 0.08):\n        raise SystemExit('Kalibrasyon geçersiz; motor kapalı.')\n    next_cycle = monotonic()\n    stop_at = 0\n    history = deque(maxlen=5)\n    try:\n        while True:\n            raw = adc.value\n            now = monotonic()\n            if not 0.02 < raw < 0.98:\n                pump.stop()\n                history.clear()\n                stop_at = 0\n                next_cycle = now + 10\n                warning.on()\n            else:\n                history.append(raw)\n                warning.off()\n                if stop_at and now >= stop_at:\n                    pump.stop()\n                    stop_at = 0\n                if len(history) == 5 and now >= next_cycle:\n                    moisture = (median(history) - dry) / (wet - dry)\n                    print(f'Bağıl nem: {moisture:.0%}')\n                    if moisture < 0.25:\n                        pump.forward(1)\n                        stop_at = now + 1\n                    next_cycle = now + 10\n            sleep(0.1)\n    finally:\n        pump.stop()\n",
+  "notes": [
+    [
+      "BCM numaralandırma",
+      "LED() çağrısındaki sayılar BCM numaralarıdır. Kabloları fiziksel pin numarasına göre tak."
+    ],
+    [
+      "Akım sınırı",
+      "Her LED'in seri direnci kendi hattında kalmalıdır."
+    ],
+    [
+      "Beklenen sonuç",
+      "Kuru örnekte motor en fazla bir saniye döner. Sinyal 0 V veya 3,3 V’a yaklaşırsa motor durur ve LED yanar."
+    ],
+    [
+      "SPI",
+      "Varsayılan SPI0 CE0 kullanılır. MCP3008 pin numaraları DIP-16 kılıfı esas alır."
+    ]
+  ]
+}

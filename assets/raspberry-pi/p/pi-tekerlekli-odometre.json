@@ -1,0 +1,55 @@
+{
+  "parts": [
+    "Raspberry Pi 4 veya 5 ve USB-C güç kaynağı",
+    "1 × sol 3,3 V uyumlu aktif düşük Hall modülü",
+    "3 × ek bağlantı kablosu",
+    "1 × sağ 3,3 V uyumlu aktif düşük Hall modülü",
+    "3 × ek bağlantı kablosu"
+  ],
+  "wiring": [
+    [
+      "Fiziksel pin 1 · 3,3 V",
+      "Modül 1 VCC"
+    ],
+    [
+      "Fiziksel pin 20 · GND",
+      "Modül 1 GND"
+    ],
+    [
+      "Fiziksel pin 16 · BCM GPIO23",
+      "Modül 1 DO"
+    ],
+    [
+      "Fiziksel pin 17 · 3,3 V",
+      "Modül 2 VCC"
+    ],
+    [
+      "Fiziksel pin 25 · GND",
+      "Modül 2 GND"
+    ],
+    [
+      "Fiziksel pin 22 · BCM GPIO25",
+      "Modül 2 DO"
+    ]
+  ],
+  "img": "assets/raspberry-pi/pi-tekerlekli-odometre.png",
+  "steps": [
+    "Enerjiyi kes. Bağlantıları tablodaki fiziksel pin numaralarına göre kur.",
+    "Raspberry Pi OS'de gpiozero yoksa sudo apt install python3-gpiozero komutuyla kur.",
+    "Her tekerleğe eşit aralıklı dört mıknatıs yerleştir. Sabitlemeleri kontrol et.",
+    "Yarıçapı, iki tekerlek merkezi arasındaki mesafeyi ve darbe sayısını kodda ölçtüğün değerlere göre ayarla.",
+    "Kodu proje.py olarak kaydet, python3 proje.py ile çalıştır. Durdurmak için Ctrl+C kullan.",
+    "Tekerlekleri elle ileri çevir. Eşit darbelerde açı yaklaşık sabit kalır. Bu tek kanallı devre geri dönüşü algılamaz."
+  ],
+  "code": "from gpiozero import Button\nfrom math import cos, sin, pi, degrees\nfrom queue import SimpleQueue\n\nPULSES = 4\nWHEEL_RADIUS = 0.032\nTRACK_WIDTH = 0.12\nSTEP = 2 * pi * WHEEL_RADIUS / PULSES\nevents = SimpleQueue()\nx = y = angle = 0.0\n\nwith Button(23, bounce_time=0.003) as left, Button(25, bounce_time=0.003) as right:\n    left.when_pressed = lambda: events.put((STEP, 0))\n    right.when_pressed = lambda: events.put((0, STEP))\n    while True:\n        dl, dr = events.get()\n        travel = (dl + dr) / 2\n        turn = (dr - dl) / TRACK_WIDTH\n        x += travel * cos(angle + turn / 2)\n        y += travel * sin(angle + turn / 2)\n        angle += turn\n        print(f'x: {x:.3f} m y: {y:.3f} m yön: {degrees(angle):.1f}°')\n",
+  "notes": [
+    [
+      "BCM numaralandırma",
+      "LED() çağrısındaki sayılar BCM numaralarıdır. Kabloları fiziksel pin numarasına göre tak."
+    ],
+    [
+      "Beklenen sonuç",
+      "Tekerlekleri elle ileri çevir. Eşit darbelerde açı yaklaşık sabit kalır. Bu tek kanallı devre geri dönüşü algılamaz."
+    ]
+  ]
+}

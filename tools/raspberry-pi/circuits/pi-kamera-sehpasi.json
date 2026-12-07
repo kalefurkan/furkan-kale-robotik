@@ -1,0 +1,288 @@
+{
+  "schemaVersion": 1,
+  "circuit": {
+    "schemaVersion": 1,
+    "components": [
+      {
+        "id": "pi",
+        "type": "raspberrypi",
+        "x": 90,
+        "y": 230,
+        "rotation": 0,
+        "props": {}
+      },
+      {
+        "id": "adc",
+        "type": "mcp3008",
+        "x": 205,
+        "y": 70,
+        "rotation": 0,
+        "props": {}
+      },
+      {
+        "id": "analog",
+        "type": "joystick",
+        "x": 460,
+        "y": 80,
+        "rotation": 0,
+        "props": {}
+      },
+      {
+        "id": "servo",
+        "type": "servo",
+        "x": 490,
+        "y": 105,
+        "rotation": 0,
+        "props": {}
+      },
+      {
+        "id": "supply",
+        "type": "psu",
+        "x": 490,
+        "y": 190,
+        "rotation": 0,
+        "props": {
+          "volts": 5
+        }
+      },
+      {
+        "id": "servo2",
+        "type": "servo",
+        "x": 590,
+        "y": 105,
+        "rotation": 0,
+        "props": {}
+      }
+    ],
+    "wires": [
+      {
+        "id": "w1",
+        "color": "#5296e8",
+        "from": {
+          "componentId": "pi",
+          "pinId": "P1"
+        },
+        "to": {
+          "componentId": "adc",
+          "pinId": "VDD"
+        }
+      },
+      {
+        "id": "w2",
+        "color": "#5296e8",
+        "from": {
+          "componentId": "pi",
+          "pinId": "P17"
+        },
+        "to": {
+          "componentId": "adc",
+          "pinId": "VREF"
+        }
+      },
+      {
+        "id": "w3",
+        "color": "#5296e8",
+        "from": {
+          "componentId": "pi",
+          "pinId": "P20"
+        },
+        "to": {
+          "componentId": "adc",
+          "pinId": "AGND"
+        }
+      },
+      {
+        "id": "w4",
+        "color": "#5296e8",
+        "from": {
+          "componentId": "pi",
+          "pinId": "P25"
+        },
+        "to": {
+          "componentId": "adc",
+          "pinId": "DGND"
+        }
+      },
+      {
+        "id": "w5",
+        "color": "#5296e8",
+        "from": {
+          "componentId": "pi",
+          "pinId": "P23"
+        },
+        "to": {
+          "componentId": "adc",
+          "pinId": "CLK"
+        }
+      },
+      {
+        "id": "w6",
+        "color": "#5296e8",
+        "from": {
+          "componentId": "pi",
+          "pinId": "P21"
+        },
+        "to": {
+          "componentId": "adc",
+          "pinId": "DOUT"
+        }
+      },
+      {
+        "id": "w7",
+        "color": "#5296e8",
+        "from": {
+          "componentId": "pi",
+          "pinId": "P19"
+        },
+        "to": {
+          "componentId": "adc",
+          "pinId": "DIN"
+        }
+      },
+      {
+        "id": "w8",
+        "color": "#5296e8",
+        "from": {
+          "componentId": "pi",
+          "pinId": "P24"
+        },
+        "to": {
+          "componentId": "adc",
+          "pinId": "CS"
+        }
+      },
+      {
+        "id": "w9",
+        "color": "#e84545",
+        "from": {
+          "componentId": "pi",
+          "pinId": "P1"
+        },
+        "to": {
+          "componentId": "analog",
+          "pinId": "VCC"
+        }
+      },
+      {
+        "id": "w10",
+        "color": "#6c7480",
+        "from": {
+          "componentId": "pi",
+          "pinId": "P30"
+        },
+        "to": {
+          "componentId": "analog",
+          "pinId": "GND"
+        }
+      },
+      {
+        "id": "w11",
+        "color": "#d4a545",
+        "from": {
+          "componentId": "analog",
+          "pinId": "VRX"
+        },
+        "to": {
+          "componentId": "adc",
+          "pinId": "CH0"
+        }
+      },
+      {
+        "id": "w12",
+        "color": "#d4a545",
+        "from": {
+          "componentId": "analog",
+          "pinId": "VRY"
+        },
+        "to": {
+          "componentId": "adc",
+          "pinId": "CH1"
+        }
+      },
+      {
+        "id": "w13",
+        "color": "#5296e8",
+        "from": {
+          "componentId": "pi",
+          "pinId": "P32"
+        },
+        "to": {
+          "componentId": "servo",
+          "pinId": "SIG"
+        }
+      },
+      {
+        "id": "w14",
+        "color": "#e84545",
+        "from": {
+          "componentId": "supply",
+          "pinId": "P"
+        },
+        "to": {
+          "componentId": "servo",
+          "pinId": "VCC"
+        }
+      },
+      {
+        "id": "w15",
+        "color": "#6c7480",
+        "from": {
+          "componentId": "supply",
+          "pinId": "N"
+        },
+        "to": {
+          "componentId": "servo",
+          "pinId": "GND"
+        }
+      },
+      {
+        "id": "w16",
+        "color": "#6c7480",
+        "from": {
+          "componentId": "supply",
+          "pinId": "N"
+        },
+        "to": {
+          "componentId": "pi",
+          "pinId": "P34"
+        }
+      },
+      {
+        "id": "w17",
+        "color": "#5296e8",
+        "from": {
+          "componentId": "pi",
+          "pinId": "P33"
+        },
+        "to": {
+          "componentId": "servo2",
+          "pinId": "SIG"
+        }
+      },
+      {
+        "id": "w18",
+        "color": "#e84545",
+        "from": {
+          "componentId": "supply",
+          "pinId": "P"
+        },
+        "to": {
+          "componentId": "servo2",
+          "pinId": "VCC"
+        }
+      },
+      {
+        "id": "w19",
+        "color": "#6c7480",
+        "from": {
+          "componentId": "supply",
+          "pinId": "N"
+        },
+        "to": {
+          "componentId": "servo2",
+          "pinId": "GND"
+        }
+      }
+    ]
+  }
+}

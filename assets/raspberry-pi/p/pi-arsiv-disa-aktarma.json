@@ -1,0 +1,67 @@
+{
+  "parts": [
+    "Raspberry Pi 4 veya 5 ve USB-C güç kaynağı",
+    "1 × anlık basmalı buton",
+    "2 × ek bağlantı kablosu",
+    "1 × ikinci anlık basmalı buton",
+    "2 × ek bağlantı kablosu",
+    "1 × 3,3 V SSD1306 OLED (128×64, 0x3C)",
+    "4 × ek bağlantı kablosu"
+  ],
+  "wiring": [
+    [
+      "Fiziksel pin 16 · BCM GPIO23",
+      "Buton A"
+    ],
+    [
+      "Buton B",
+      "Fiziksel pin 20 · GND"
+    ],
+    [
+      "Fiziksel pin 22 · BCM GPIO25",
+      "İkinci buton A"
+    ],
+    [
+      "İkinci buton B",
+      "Fiziksel pin 30 · GND"
+    ],
+    [
+      "Fiziksel pin 1 · 3,3 V",
+      "Modül VCC"
+    ],
+    [
+      "Fiziksel pin 9 · GND",
+      "Modül GND"
+    ],
+    [
+      "Fiziksel pin 3 · BCM GPIO2 · SDA",
+      "Modül SDA"
+    ],
+    [
+      "Fiziksel pin 5 · BCM GPIO3 · SCL",
+      "Modül SCL"
+    ]
+  ],
+  "img": "assets/raspberry-pi/pi-arsiv-disa-aktarma.png",
+  "steps": [
+    "Enerjiyi kes. Bağlantıları tablodaki fiziksel pin numaralarına göre kur.",
+    "Raspberry Pi OS'de gpiozero yoksa sudo apt install python3-gpiozero komutuyla kur.",
+    "Raspberry Pi yapılandırmasından I²C arabirimini etkinleştir.",
+    "61. projenin sicaklik.csv dosyasını proje.py ile aynı klasöre koy.",
+    "sudo apt install python3-venv ile sanal ortam desteğini kur. python3 -m venv --system-site-packages .venv ile ortamı oluştur ve source .venv/bin/activate ile aç.",
+    "python -m pip install adafruit-circuitpython-ssd1306 pillow komutuyla ekran paketlerini kur.",
+    "Kodu proje.py olarak kaydet, python3 proje.py ile çalıştır. Durdurmak için Ctrl+C kullan.",
+    "İlk tuşla 1, 3, 7 veya 30 günü seç. İkinci tuş sicaklik-aktarim.csv dosyasını oluşturur."
+  ],
+  "code": "from pathlib import Path\nfrom datetime import datetime, timedelta, timezone\nfrom time import sleep\nimport csv\nimport board\nimport adafruit_ssd1306\nfrom PIL import Image, ImageDraw\nfrom gpiozero import Button\n\npath = Path('sicaklik.csv')\nif not path.is_file():\n    raise SystemExit('Önce 61. projeyle sicaklik.csv oluştur.')\nscreen = adafruit_ssd1306.SSD1306_I2C(128, 64, board.I2C())\ndays = [1, 3, 7, 30]\nchoice = 0\n\ndef draw(message):\n    image = Image.new('1', (128, 64))\n    paint = ImageDraw.Draw(image)\n    paint.text((3, 5), f'Son {days[choice]} gun', fill=255)\n    paint.text((3, 28), message, fill=255)\n    screen.image(image)\n    screen.show()\n\nwith Button(23, bounce_time=0.05) as select, Button(25, bounce_time=0.05) as export:\n    draw('BIr: sec  Iki: kaydet')\n    while True:\n        if select.is_pressed:\n            choice = (choice + 1) % len(days)\n            draw('Bir: sec  Iki: kaydet')\n            select.wait_for_release()\n        if export.is_pressed:\n            after = datetime.now(timezone.utc) - timedelta(days=days[choice])\n            with path.open(newline='', encoding='utf-8') as data, open(\n                'sicaklik-aktarim.csv', 'w', newline='', encoding='utf-8'\n            ) as target:\n                reader = csv.DictReader(data)\n                writer = csv.DictWriter(target, fieldnames=['zaman_utc', 'sicaklik_c'])\n                writer.writeheader()\n                for row in reader:\n                    if datetime.fromisoformat(row['zaman_utc']) >= after:\n                        writer.writerow(row)\n            draw('CSV kaydedildi')\n            export.wait_for_release()\n        sleep(0.025)\n",
+  "notes": [
+    [
+      "BCM numaralandırma",
+      "LED() çağrısındaki sayılar BCM numaralarıdır. Kabloları fiziksel pin numarasına göre tak."
+    ],
+    [
+      "Beklenen sonuç",
+      "İlk tuşla 1, 3, 7 veya 30 günü seç. İkinci tuş sicaklik-aktarim.csv dosyasını oluşturur."
+    ]
+  ]
+}

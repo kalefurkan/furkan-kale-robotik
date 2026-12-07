@@ -1,0 +1,140 @@
+{
+  "schemaVersion": 1,
+  "circuit": {
+    "schemaVersion": 1,
+    "components": [
+      {
+        "id": "pi",
+        "type": "raspberrypi",
+        "x": 90,
+        "y": 230,
+        "rotation": 0,
+        "props": {}
+      },
+      {
+        "id": "pullup",
+        "type": "resistor",
+        "x": 450,
+        "y": 190,
+        "rotation": 0,
+        "props": {
+          "ohms": 4700
+        }
+      },
+      {
+        "id": "temperature1",
+        "type": "ds18b20",
+        "x": 500,
+        "y": 90,
+        "rotation": 0,
+        "props": {}
+      },
+      {
+        "id": "temperature2",
+        "type": "ds18b20",
+        "x": 580,
+        "y": 90,
+        "rotation": 0,
+        "props": {}
+      }
+    ],
+    "wires": [
+      {
+        "id": "w1",
+        "color": "#e84545",
+        "from": {
+          "componentId": "pi",
+          "pinId": "P1"
+        },
+        "to": {
+          "componentId": "pullup",
+          "pinId": "A"
+        }
+      },
+      {
+        "id": "w2",
+        "color": "#5296e8",
+        "from": {
+          "componentId": "pullup",
+          "pinId": "B"
+        },
+        "to": {
+          "componentId": "pi",
+          "pinId": "P7"
+        }
+      },
+      {
+        "id": "w3",
+        "color": "#e84545",
+        "from": {
+          "componentId": "pi",
+          "pinId": "P1"
+        },
+        "to": {
+          "componentId": "temperature1",
+          "pinId": "VDD"
+        }
+      },
+      {
+        "id": "w4",
+        "color": "#5296e8",
+        "from": {
+          "componentId": "pi",
+          "pinId": "P7"
+        },
+        "to": {
+          "componentId": "temperature1",
+          "pinId": "DQ"
+        }
+      },
+      {
+        "id": "w5",
+        "color": "#6c7480",
+        "from": {
+          "componentId": "pi",
+          "pinId": "P20"
+        },
+        "to": {
+          "componentId": "temperature1",
+          "pinId": "GND"
+        }
+      },
+      {
+        "id": "w6",
+        "color": "#e84545",
+        "from": {
+          "componentId": "pi",
+          "pinId": "P1"
+        },
+        "to": {
+          "componentId": "temperature2",
+          "pinId": "VDD"
+        }
+      },
+      {
+        "id": "w7",
+        "color": "#5296e8",
+        "from": {
+          "componentId": "pi",
+          "pinId": "P7"
+        },
+        "to": {
+          "componentId": "temperature2",
+          "pinId": "DQ"
+        }
+      },
+      {
+        "id": "w8",
+        "color": "#6c7480",
+        "from": {
+          "componentId": "pi",
+          "pinId": "P20"
+        },
+        "to": {
+          "componentId": "temperature2",
+          "pinId": "GND"
+        }
+      }
+    ]
+  }
+}

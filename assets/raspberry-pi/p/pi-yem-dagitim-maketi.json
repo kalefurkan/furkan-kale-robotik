@@ -1,0 +1,75 @@
+{
+  "parts": [
+    "Raspberry Pi 4 veya 5 ve USB-C güç kaynağı",
+    "1 × anlık basmalı buton",
+    "2 × ek bağlantı kablosu",
+    "1 × 3,3 V DS3231 RTC ve uygun yedek pil",
+    "4 × ek bağlantı kablosu",
+    "1 × 3,3 V sinyalle uyumlu mikro servo",
+    "1 × regüle 5 V servo beslemesi",
+    "4 × bağlantı kablosu"
+  ],
+  "wiring": [
+    [
+      "Fiziksel pin 16 · BCM GPIO23",
+      "Buton A"
+    ],
+    [
+      "Buton B",
+      "Fiziksel pin 20 · GND"
+    ],
+    [
+      "Fiziksel pin 1 · 3,3 V",
+      "Modül VCC"
+    ],
+    [
+      "Fiziksel pin 9 · GND",
+      "Modül GND"
+    ],
+    [
+      "Fiziksel pin 3 · BCM GPIO2 · SDA",
+      "Modül SDA"
+    ],
+    [
+      "Fiziksel pin 5 · BCM GPIO3 · SCL",
+      "Modül SCL"
+    ],
+    [
+      "Fiziksel pin 32 · BCM GPIO12",
+      "Servo SIG"
+    ],
+    [
+      "Harici 5 V +",
+      "Servo VCC"
+    ],
+    [
+      "Harici besleme −",
+      "Servo GND"
+    ],
+    [
+      "Harici besleme −",
+      "Fiziksel pin 34 · GND"
+    ]
+  ],
+  "img": "assets/raspberry-pi/pi-yem-dagitim-maketi.png",
+  "steps": [
+    "Enerjiyi kes. Bağlantıları tablodaki fiziksel pin numaralarına göre kur.",
+    "Raspberry Pi OS'de gpiozero yoksa sudo apt install python3-gpiozero komutuyla kur.",
+    "Raspberry Pi yapılandırmasından I²C arabirimini etkinleştir.",
+    "46. projedeki DS3231 Linux kurulumunu uygula.",
+    "Butonu kapağın kapalı konumunda basılı kalacak biçimde yerleştir.",
+    "Kodu proje.py olarak kaydet, python3 proje.py ile çalıştır. Durdurmak için Ctrl+C kullan.",
+    "Çift dakikada kapak bir kez açılır. Dönüşte anahtar kapanmazsa program durur. Maketi boş deneyerek başla."
+  ],
+  "code": "from datetime import datetime\nfrom pathlib import Path\nfrom time import monotonic, sleep\nfrom gpiozero import AngularServo, Button\n\npaths = [p for p in Path('/sys/class/rtc').glob('rtc*')\n         if 'ds3231' in (p / 'name').read_text().lower()]\nif len(paths) != 1:\n    raise SystemExit('DS3231 RTC bulunamadı.')\nrtc = paths[0]\nlast = None\nwith AngularServo(12, min_angle=-30, max_angle=30) as flap, Button(23) as home:\n    flap.angle = -30\n    while True:\n        stamp = datetime.fromisoformat((rtc / 'date').read_text().strip() + 'T' + (rtc / 'time').read_text().strip())\n        if stamp.minute % 2 == 0 and stamp.replace(second=0) != last:\n            last = stamp.replace(second=0)\n            if not home.is_pressed:\n                raise SystemExit('Kapalı konum doğrulanamadı.')\n            flap.angle = 30\n            sleep(0.8)\n            flap.angle = -30\n            deadline = monotonic() + 1.5\n            while monotonic() < deadline and not home.is_pressed:\n                sleep(0.02)\n            if not home.is_pressed:\n                raise SystemExit('Kapak başlangıç konumuna dönmedi.')\n        sleep(0.25)\n",
+  "notes": [
+    [
+      "BCM numaralandırma",
+      "LED() çağrısındaki sayılar BCM numaralarıdır. Kabloları fiziksel pin numarasına göre tak."
+    ],
+    [
+      "Beklenen sonuç",
+      "Çift dakikada kapak bir kez açılır. Dönüşte anahtar kapanmazsa program durur. Maketi boş deneyerek başla."
+    ]
+  ]
+}

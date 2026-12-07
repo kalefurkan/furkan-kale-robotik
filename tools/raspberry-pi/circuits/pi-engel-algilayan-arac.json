@@ -1,0 +1,264 @@
+{
+  "schemaVersion": 1,
+  "circuit": {
+    "schemaVersion": 1,
+    "components": [
+      {
+        "id": "pi",
+        "type": "raspberrypi",
+        "x": 90,
+        "y": 230,
+        "rotation": 0,
+        "props": {}
+      },
+      {
+        "id": "i2c",
+        "type": "vl53l0x",
+        "x": 360,
+        "y": 20,
+        "rotation": 0,
+        "props": {}
+      },
+      {
+        "id": "driver",
+        "type": "l298n",
+        "x": 460,
+        "y": 100,
+        "rotation": 0,
+        "props": {}
+      },
+      {
+        "id": "motor",
+        "type": "dcmotor",
+        "x": 620,
+        "y": 55,
+        "rotation": 0,
+        "props": {}
+      },
+      {
+        "id": "motorpower",
+        "type": "psu",
+        "x": 620,
+        "y": 175,
+        "rotation": 0,
+        "props": {
+          "volts": 9
+        }
+      },
+      {
+        "id": "motor2",
+        "type": "dcmotor",
+        "x": 620,
+        "y": -30,
+        "rotation": 0,
+        "props": {}
+      }
+    ],
+    "wires": [
+      {
+        "id": "w1",
+        "color": "#e84545",
+        "from": {
+          "componentId": "pi",
+          "pinId": "P1"
+        },
+        "to": {
+          "componentId": "i2c",
+          "pinId": "VCC"
+        }
+      },
+      {
+        "id": "w2",
+        "color": "#6c7480",
+        "from": {
+          "componentId": "pi",
+          "pinId": "P9"
+        },
+        "to": {
+          "componentId": "i2c",
+          "pinId": "GND"
+        }
+      },
+      {
+        "id": "w3",
+        "color": "#5296e8",
+        "from": {
+          "componentId": "pi",
+          "pinId": "P3"
+        },
+        "to": {
+          "componentId": "i2c",
+          "pinId": "SDA"
+        }
+      },
+      {
+        "id": "w4",
+        "color": "#d4a545",
+        "from": {
+          "componentId": "pi",
+          "pinId": "P5"
+        },
+        "to": {
+          "componentId": "i2c",
+          "pinId": "SCL"
+        }
+      },
+      {
+        "id": "w5",
+        "color": "#5296e8",
+        "from": {
+          "componentId": "pi",
+          "pinId": "P32"
+        },
+        "to": {
+          "componentId": "driver",
+          "pinId": "ENA"
+        }
+      },
+      {
+        "id": "w6",
+        "color": "#5296e8",
+        "from": {
+          "componentId": "pi",
+          "pinId": "P35"
+        },
+        "to": {
+          "componentId": "driver",
+          "pinId": "IN1"
+        }
+      },
+      {
+        "id": "w7",
+        "color": "#5296e8",
+        "from": {
+          "componentId": "pi",
+          "pinId": "P36"
+        },
+        "to": {
+          "componentId": "driver",
+          "pinId": "IN2"
+        }
+      },
+      {
+        "id": "w8",
+        "color": "#6c7480",
+        "from": {
+          "componentId": "pi",
+          "pinId": "P34"
+        },
+        "to": {
+          "componentId": "driver",
+          "pinId": "GND"
+        }
+      },
+      {
+        "id": "w9",
+        "color": "#e84545",
+        "from": {
+          "componentId": "motorpower",
+          "pinId": "P"
+        },
+        "to": {
+          "componentId": "driver",
+          "pinId": "V12"
+        }
+      },
+      {
+        "id": "w10",
+        "color": "#6c7480",
+        "from": {
+          "componentId": "motorpower",
+          "pinId": "N"
+        },
+        "to": {
+          "componentId": "driver",
+          "pinId": "GND"
+        }
+      },
+      {
+        "id": "w11",
+        "color": "#d4a545",
+        "from": {
+          "componentId": "driver",
+          "pinId": "OUT1"
+        },
+        "to": {
+          "componentId": "motor",
+          "pinId": "A"
+        }
+      },
+      {
+        "id": "w12",
+        "color": "#d4a545",
+        "from": {
+          "componentId": "driver",
+          "pinId": "OUT2"
+        },
+        "to": {
+          "componentId": "motor",
+          "pinId": "B"
+        }
+      },
+      {
+        "id": "w13",
+        "color": "#5296e8",
+        "from": {
+          "componentId": "pi",
+          "pinId": "P33"
+        },
+        "to": {
+          "componentId": "driver",
+          "pinId": "ENB"
+        }
+      },
+      {
+        "id": "w14",
+        "color": "#5296e8",
+        "from": {
+          "componentId": "pi",
+          "pinId": "P38"
+        },
+        "to": {
+          "componentId": "driver",
+          "pinId": "IN3"
+        }
+      },
+      {
+        "id": "w15",
+        "color": "#5296e8",
+        "from": {
+          "componentId": "pi",
+          "pinId": "P40"
+        },
+        "to": {
+          "componentId": "driver",
+          "pinId": "IN4"
+        }
+      },
+      {
+        "id": "w16",
+        "color": "#d4a545",
+        "from": {
+          "componentId": "driver",
+          "pinId": "OUT3"
+        },
+        "to": {
+          "componentId": "motor2",
+          "pinId": "A"
+        }
+      },
+      {
+        "id": "w17",
+        "color": "#d4a545",
+        "from": {
+          "componentId": "driver",
+          "pinId": "OUT4"
+        },
+        "to": {
+          "componentId": "motor2",
+          "pinId": "B"
+        }
+      }
+    ]
+  }
+}

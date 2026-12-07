@@ -1,0 +1,117 @@
+{
+  "parts": [
+    "Raspberry Pi 4 veya 5 ve USB-C güç kaynağı",
+    "1 × LED (kırmızı)",
+    "1 × 330 Ω direnç",
+    "3 × bağlantı kablosu",
+    "1 × MCP3008 DIP-16",
+    "1 × 10 kΩ potansiyometre",
+    "1 × 3,3 V SSD1306 I²C OLED, 128×64 (0x3C)",
+    "4 × ek bağlantı kablosu"
+  ],
+  "wiring": [
+    [
+      "Fiziksel pin 11 · BCM GPIO17",
+      "LED 1 anot (+)"
+    ],
+    [
+      "LED 1 katot (−)",
+      "330 Ω direnç 1, uç A"
+    ],
+    [
+      "Direnç 1, uç B",
+      "Fiziksel pin 6 · GND"
+    ],
+    [
+      "Fiziksel pin 1 · 3,3 V",
+      "MCP3008 VDD (16)"
+    ],
+    [
+      "Fiziksel pin 17 · 3,3 V",
+      "MCP3008 VREF (15)"
+    ],
+    [
+      "Fiziksel pin 20 · GND",
+      "MCP3008 AGND (14)"
+    ],
+    [
+      "Fiziksel pin 25 · GND",
+      "MCP3008 DGND (9)"
+    ],
+    [
+      "Fiziksel pin 23 · BCM GPIO11 · SCLK",
+      "MCP3008 CLK (13)"
+    ],
+    [
+      "Fiziksel pin 21 · BCM GPIO9 · MISO",
+      "MCP3008 DOUT (12)"
+    ],
+    [
+      "Fiziksel pin 19 · BCM GPIO10 · MOSI",
+      "MCP3008 DIN (11)"
+    ],
+    [
+      "Fiziksel pin 24 · BCM GPIO8 · CE0",
+      "MCP3008 CS (10)"
+    ],
+    [
+      "Fiziksel pin 1 · 3,3 V",
+      "Potansiyometre A"
+    ],
+    [
+      "Potansiyometre W",
+      "MCP3008 CH0 (1)"
+    ],
+    [
+      "Potansiyometre B",
+      "Fiziksel pin 30 · GND"
+    ],
+    [
+      "Fiziksel pin 1 · 3,3 V",
+      "Modül VCC"
+    ],
+    [
+      "Fiziksel pin 9 · GND",
+      "Modül GND"
+    ],
+    [
+      "Fiziksel pin 3 · BCM GPIO2 · SDA",
+      "Modül SDA"
+    ],
+    [
+      "Fiziksel pin 5 · BCM GPIO3 · SCL",
+      "Modül SCL"
+    ]
+  ],
+  "img": "assets/raspberry-pi/pi-mini-histogram.png",
+  "steps": [
+    "Enerjiyi kes. Bağlantıları tablodaki fiziksel pin numaralarına göre kur.",
+    "Raspberry Pi OS'de gpiozero yoksa sudo apt install python3-gpiozero komutuyla kur.",
+    "Raspberry Pi yapılandırmasından SPI arabirimini etkinleştir. MCP3008'i 3,3 V ile besle.",
+    "Raspberry Pi yapılandırmasından I²C arabirimini etkinleştir.",
+    "sudo apt install python3-venv ile sanal ortam desteğini kur.",
+    "python3 -m venv --system-site-packages .venv ile ortam oluştur ve source .venv/bin/activate ile aç.",
+    "python -m pip install adafruit-circuitpython-ssd1306 pillow komutuyla paketleri kur.",
+    "Kodu proje.py olarak kaydet, python3 proje.py ile çalıştır. Durdurmak için Ctrl+C kullan.",
+    "Potu çevirince sağdaki yeni çubuklar değişir. Ekran yaklaşık son dört saniyeyi gösterir."
+  ],
+  "code": "import board\nimport adafruit_ssd1306\nfrom PIL import Image, ImageDraw\nfrom gpiozero import Button, LED\nfrom time import monotonic, sleep\n\nscreen = adafruit_ssd1306.SSD1306_I2C(128, 64, board.I2C())\n\nfrom collections import deque\nfrom gpiozero import MCP3008\n\nhistory = deque(maxlen=16)\nwith MCP3008(channel=0) as adc, LED(17) as lamp:\n    while True:\n        value = adc.value\n        history.append(value)\n        lamp.value = value > 0.75\n        image = Image.new('1', (128, 64))\n        draw = ImageDraw.Draw(image)\n        draw.text((4, 1), f'Son: {value:.0%}', fill=255)\n        for i, sample in enumerate(history, 16 - len(history)):\n            height = round(48 * sample)\n            if height:\n                draw.rectangle((i * 8 + 1, 63 - height, i * 8 + 6, 62), fill=255)\n        screen.image(image)\n        screen.show()\n        sleep(0.25)\n",
+  "notes": [
+    [
+      "BCM numaralandırma",
+      "LED() çağrısındaki sayılar BCM numaralarıdır. Kabloları fiziksel pin numarasına göre tak."
+    ],
+    [
+      "Akım sınırı",
+      "Her LED'in seri direnci kendi hattında kalmalıdır."
+    ],
+    [
+      "Beklenen sonuç",
+      "Potu çevirince sağdaki yeni çubuklar değişir. Ekran yaklaşık son dört saniyeyi gösterir."
+    ],
+    [
+      "SPI",
+      "Varsayılan SPI0 CE0 kullanılır. MCP3008 pin numaraları DIP-16 kılıfı esas alır."
+    ]
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "parts": [
+    "Raspberry Pi 4 veya 5 ve USB-C güç kaynağı",
+    "1 × DS18B20",
+    "1 × 4,7 kΩ çekme direnci",
+    "5 × ek bağlantı kablosu"
+  ],
+  "wiring": [
+    [
+      "Fiziksel pin 1 · 3,3 V",
+      "4,7 kΩ uç A"
+    ],
+    [
+      "4,7 kΩ uç B",
+      "Fiziksel pin 7 · BCM GPIO4"
+    ],
+    [
+      "Fiziksel pin 1 · 3,3 V",
+      "DS18B20 1 VDD"
+    ],
+    [
+      "Fiziksel pin 7 · BCM GPIO4",
+      "DS18B20 1 DQ"
+    ],
+    [
+      "Fiziksel pin 20 · GND",
+      "DS18B20 1 GND"
+    ]
+  ],
+  "img": "assets/raspberry-pi/pi-olay-ozeti.png",
+  "steps": [
+    "Enerjiyi kes. Bağlantıları tablodaki fiziksel pin numaralarına göre kur.",
+    "Raspberry Pi OS'de gpiozero yoksa sudo apt install python3-gpiozero komutuyla kur.",
+    "sudo raspi-config ile 1-Wire arabirimini etkinleştir ve yeniden başlat.",
+    "Kodu proje.py olarak kaydet, python3 proje.py ile çalıştır. Durdurmak için Ctrl+C kullan.",
+    "Ölçüm alındıktan sonra Ctrl+C ile durdur. gunluk-ozet.txt yerel takvim gününe göre örnek sayısını ve ortalamayı gösterir."
+  ],
+  "code": "from pathlib import Path\nfrom datetime import datetime, timezone\nfrom time import sleep\n\nsensors = sorted(Path('/sys/bus/w1/devices').glob('28-*'))\nif len(sensors) != 1:\n    raise SystemExit('Bir DS18B20 bağla.')\n\ndef read_temperature():\n    lines = (sensors[0] / 'w1_slave').read_text().splitlines()\n    if len(lines) != 2 or not lines[0].endswith('YES') or 't=' not in lines[1]:\n        raise ValueError('Sensör verisi doğrulanamadı.')\n    return int(lines[1].split('t=', 1)[1]) / 1000\n\nimport csv\nfrom collections import defaultdict\nfrom contextlib import suppress\nfrom statistics import mean\n\nsamples = Path('olay-olcumleri.csv')\nwith suppress(KeyboardInterrupt):\n    while True:\n        try:\n            value = read_temperature()\n            with samples.open('a', newline='', encoding='utf-8') as log:\n                csv.writer(log).writerow((datetime.now().astimezone().isoformat(), value))\n        except (ValueError, OSError) as error:\n            print(error)\n        sleep(5)\nif samples.exists():\n    days = defaultdict(list)\n    with samples.open(newline='', encoding='utf-8') as log:\n        for stamp, value in csv.reader(log):\n            days[datetime.fromisoformat(stamp).date()].append(float(value))\n    lines = [f'{day}: {len(values)} ölçüm · ortalama {mean(values):.2f} °C'\n             for day, values in sorted(days.items())]\n    Path('gunluk-ozet.txt').write_text(chr(10).join(lines), encoding='utf-8')\n",
+  "notes": [
+    [
+      "BCM numaralandırma",
+      "LED() çağrısındaki sayılar BCM numaralarıdır. Kabloları fiziksel pin numarasına göre tak."
+    ],
+    [
+      "Beklenen sonuç",
+      "Ölçüm alındıktan sonra Ctrl+C ile durdur. gunluk-ozet.txt yerel takvim gününe göre örnek sayısını ve ortalamayı gösterir."
+    ]
+  ]
+}

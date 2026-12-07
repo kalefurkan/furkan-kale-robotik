@@ -1,0 +1,86 @@
+{
+  "parts": [
+    "Raspberry Pi 4 veya 5 ve USB-C güç kaynağı",
+    "1 × MCP3008 DIP-16",
+    "1 × 10 kΩ potansiyometre",
+    "1 × 1 kΩ (en az ¼ W) ölçüm yükü",
+    "2 × ek bağlantı kablosu"
+  ],
+  "wiring": [
+    [
+      "Fiziksel pin 1 · 3,3 V",
+      "MCP3008 VDD (16)"
+    ],
+    [
+      "Fiziksel pin 17 · 3,3 V",
+      "MCP3008 VREF (15)"
+    ],
+    [
+      "Fiziksel pin 20 · GND",
+      "MCP3008 AGND (14)"
+    ],
+    [
+      "Fiziksel pin 25 · GND",
+      "MCP3008 DGND (9)"
+    ],
+    [
+      "Fiziksel pin 23 · BCM GPIO11 · SCLK",
+      "MCP3008 CLK (13)"
+    ],
+    [
+      "Fiziksel pin 21 · BCM GPIO9 · MISO",
+      "MCP3008 DOUT (12)"
+    ],
+    [
+      "Fiziksel pin 19 · BCM GPIO10 · MOSI",
+      "MCP3008 DIN (11)"
+    ],
+    [
+      "Fiziksel pin 24 · BCM GPIO8 · CE0",
+      "MCP3008 CS (10)"
+    ],
+    [
+      "Fiziksel pin 1 · 3,3 V",
+      "Potansiyometre A"
+    ],
+    [
+      "Potansiyometre W",
+      "MCP3008 CH0 (1)"
+    ],
+    [
+      "Potansiyometre B",
+      "Fiziksel pin 30 · GND"
+    ],
+    [
+      "MCP3008 CH0 (1) / potansiyometre W",
+      "1 kΩ yük A"
+    ],
+    [
+      "1 kΩ yük B",
+      "Fiziksel pin 39 · GND"
+    ]
+  ],
+  "img": "assets/raspberry-pi/pi-enerji-kestirimi.png",
+  "steps": [
+    "Enerjiyi kes. Bağlantıları tablodaki fiziksel pin numaralarına göre kur.",
+    "Raspberry Pi OS'de gpiozero yoksa sudo apt install python3-gpiozero komutuyla kur.",
+    "Raspberry Pi yapılandırmasından SPI arabirimini etkinleştir. MCP3008'i 3,3 V ile besle.",
+    "Kodu proje.py olarak kaydet, python3 proje.py ile çalıştır. Durdurmak için Ctrl+C kullan.",
+    "Potansiyometreyi çevirince 1 kΩ yük üzerindeki gerilim ve enerji birikim hızı değişir. Bu hesap direnç yükü içindir. Devreye harici gerilim bağlama."
+  ],
+  "code": "from time import monotonic, sleep\nfrom gpiozero import MCP3008\n\nRESISTANCE = 1000.0\nREFERENCE = 3.3\nwith MCP3008(channel=0) as adc:\n    last_time = monotonic()\n    last_power = (adc.value * REFERENCE) ** 2 / RESISTANCE\n    joules = 0\n    while True:\n        sleep(0.25)\n        now = monotonic()\n        volts = adc.value * REFERENCE\n        amps = volts / RESISTANCE\n        watts = volts * amps\n        joules += (last_power + watts) * (now - last_time) / 2\n        last_time, last_power = now, watts\n        print(f'{volts:.2f} V · {amps*1000:.2f} mA · {watts*1000:.2f} mW · {joules:.5f} J')\n",
+  "notes": [
+    [
+      "BCM numaralandırma",
+      "LED() çağrısındaki sayılar BCM numaralarıdır. Kabloları fiziksel pin numarasına göre tak."
+    ],
+    [
+      "Beklenen sonuç",
+      "Potansiyometreyi çevirince 1 kΩ yük üzerindeki gerilim ve enerji birikim hızı değişir. Bu hesap direnç yükü içindir. Devreye harici gerilim bağlama."
+    ],
+    [
+      "SPI",
+      "Varsayılan SPI0 CE0 kullanılır. MCP3008 pin numaraları DIP-16 kılıfı esas alır."
+    ]
+  ]
+}

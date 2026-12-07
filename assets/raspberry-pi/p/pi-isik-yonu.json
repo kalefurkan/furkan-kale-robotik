@@ -1,0 +1,110 @@
+{
+  "parts": [
+    "Raspberry Pi 4 veya 5 ve USB-C güç kaynağı",
+    "1 × MCP3008 DIP-16",
+    "1 × LDR",
+    "1 × 10 kΩ direnç (gerilim bölücü)",
+    "1 × ikinci LDR",
+    "1 × ikinci 10 kΩ direnç",
+    "1 × 3,3 V sinyalle uyumlu mikro servo",
+    "1 × regüle 5 V servo beslemesi",
+    "4 × bağlantı kablosu"
+  ],
+  "wiring": [
+    [
+      "Fiziksel pin 1 · 3,3 V",
+      "MCP3008 VDD (16)"
+    ],
+    [
+      "Fiziksel pin 17 · 3,3 V",
+      "MCP3008 VREF (15)"
+    ],
+    [
+      "Fiziksel pin 20 · GND",
+      "MCP3008 AGND (14)"
+    ],
+    [
+      "Fiziksel pin 25 · GND",
+      "MCP3008 DGND (9)"
+    ],
+    [
+      "Fiziksel pin 23 · BCM GPIO11 · SCLK",
+      "MCP3008 CLK (13)"
+    ],
+    [
+      "Fiziksel pin 21 · BCM GPIO9 · MISO",
+      "MCP3008 DOUT (12)"
+    ],
+    [
+      "Fiziksel pin 19 · BCM GPIO10 · MOSI",
+      "MCP3008 DIN (11)"
+    ],
+    [
+      "Fiziksel pin 24 · BCM GPIO8 · CE0",
+      "MCP3008 CS (10)"
+    ],
+    [
+      "Fiziksel pin 1 · 3,3 V",
+      "Sensör uç A"
+    ],
+    [
+      "Sensör uç B",
+      "MCP3008 CH0 (1) ve 10 kΩ direnç uç A"
+    ],
+    [
+      "10 kΩ direnç uç B",
+      "Fiziksel pin 30 · GND"
+    ],
+    [
+      "Fiziksel pin 17 · 3,3 V",
+      "İkinci LDR A"
+    ],
+    [
+      "İkinci LDR B",
+      "MCP3008 CH1 (2) ve ikinci 10 kΩ direnç A"
+    ],
+    [
+      "İkinci 10 kΩ direnç B",
+      "Fiziksel pin 39 · GND"
+    ],
+    [
+      "Fiziksel pin 32 · BCM GPIO12",
+      "Servo SIG"
+    ],
+    [
+      "Harici 5 V +",
+      "Servo VCC"
+    ],
+    [
+      "Harici besleme −",
+      "Servo GND"
+    ],
+    [
+      "Harici besleme −",
+      "Fiziksel pin 34 · GND"
+    ]
+  ],
+  "img": "assets/raspberry-pi/pi-isik-yonu.png",
+  "steps": [
+    "Enerjiyi kes. Bağlantıları tablodaki fiziksel pin numaralarına göre kur.",
+    "Raspberry Pi OS'de gpiozero yoksa sudo apt install python3-gpiozero komutuyla kur.",
+    "Raspberry Pi yapılandırmasından SPI arabirimini etkinleştir. MCP3008'i 3,3 V ile besle.",
+    "Kodu proje.py olarak kaydet, python3 proje.py ile çalıştır. Durdurmak için Ctrl+C kullan.",
+    "LDR’leri aralarında opak bir ayırıcıyla servo koluna sabitle. Işık sola kaydığında düzenek ters yöne dönüyorsa kodda adımın işaretini değiştir."
+  ],
+  "code": "from gpiozero import MCP3008, AngularServo\nfrom time import sleep\n\nwith MCP3008(channel=0) as left, MCP3008(channel=1) as right, AngularServo(\n    12, min_angle=-40, max_angle=40, min_pulse_width=0.0011, max_pulse_width=0.0019\n) as servo:\n    angle = 0\n    offset = 0\n    input('İki LDR eşit aydınlatılmışken Enter: ')\n    offset = sum(left.value - right.value for _ in range(20)) / 20\n    while True:\n        difference = left.value - right.value - offset\n        if abs(difference) > 0.06:\n            angle = min(40, max(-40, angle + (2 if difference > 0 else -2)))\n            servo.angle = angle\n        sleep(0.12)\n",
+  "notes": [
+    [
+      "BCM numaralandırma",
+      "LED() çağrısındaki sayılar BCM numaralarıdır. Kabloları fiziksel pin numarasına göre tak."
+    ],
+    [
+      "Beklenen sonuç",
+      "LDR’leri aralarında opak bir ayırıcıyla servo koluna sabitle. Işık sola kaydığında düzenek ters yöne dönüyorsa kodda adımın işaretini değiştir."
+    ],
+    [
+      "SPI",
+      "Varsayılan SPI0 CE0 kullanılır. MCP3008 pin numaraları DIP-16 kılıfı esas alır."
+    ]
+  ]
+}

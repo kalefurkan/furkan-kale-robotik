@@ -1,0 +1,49 @@
+{
+  "parts": [
+    "Raspberry Pi 4 veya 5 ve USB-C güç kaynağı",
+    "1 × DS18B20",
+    "1 × 4,7 kΩ çekme direnci",
+    "5 × ek bağlantı kablosu"
+  ],
+  "wiring": [
+    [
+      "Fiziksel pin 1 · 3,3 V",
+      "4,7 kΩ uç A"
+    ],
+    [
+      "4,7 kΩ uç B",
+      "Fiziksel pin 7 · BCM GPIO4"
+    ],
+    [
+      "Fiziksel pin 1 · 3,3 V",
+      "DS18B20 1 VDD"
+    ],
+    [
+      "Fiziksel pin 7 · BCM GPIO4",
+      "DS18B20 1 DQ"
+    ],
+    [
+      "Fiziksel pin 20 · GND",
+      "DS18B20 1 GND"
+    ]
+  ],
+  "img": "assets/raspberry-pi/pi-olcum-hatasi.png",
+  "steps": [
+    "Enerjiyi kes. Bağlantıları tablodaki fiziksel pin numaralarına göre kur.",
+    "Raspberry Pi OS'de gpiozero yoksa sudo apt install python3-gpiozero komutuyla kur.",
+    "sudo raspi-config ile 1-Wire arabirimini etkinleştir ve yeniden başlat.",
+    "Kodu proje.py olarak kaydet, python3 proje.py ile çalıştır. Durdurmak için Ctrl+C kullan.",
+    "Günlükte her satır bir JSON nesnesidir. Ortam aralığı dışındaki ölçümler silinmeden işaretlenir."
+  ],
+  "code": "from pathlib import Path\nfrom datetime import datetime, timezone\nfrom time import sleep\n\nsensors = sorted(Path('/sys/bus/w1/devices').glob('28-*'))\nif len(sensors) != 1:\n    raise SystemExit('Bir DS18B20 bağla.')\n\ndef read_temperature():\n    lines = (sensors[0] / 'w1_slave').read_text().splitlines()\n    if len(lines) != 2 or not lines[0].endswith('YES') or 't=' not in lines[1]:\n        raise ValueError('Sensör verisi doğrulanamadı.')\n    return int(lines[1].split('t=', 1)[1]) / 1000\n\nimport json\n\nwith Path('olcum.jsonl').open('a', encoding='utf-8', buffering=1) as log:\n    while True:\n        record = {'utc': datetime.now(timezone.utc).isoformat()}\n        try:\n            value = read_temperature()\n            record.update(celsius=value, status='ok' if -10 <= value <= 55 else 'aykiri')\n        except (OSError, ValueError) as error:\n            record.update(status='hata', neden=str(error))\n        print(json.dumps(record, ensure_ascii=False), file=log)\n        sleep(5)\n",
+  "notes": [
+    [
+      "BCM numaralandırma",
+      "LED() çağrısındaki sayılar BCM numaralarıdır. Kabloları fiziksel pin numarasına göre tak."
+    ],
+    [
+      "Beklenen sonuç",
+      "Günlükte her satır bir JSON nesnesidir. Ortam aralığı dışındaki ölçümler silinmeden işaretlenir."
+    ]
+  ]
+}

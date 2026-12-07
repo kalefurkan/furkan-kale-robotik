@@ -1,0 +1,45 @@
+{
+  "parts": [
+    "Raspberry Pi 4 veya 5 ve USB-C güç kaynağı",
+    "1 × 3,3 V sinyalle uyumlu mikro servo",
+    "1 × regüle 5 V servo beslemesi",
+    "4 × bağlantı kablosu"
+  ],
+  "wiring": [
+    [
+      "Fiziksel pin 32 · BCM GPIO12",
+      "Servo SIG"
+    ],
+    [
+      "Harici 5 V +",
+      "Servo VCC"
+    ],
+    [
+      "Harici besleme −",
+      "Servo GND"
+    ],
+    [
+      "Harici besleme −",
+      "Fiziksel pin 34 · GND"
+    ]
+  ],
+  "img": "assets/raspberry-pi/pi-servo-konumlayici.png",
+  "steps": [
+    "Enerjiyi kes. Bağlantıları tablodaki fiziksel pin numaralarına göre kur.",
+    "Raspberry Pi OS'de gpiozero yoksa sudo apt install python3-gpiozero komutuyla kur.",
+    "Servoyu harici 5 V kaynaktan besle. Kaynağın eksi ucunu Pi GND ile birleştir.",
+    "Kodu proje.py olarak kaydet, python3 proje.py ile çalıştır. Durdurmak için Ctrl+C kullan.",
+    "0, −30 ve 30 dereceyi sırayla dene. İlk denemeyi kola yük takmadan yap ve uç konumlarda servo zorlanırsa darbe aralığını küçült."
+  ],
+  "code": "from gpiozero import AngularServo\n\nwith AngularServo(12, min_angle=-45, max_angle=45, min_pulse_width=0.001, max_pulse_width=0.002) as servo:\n    while True:\n        command = input('Açı (-45..45), çıkmak için q: ').strip()\n        if command.lower() == 'q':\n            break\n        try:\n            angle = int(command)\n        except ValueError:\n            print('Tam sayı yaz.')\n            continue\n        if -45 <= angle <= 45:\n            servo.angle = angle\n        else:\n            print('Açı sınır dışında.')\n",
+  "notes": [
+    [
+      "BCM numaralandırma",
+      "LED() çağrısındaki sayılar BCM numaralarıdır. Kabloları fiziksel pin numarasına göre tak."
+    ],
+    [
+      "Beklenen sonuç",
+      "0, −30 ve 30 dereceyi sırayla dene. İlk denemeyi kola yük takmadan yap ve uç konumlarda servo zorlanırsa darbe aralığını küçült."
+    ]
+  ]
+}

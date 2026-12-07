@@ -1,0 +1,75 @@
+{
+  "parts": [
+    "Raspberry Pi 4 veya 5 ve USB-C güç kaynağı",
+    "1 × LED (kırmızı)",
+    "1 × 330 Ω direnç",
+    "3 × bağlantı kablosu",
+    "1 × normalde açık reed anahtarı ve mıknatıs",
+    "2 × ek bağlantı kablosu",
+    "1 × 3,3 V uyumlu PN532 I²C modülü ve örnek NFC etiketi",
+    "4 × ek bağlantı kablosu"
+  ],
+  "wiring": [
+    [
+      "Fiziksel pin 11 · BCM GPIO17",
+      "LED 1 anot (+)"
+    ],
+    [
+      "LED 1 katot (−)",
+      "330 Ω direnç 1, uç A"
+    ],
+    [
+      "Direnç 1, uç B",
+      "Fiziksel pin 6 · GND"
+    ],
+    [
+      "Fiziksel pin 16 · BCM GPIO23",
+      "Sensör A"
+    ],
+    [
+      "Fiziksel pin 20 · GND",
+      "Sensör B"
+    ],
+    [
+      "Fiziksel pin 1 · 3,3 V",
+      "Modül VCC"
+    ],
+    [
+      "Fiziksel pin 9 · GND",
+      "Modül GND"
+    ],
+    [
+      "Fiziksel pin 3 · BCM GPIO2 · SDA",
+      "Modül SDA"
+    ],
+    [
+      "Fiziksel pin 5 · BCM GPIO3 · SCL",
+      "Modül SCL"
+    ]
+  ],
+  "img": "assets/raspberry-pi/pi-laboratuvar-dolabi.png",
+  "steps": [
+    "Enerjiyi kes. Bağlantıları tablodaki fiziksel pin numaralarına göre kur.",
+    "Raspberry Pi OS'de gpiozero yoksa sudo apt install python3-gpiozero komutuyla kur.",
+    "Raspberry Pi yapılandırmasından I²C arabirimini etkinleştir.",
+    "Mıknatısı kapı kapalıyken reed anahtarı kapanacak şekilde yerleştir.",
+    "PN532’yi I²C moduna al. Python sanal ortamında python -m pip install adafruit-circuitpython-pn532 çalıştır.",
+    "Kodu proje.py olarak kaydet, python3 proje.py ile çalıştır. Durdurmak için Ctrl+C kullan.",
+    "Örnek etiketi okut ve 10 saniye içinde maket kapıyı aç. Olay yerel dosyaya yazılır. Kapı kilidi veya yetkilendirme yoktur."
+  ],
+  "code": "import csv\nimport board\nfrom adafruit_pn532.i2c import PN532_I2C\nfrom datetime import datetime, timezone\nfrom time import monotonic\nfrom gpiozero import Button, LED\n\nreader = PN532_I2C(board.I2C(), debug=False)\nreader.SAM_configuration()\npending = None\nwith Button(23, pull_up=True, bounce_time=0.08) as closed, LED(17) as lamp, open(\n    'dolap-olaylari.csv', 'a', newline='', encoding='utf-8'\n) as file:\n    writer = csv.writer(file)\n    previous = closed.is_pressed\n    while True:\n        uid = reader.read_passive_target(timeout=0.1)\n        now = monotonic()\n        if uid is not None:\n            pending = (bytes(uid).hex(), now + 10)\n        current = closed.is_pressed\n        if previous and not current:\n            label = pending[0] if pending and now < pending[1] else 'etiket-yok'\n            writer.writerow((datetime.now(timezone.utc).isoformat(), label))\n            file.flush()\n            print('Teslim olayı:', label)\n            pending = None\n        lamp.value = not current\n        previous = current\n",
+  "notes": [
+    [
+      "BCM numaralandırma",
+      "LED() çağrısındaki sayılar BCM numaralarıdır. Kabloları fiziksel pin numarasına göre tak."
+    ],
+    [
+      "Akım sınırı",
+      "Her LED'in seri direnci kendi hattında kalmalıdır."
+    ],
+    [
+      "Beklenen sonuç",
+      "Örnek etiketi okut ve 10 saniye içinde maket kapıyı aç. Olay yerel dosyaya yazılır. Kapı kilidi veya yetkilendirme yoktur."
+    ]
+  ]
+}

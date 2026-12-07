@@ -1,0 +1,84 @@
+{
+  "schemaVersion": 1,
+  "circuit": {
+    "schemaVersion": 1,
+    "components": [
+      {
+        "id": "pi",
+        "type": "raspberrypi",
+        "x": 90,
+        "y": 230,
+        "rotation": 0,
+        "props": {}
+      },
+      {
+        "id": "servo",
+        "type": "servo",
+        "x": 490,
+        "y": 105,
+        "rotation": 0,
+        "props": {}
+      },
+      {
+        "id": "supply",
+        "type": "psu",
+        "x": 490,
+        "y": 190,
+        "rotation": 0,
+        "props": {
+          "volts": 5
+        }
+      }
+    ],
+    "wires": [
+      {
+        "id": "w1",
+        "color": "#5296e8",
+        "from": {
+          "componentId": "pi",
+          "pinId": "P32"
+        },
+        "to": {
+          "componentId": "servo",
+          "pinId": "SIG"
+        }
+      },
+      {
+        "id": "w2",
+        "color": "#e84545",
+        "from": {
+          "componentId": "supply",
+          "pinId": "P"
+        },
+        "to": {
+          "componentId": "servo",
+          "pinId": "VCC"
+        }
+      },
+      {
+        "id": "w3",
+        "color": "#6c7480",
+        "from": {
+          "componentId": "supply",
+          "pinId": "N"
+        },
+        "to": {
+          "componentId": "servo",
+          "pinId": "GND"
+        }
+      },
+      {
+        "id": "w4",
+        "color": "#6c7480",
+        "from": {
+          "componentId": "supply",
+          "pinId": "N"
+        },
+        "to": {
+          "componentId": "pi",
+          "pinId": "P34"
+        }
+      }
+    ]
+  }
+}

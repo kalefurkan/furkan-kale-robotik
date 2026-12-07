@@ -1,0 +1,52 @@
+{
+  "parts": [
+    "Raspberry Pi 4 veya 5 ve USB-C güç kaynağı",
+    "1 × LED (kırmızı)",
+    "1 × 330 Ω direnç",
+    "3 × bağlantı kablosu",
+    "1 × USB UVC kamera",
+    "1 × ek bağlantı kablosu"
+  ],
+  "wiring": [
+    [
+      "Fiziksel pin 11 · BCM GPIO17",
+      "LED 1 anot (+)"
+    ],
+    [
+      "LED 1 katot (−)",
+      "330 Ω direnç 1, uç A"
+    ],
+    [
+      "Direnç 1, uç B",
+      "Fiziksel pin 6 · GND"
+    ],
+    [
+      "Pi USB-A",
+      "Modül 1 USB"
+    ]
+  ],
+  "img": "assets/raspberry-pi/pi-bitki-buyume-kamerasi.png",
+  "steps": [
+    "Enerjiyi kes. Bağlantıları tablodaki fiziksel pin numaralarına göre kur.",
+    "Raspberry Pi OS'de gpiozero yoksa sudo apt install python3-gpiozero komutuyla kur.",
+    "USB kamerayı bağla. sudo apt install python3-opencv v4l-utils komutuyla araçları kur.",
+    "v4l2-ctl --list-devices ile aygıtı bul. Başka kameralar bağlıysa VideoCapture(0) sayısını değiştir.",
+    "Kodu proje.py olarak kaydet, python3 proje.py ile çalıştır. Durdurmak için Ctrl+C kullan.",
+    "Kamerayı sabitle ve aynı ışıkta bırak. Her beş dakikada bir JPEG oluşur. İlk deneme için interval değerini 10 yap."
+  ],
+  "code": "import cv2\nfrom datetime import datetime\nfrom pathlib import Path\nfrom time import monotonic, sleep\nfrom gpiozero import LED\n\nfolder = Path('bitki-kareleri')\nfolder.mkdir(exist_ok=True)\ncamera = cv2.VideoCapture(0, cv2.CAP_V4L2)\ntry:\n    if not camera.isOpened():\n        raise SystemExit('USB kamera açılamadı.')\n    interval = 300\n    due = monotonic()\n    with LED(17) as lamp:\n        while True:\n            ok, image = camera.read()\n            now = monotonic()\n            if now >= due:\n                due = now + interval\n                if not ok:\n                    print('Kare okunamadı.')\n                    sleep(1)\n                    continue\n                path = folder / f'{datetime.now():%Y%m%d-%H%M%S-%f}.jpg'\n                if cv2.imwrite(str(path), image):\n                    lamp.blink(on_time=0.2, off_time=0.1, n=1)\n                    print(path)\n            sleep(0.08 if ok else 0.5)\nfinally:\n    camera.release()\n",
+  "notes": [
+    [
+      "BCM numaralandırma",
+      "LED() çağrısındaki sayılar BCM numaralarıdır. Kabloları fiziksel pin numarasına göre tak."
+    ],
+    [
+      "Akım sınırı",
+      "Her LED'in seri direnci kendi hattında kalmalıdır."
+    ],
+    [
+      "Beklenen sonuç",
+      "Kamerayı sabitle ve aynı ışıkta bırak. Her beş dakikada bir JPEG oluşur. İlk deneme için interval değerini 10 yap."
+    ]
+  ]
+}

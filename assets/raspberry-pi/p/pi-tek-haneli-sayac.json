@@ -1,0 +1,92 @@
+{
+  "parts": [
+    "Raspberry Pi 4 veya 5 ve USB-C güç kaynağı",
+    "1 × ortak katot 7 segment ekran",
+    "7 × 470 Ω direnç",
+    "16 × bağlantı kablosu"
+  ],
+  "wiring": [
+    [
+      "Fiziksel pin 11 · BCM GPIO17",
+      "Direnç a uç A"
+    ],
+    [
+      "Direnç a uç B",
+      "Ekran segment a"
+    ],
+    [
+      "Fiziksel pin 13 · BCM GPIO27",
+      "Direnç b uç A"
+    ],
+    [
+      "Direnç b uç B",
+      "Ekran segment b"
+    ],
+    [
+      "Fiziksel pin 15 · BCM GPIO22",
+      "Direnç c uç A"
+    ],
+    [
+      "Direnç c uç B",
+      "Ekran segment c"
+    ],
+    [
+      "Fiziksel pin 16 · BCM GPIO23",
+      "Direnç d uç A"
+    ],
+    [
+      "Direnç d uç B",
+      "Ekran segment d"
+    ],
+    [
+      "Fiziksel pin 18 · BCM GPIO24",
+      "Direnç e uç A"
+    ],
+    [
+      "Direnç e uç B",
+      "Ekran segment e"
+    ],
+    [
+      "Fiziksel pin 22 · BCM GPIO25",
+      "Direnç f uç A"
+    ],
+    [
+      "Direnç f uç B",
+      "Ekran segment f"
+    ],
+    [
+      "Fiziksel pin 29 · BCM GPIO5",
+      "Direnç g uç A"
+    ],
+    [
+      "Direnç g uç B",
+      "Ekran segment g"
+    ],
+    [
+      "Ekran COM 1",
+      "Fiziksel pin 6 · GND"
+    ],
+    [
+      "Ekran COM 2",
+      "Fiziksel pin 9 · GND"
+    ]
+  ],
+  "img": "assets/raspberry-pi/pi-tek-haneli-sayac.png",
+  "steps": [
+    "Enerjiyi kes. Bağlantıları tablodaki fiziksel pin numaralarına göre kur.",
+    "Raspberry Pi OS'de gpiozero yoksa sudo apt install python3-gpiozero komutuyla kur.",
+    "Kodu proje.py olarak kaydet, python3 proje.py ile çalıştır. Durdurmak için Ctrl+C kullan.",
+    "Ekran saniyede bir ilerleyerek 0–9 sayar. Ekran üreticisinin pin şemasından a–g ve COM uçlarını bul; DP boş kalır."
+  ],
+  "code": "from contextlib import ExitStack\nfrom time import sleep\nfrom gpiozero import LED\n\ndigits = ('abcdef', 'bc', 'abdeg', 'abcdg', 'bcfg',\n          'acdfg', 'acdefg', 'abc', 'abcdefg', 'abcdfg')\nwith ExitStack() as stack:\n    segments = {name: stack.enter_context(LED(pin))\n                for name, pin in zip('abcdefg', (17, 27, 22, 23, 24, 25, 5))}\n    while True:\n        for pattern in digits:\n            for name, lamp in segments.items():\n                lamp.value = name in pattern\n            sleep(1)\n",
+  "notes": [
+    [
+      "BCM numaralandırma",
+      "LED() çağrısındaki sayılar BCM numaralarıdır. Kabloları fiziksel pin numarasına göre tak."
+    ],
+    [
+      "Beklenen sonuç",
+      "Ekran saniyede bir ilerleyerek 0–9 sayar. Ekran üreticisinin pin şemasından a–g ve COM uçlarını bul; DP boş kalır."
+    ]
+  ]
+}

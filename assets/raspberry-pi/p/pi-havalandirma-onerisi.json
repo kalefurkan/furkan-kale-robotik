@@ -1,0 +1,85 @@
+{
+  "parts": [
+    "Raspberry Pi 4 veya 5 ve USB-C güç kaynağı",
+    "1 × LED (kırmızı)",
+    "1 × 330 Ω direnç",
+    "3 × bağlantı kablosu",
+    "1 × 3,3 V uyumlu BME280 (I²C 0x76)",
+    "4 × ek bağlantı kablosu",
+    "1 × ikinci BME280 modülü (I²C 0x77)",
+    "4 × ek bağlantı kablosu"
+  ],
+  "wiring": [
+    [
+      "Fiziksel pin 11 · BCM GPIO17",
+      "LED 1 anot (+)"
+    ],
+    [
+      "LED 1 katot (−)",
+      "330 Ω direnç 1, uç A"
+    ],
+    [
+      "Direnç 1, uç B",
+      "Fiziksel pin 6 · GND"
+    ],
+    [
+      "Fiziksel pin 1 · 3,3 V",
+      "Modül VCC"
+    ],
+    [
+      "Fiziksel pin 9 · GND",
+      "Modül GND"
+    ],
+    [
+      "Fiziksel pin 3 · BCM GPIO2 · SDA",
+      "Modül SDA"
+    ],
+    [
+      "Fiziksel pin 5 · BCM GPIO3 · SCL",
+      "Modül SCL"
+    ],
+    [
+      "Fiziksel pin 17 · 3,3 V",
+      "Modül 1 VCC"
+    ],
+    [
+      "Fiziksel pin 20 · GND",
+      "Modül 1 GND"
+    ],
+    [
+      "Fiziksel pin 3 · BCM GPIO2 · SDA",
+      "Modül 1 SDA"
+    ],
+    [
+      "Fiziksel pin 5 · BCM GPIO3 · SCL",
+      "Modül 1 SCL"
+    ]
+  ],
+  "img": "assets/raspberry-pi/pi-havalandirma-onerisi.png",
+  "steps": [
+    "Enerjiyi kes. Bağlantıları tablodaki fiziksel pin numaralarına göre kur.",
+    "Raspberry Pi OS'de gpiozero yoksa sudo apt install python3-gpiozero komutuyla kur.",
+    "Raspberry Pi yapılandırmasından I²C arabirimini etkinleştir.",
+    "sudo apt install python3-venv ile sanal ortam desteğini kur.",
+    "python3 -m venv --system-site-packages .venv ile ortam oluştur ve source .venv/bin/activate ile aç.",
+    "python -m pip install adafruit-circuitpython-bme280 komutuyla sürücüyü kur.",
+    "Modüllerin adreslerini 0x76 ve 0x77 olarak ayarla. İki modülü aynı I²C hattına paralel bağla.",
+    "Kodu proje.py olarak kaydet, python3 proje.py ile çalıştır. Durdurmak için Ctrl+C kullan.",
+    "Dış hava iç havadan en az 1,5 g/m³ daha kuruysa LED yanar. Bu, yalnızca nemi düşürmeye yönelik bir göstergedir."
+  ],
+  "code": "import board\nfrom adafruit_bme280.basic import Adafruit_BME280_I2C\nfrom gpiozero import LED\nfrom time import sleep\n\nsensor = Adafruit_BME280_I2C(board.I2C(), address=0x76)\n\nfrom math import exp\n\noutside = Adafruit_BME280_I2C(board.I2C(), address=0x77)\ndef absolute_humidity(device):\n    temperature = device.temperature\n    humidity = device.relative_humidity\n    if not -40 <= temperature <= 85 or not 0 < humidity <= 100:\n        raise ValueError('Geçersiz sıcaklık veya nem')\n    saturated = 6.112 * exp(17.67 * temperature / (temperature + 243.5))\n    return 216.7 * (humidity / 100 * saturated) / (273.15 + temperature)\n\nwith LED(17) as suggestion:\n    while True:\n        try:\n            indoor = absolute_humidity(sensor)\n            outdoor = absolute_humidity(outside)\n            suggestion.value = indoor - outdoor > 1.5\n            print(f'İç {indoor:.1f} · dış {outdoor:.1f} g/m³')\n        except (OSError, ValueError) as error:\n            suggestion.off()\n            print(error)\n        sleep(5)\n",
+  "notes": [
+    [
+      "BCM numaralandırma",
+      "LED() çağrısındaki sayılar BCM numaralarıdır. Kabloları fiziksel pin numarasına göre tak."
+    ],
+    [
+      "Akım sınırı",
+      "Her LED'in seri direnci kendi hattında kalmalıdır."
+    ],
+    [
+      "Beklenen sonuç",
+      "Dış hava iç havadan en az 1,5 g/m³ daha kuruysa LED yanar. Bu, yalnızca nemi düşürmeye yönelik bir göstergedir."
+    ]
+  ]
+}

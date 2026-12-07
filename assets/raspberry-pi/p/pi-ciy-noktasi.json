@@ -1,0 +1,66 @@
+{
+  "parts": [
+    "Raspberry Pi 4 veya 5 ve USB-C güç kaynağı",
+    "1 × LED (kırmızı)",
+    "1 × 330 Ω direnç",
+    "3 × bağlantı kablosu",
+    "1 × 3,3 V uyumlu I²C BME280 (adres 0x76)",
+    "4 × ek bağlantı kablosu"
+  ],
+  "wiring": [
+    [
+      "Fiziksel pin 11 · BCM GPIO17",
+      "LED 1 anot (+)"
+    ],
+    [
+      "LED 1 katot (−)",
+      "330 Ω direnç 1, uç A"
+    ],
+    [
+      "Direnç 1, uç B",
+      "Fiziksel pin 6 · GND"
+    ],
+    [
+      "Fiziksel pin 1 · 3,3 V",
+      "Modül VCC"
+    ],
+    [
+      "Fiziksel pin 9 · GND",
+      "Modül GND"
+    ],
+    [
+      "Fiziksel pin 3 · BCM GPIO2 · SDA",
+      "Modül SDA"
+    ],
+    [
+      "Fiziksel pin 5 · BCM GPIO3 · SCL",
+      "Modül SCL"
+    ]
+  ],
+  "img": "assets/raspberry-pi/pi-ciy-noktasi.png",
+  "steps": [
+    "Enerjiyi kes. Bağlantıları tablodaki fiziksel pin numaralarına göre kur.",
+    "Raspberry Pi OS'de gpiozero yoksa sudo apt install python3-gpiozero komutuyla kur.",
+    "Raspberry Pi yapılandırmasından I²C arabirimini etkinleştir.",
+    "sudo apt install python3-venv ile sanal ortam desteğini kur.",
+    "python3 -m venv --system-site-packages .venv komutuyla bir ortam oluştur ve source .venv/bin/activate ile aç.",
+    "python -m pip install adafruit-circuitpython-bme280 komutuyla sensör kütüphanesini kur.",
+    "Kodu proje.py olarak kaydet, python3 proje.py ile çalıştır. Durdurmak için Ctrl+C kullan.",
+    "LED çiy noktası hava sıcaklığına 3 °C veya daha yakınsa yanar. Bir yüzeyin yoğuşma riski için yüzey sıcaklığını ayrıca ölç."
+  ],
+  "code": "import board\nfrom adafruit_bme280.basic import Adafruit_BME280_I2C\nfrom gpiozero import LED\nfrom time import sleep\n\nsensor = Adafruit_BME280_I2C(board.I2C(), address=0x76)\n\nfrom math import log\n\nwith LED(17) as lamp:\n    while True:\n        temperature = sensor.temperature\n        humidity = sensor.relative_humidity\n        if not 0 < humidity <= 100:\n            print('Geçersiz nem ölçümü.')\n            lamp.off()\n        else:\n            a, b = 17.62, 243.12\n            gamma = log(humidity / 100) + a * temperature / (b + temperature)\n            dew = b * gamma / (a - gamma)\n            lamp.value = temperature - dew <= 3\n            print(f'Ortam {temperature:.1f} °C · Nem %{humidity:.0f} · Çiy {dew:.1f} °C')\n        sleep(2)\n",
+  "notes": [
+    [
+      "BCM numaralandırma",
+      "LED() çağrısındaki sayılar BCM numaralarıdır. Kabloları fiziksel pin numarasına göre tak."
+    ],
+    [
+      "Akım sınırı",
+      "Her LED'in seri direnci kendi hattında kalmalıdır."
+    ],
+    [
+      "Beklenen sonuç",
+      "LED çiy noktası hava sıcaklığına 3 °C veya daha yakınsa yanar. Bir yüzeyin yoğuşma riski için yüzey sıcaklığını ayrıca ölç."
+    ]
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "circuit": {
+    "schemaVersion": 1,
+    "components": [
+      {
+        "id": "pi",
+        "type": "raspberrypi",
+        "x": 90,
+        "y": 230,
+        "rotation": 0,
+        "props": {}
+      },
+      {
+        "id": "button",
+        "type": "button",
+        "x": 450,
+        "y": 110,
+        "rotation": 0,
+        "props": {}
+      },
+      {
+        "id": "button2",
+        "type": "button",
+        "x": 450,
+        "y": 165,
+        "rotation": 0,
+        "props": {}
+      }
+    ],
+    "wires": [
+      {
+        "id": "w1",
+        "color": "#5296e8",
+        "from": {
+          "componentId": "pi",
+          "pinId": "P16"
+        },
+        "to": {
+          "componentId": "button",
+          "pinId": "A"
+        }
+      },
+      {
+        "id": "w2",
+        "color": "#6c7480",
+        "from": {
+          "componentId": "button",
+          "pinId": "B"
+        },
+        "to": {
+          "componentId": "pi",
+          "pinId": "P20"
+        }
+      },
+      {
+        "id": "w3",
+        "color": "#b77ce7",
+        "from": {
+          "componentId": "pi",
+          "pinId": "P22"
+        },
+        "to": {
+          "componentId": "button2",
+          "pinId": "A"
+        }
+      },
+      {
+        "id": "w4",
+        "color": "#6c7480",
+        "from": {
+          "componentId": "button2",
+          "pinId": "B"
+        },
+        "to": {
+          "componentId": "pi",
+          "pinId": "P30"
+        }
+      }
+    ]
+  }
+}

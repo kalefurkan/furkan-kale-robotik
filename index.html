@@ -149,9 +149,10 @@ section{padding-block:72px;border-bottom:1px solid var(--line)}
 .post.has-detail,.post.has-link{cursor:pointer}
 .post.has-link:focus-visible{outline:2px solid var(--mask);outline-offset:2px}
 .post.has-detail:focus-visible{outline:2px solid var(--mask);outline-offset:2px}
-dialog#detail{width:min(880px,96vw);max-height:92vh;padding:0;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);overflow:auto}
+dialog#detail{width:min(880px,96vw);max-height:92vh;max-height:92dvh;box-sizing:border-box;padding:0;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);overflow:auto}
 dialog#detail::backdrop{background:rgba(5,20,13,.6)}
-.dlg{padding:24px;display:grid;gap:24px}
+.dlg{padding:clamp(12px,3vw,24px);display:grid;grid-template-columns:minmax(0,1fr);gap:24px;overflow-wrap:anywhere}
+.dlg section,.dlg-head>div{min-width:0}
 .dlg section{padding-block:0;border-bottom:0}
 .dlg-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
 .dlg-head h3{font-size:clamp(22px,3.5vw,30px)}
@@ -163,15 +164,15 @@ dialog#detail::backdrop{background:rgba(5,20,13,.6)}
 .dlg .diagram img{display:block;width:100%;height:auto}
 .dlg .diagram figcaption{padding:8px 12px;font-size:12px;color:var(--muted);border-top:1px solid var(--line)}
 .dlg .diagram figcaption a{color:var(--mask)}
-.dlg table.wire{width:100%;border-collapse:collapse;font-size:14px;margin-top:12px}
+.dlg table.wire{width:100%;table-layout:fixed;border-collapse:collapse;font-size:14px;margin-top:12px}
 .dlg table.wire td{padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
 .dlg table.wire td:first-child{width:34%;font:500 13px var(--f-mono);color:var(--mask)}
 .dlg ol.steps{margin:0;padding:0;list-style:none;counter-reset:s;display:grid;gap:10px}
-.dlg ol.steps li{counter-increment:s;display:grid;grid-template-columns:28px 1fr;gap:12px;align-items:start}
+.dlg ol.steps li{counter-increment:s;display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;align-items:start}
 .dlg ol.steps li::before{content:counter(s);font:600 13px/28px var(--f-mono);text-align:center;border-radius:50%;background:var(--ink);color:var(--bg)}
-.dlg .codewrap{position:relative}
+.dlg .codewrap{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
 .dlg pre.code{margin:0;padding:16px;overflow:auto;background:var(--sunken);border:1px solid var(--line);border-radius:10px;font:400 13px/1.55 var(--f-mono);tab-size:2}
-.dlg .copy{position:absolute;top:8px;right:8px;font:500 12px var(--f-mono);padding:6px 10px;border-radius:6px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.dlg .copy{justify-self:end;font:500 12px var(--f-mono);padding:6px 10px;border-radius:6px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
 .dlg dl.notes{margin:0;display:grid;gap:12px}
 .dlg dl.notes dt{font-weight:600}
 .dlg dl.notes dd{margin:2px 0 0;color:var(--muted)}
@@ -656,7 +657,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 
   /* ---------- İçerikler ---------- */
   const POSTS = [
-    { t: "Raspberry Pi ile robotları kontrol etmek", d: "Kredi kartı boyutunda tam bir Linux bilgisayarı. Python ile sensörleri okuyup motorları sürmek, kamera ve ağ bağlantısı gerektiren robot projeleri için kullanılır.", tag: "Raspberry Pi", f: "Uygulama" },
     { t: "Scratch Jr. ile blok kodlama", d: "Blok tabanlı kodlamaya ilk adım. Serbest etkinlik ve STEM çalışmalarında kullanılıyor.", tag: "Scratch Jr.", f: 'Uygulama' },
     { t: "Scratch ile oyun ve proje geliştirme", d: "Zamanlama, mesajlaşma blokları, kod akışını izleme, değişken ve fonksiyon (özel blok) konuları Scratch projeleriyle işleniyor.", tag: "Scratch", f: 'Uygulama' },
     { t: "Kodu Game Lab ile oyun tasarımı", d: "Draw Your Game ve Scratch Jr. ile birlikte dijital oyun tasarımı modülünde kullanılıyor.", tag: "Kodu Game Lab", f: 'Uygulama' },
@@ -672,9 +672,10 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   ];
   /* Arduino projeleri: indeks (assets/arduino/index.json) açılışta, ayrıntı (p/<id>.json) karta tıklanınca yüklenir */
   const ARD = { levels: [], byId: {}, list: [] };
+  const PI = new Set();
   const DETAILS = {};
-  const hasDetail = id => !!ARD.byId[id];
-  const getDetail = id => DETAILS[id] ? Promise.resolve(DETAILS[id]) : fetch(`assets/arduino/p/${id}.json`).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(d => (DETAILS[id] = d));
+  const hasDetail = id => !!ARD.byId[id] || PI.has(id);
+  const getDetail = id => DETAILS[id] ? Promise.resolve(DETAILS[id]) : fetch(`assets/${PI.has(id) ? "raspberry-pi" : "arduino"}/p/${id}.json`).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(d => (DETAILS[id] = d));
   const TAGS = ['Tümü', 'Arduino', 'Python', 'Raspberry Pi', 'Scratch Jr.', 'Scratch', 'Kodu Game Lab', 'Minecraft', 'Tinkercad', 'SPIKE', 'TaleBot', 'Cognimates', 'Draw Your Game', 'MakeCode Arcade', 'Code Spark'];
   const LV = ['', 'Başlangıç', 'Orta', 'İleri'];
   let tag = 'Tümü', q = '', showAll = false, lvSel = 0;
@@ -718,12 +719,12 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     dlg.querySelector('.dlg').innerHTML = `
       <div class="dlg-head"><div><div class="post-meta"><span class="tag">${p.tag}</span></div><h3 id="dt">${escH(p.t)}</h3><p>${escH(p.d)}</p></div><button type="button" class="dlg-x" data-close>Kapat ✕</button></div>
       <section><h4>Malzemeler</h4><ul class="parts">${d.parts.map(x => `<li>${escH(x)}</li>`).join('')}</ul></section>
-      <section><h4>Devre şeması</h4><figure class="diagram"><img src="${d.img}" alt="${escH(p.t)} devre şeması" loading="lazy"><figcaption>Devre simülatöründe, kod çalışırken alınmış ekran görüntüsü.</figcaption></figure>
+      <section><h4>Devre şeması</h4><figure class="diagram"><img src="${d.img}" alt="${escH(p.t)} devre şeması" loading="lazy"><figcaption>${PI.has(id) ? "Devre editöründen alınan ekran görüntüsü. Python kodu Raspberry Pi OS üzerinde çalışır." : "Devre simülatöründe, kod çalışırken alınmış ekran görüntüsü."}</figcaption></figure>
         <table class="wire"><tbody>${d.wiring.map(w => `<tr><td>${escH(w[0])}</td><td>${escH(w[1])}</td></tr>`).join('')}</tbody></table></section>
       <section><h4>Adım adım</h4><ol class="steps">${d.steps.map(x => `<li><span>${escH(x)}</span></li>`).join('')}</ol></section>
       <section><h4>Kod</h4><div class="codewrap"><button type="button" class="copy" data-copy>Kopyala</button><pre class="code"><code>${escH(d.code)}</code></pre></div></section>
       <section><h4>Nasıl çalışıyor?</h4><dl class="notes">${d.notes.map(n => `<div><dt>${escH(n[0])}</dt><dd>${escH(n[1])}</dd></div>`).join('')}</dl></section>`;
-    dlg.querySelector('.dlg').scrollTop = 0; dlg.showModal(); dlg.scrollTop = 0;
+    dlg.showModal(); dlg.scrollTo(0, 0);
   }
   posts.addEventListener('click', e => { const a = e.target.closest('.has-detail'); if (a) openDetail(a.dataset.id); const l = e.target.closest('[data-href]'); if (l) window.open(l.dataset.href, '_blank', 'noopener'); });
   posts.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.classList.contains('has-detail')) { e.preventDefault(); openDetail(e.target.dataset.id); } else if ((e.key === 'Enter' || e.key === ' ') && e.target.dataset && e.target.dataset.href) { e.preventDefault(); window.open(e.target.dataset.href, '_blank', 'noopener'); } });
@@ -741,6 +742,14 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     POSTS.unshift(...cards);
     renderPosts(); renderPath();
     const m = /^#arduino\/([a-z0-9-]+)$/.exec(location.hash); if (m) openDetail(m[1]);
+  }).catch(() => {});
+  fetch('assets/raspberry-pi/index.json').then(r => {
+    if (!r.ok) throw new Error(r.status);
+    return r.json();
+  }).then(({ projects }) => {
+    projects.forEach(x => PI.add(x.id));
+    POSTS.push(...projects.map(x => ({ id: x.id, t: x.n + '. ' + x.t, d: x.d, tag: 'Raspberry Pi', lvn: x.lv, n: x.n, f: 'Proje' })));
+    renderPosts();
   }).catch(() => {});
   /* Python: PyLearn'deki 50 modülün yedi aşaması (assets/python/modules.json) */
   fetch('assets/python/modules.json').then(r => r.json()).then(d => {

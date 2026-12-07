@@ -1,0 +1,288 @@
+{
+  "schemaVersion": 1,
+  "circuit": {
+    "schemaVersion": 1,
+    "components": [
+      {
+        "id": "pi",
+        "type": "raspberrypi",
+        "x": 90,
+        "y": 230,
+        "rotation": 0,
+        "props": {}
+      },
+      {
+        "id": "display",
+        "type": "sevenseg",
+        "x": 250,
+        "y": 45,
+        "rotation": 0,
+        "props": {}
+      },
+      {
+        "id": "seg0",
+        "type": "resistor",
+        "x": 85,
+        "y": 120,
+        "rotation": 0,
+        "props": {
+          "ohms": 470
+        }
+      },
+      {
+        "id": "seg1",
+        "type": "resistor",
+        "x": 143,
+        "y": 120,
+        "rotation": 0,
+        "props": {
+          "ohms": 470
+        }
+      },
+      {
+        "id": "seg2",
+        "type": "resistor",
+        "x": 201,
+        "y": 120,
+        "rotation": 0,
+        "props": {
+          "ohms": 470
+        }
+      },
+      {
+        "id": "seg3",
+        "type": "resistor",
+        "x": 259,
+        "y": 120,
+        "rotation": 0,
+        "props": {
+          "ohms": 470
+        }
+      },
+      {
+        "id": "seg4",
+        "type": "resistor",
+        "x": 317,
+        "y": 120,
+        "rotation": 0,
+        "props": {
+          "ohms": 470
+        }
+      },
+      {
+        "id": "seg5",
+        "type": "resistor",
+        "x": 375,
+        "y": 120,
+        "rotation": 0,
+        "props": {
+          "ohms": 470
+        }
+      },
+      {
+        "id": "seg6",
+        "type": "resistor",
+        "x": 433,
+        "y": 120,
+        "rotation": 0,
+        "props": {
+          "ohms": 470
+        }
+      }
+    ],
+    "wires": [
+      {
+        "id": "w1",
+        "color": "#5296e8",
+        "from": {
+          "componentId": "pi",
+          "pinId": "P11"
+        },
+        "to": {
+          "componentId": "seg0",
+          "pinId": "A"
+        }
+      },
+      {
+        "id": "w2",
+        "color": "#d4a545",
+        "from": {
+          "componentId": "seg0",
+          "pinId": "B"
+        },
+        "to": {
+          "componentId": "display",
+          "pinId": "a"
+        }
+      },
+      {
+        "id": "w3",
+        "color": "#5296e8",
+        "from": {
+          "componentId": "pi",
+          "pinId": "P13"
+        },
+        "to": {
+          "componentId": "seg1",
+          "pinId": "A"
+        }
+      },
+      {
+        "id": "w4",
+        "color": "#d4a545",
+        "from": {
+          "componentId": "seg1",
+          "pinId": "B"
+        },
+        "to": {
+          "componentId": "display",
+          "pinId": "b"
+        }
+      },
+      {
+        "id": "w5",
+        "color": "#5296e8",
+        "from": {
+          "componentId": "pi",
+          "pinId": "P15"
+        },
+        "to": {
+          "componentId": "seg2",
+          "pinId": "A"
+        }
+      },
+      {
+        "id": "w6",
+        "color": "#d4a545",
+        "from": {
+          "componentId": "seg2",
+          "pinId": "B"
+        },
+        "to": {
+          "componentId": "display",
+          "pinId": "c"
+        }
+      },
+      {
+        "id": "w7",
+        "color": "#5296e8",
+        "from": {
+          "componentId": "pi",
+          "pinId": "P16"
+        },
+        "to": {
+          "componentId": "seg3",
+          "pinId": "A"
+        }
+      },
+      {
+        "id": "w8",
+        "color": "#d4a545",
+        "from": {
+          "componentId": "seg3",
+          "pinId": "B"
+        },
+        "to": {
+          "componentId": "display",
+          "pinId": "d"
+        }
+      },
+      {
+        "id": "w9",
+        "color": "#5296e8",
+        "from": {
+          "componentId": "pi",
+          "pinId": "P18"
+        },
+        "to": {
+          "componentId": "seg4",
+          "pinId": "A"
+        }
+      },
+      {
+        "id": "w10",
+        "color": "#d4a545",
+        "from": {
+          "componentId": "seg4",
+          "pinId": "B"
+        },
+        "to": {
+          "componentId": "display",
+          "pinId": "e"
+        }
+      },
+      {
+        "id": "w11",
+        "color": "#5296e8",
+        "from": {
+          "componentId": "pi",
+          "pinId": "P22"
+        },
+        "to": {
+          "componentId": "seg5",
+          "pinId": "A"
+        }
+      },
+      {
+        "id": "w12",
+        "color": "#d4a545",
+        "from": {
+          "componentId": "seg5",
+          "pinId": "B"
+        },
+        "to": {
+          "componentId": "display",
+          "pinId": "f"
+        }
+      },
+      {
+        "id": "w13",
+        "color": "#5296e8",
+        "from": {
+          "componentId": "pi",
+          "pinId": "P29"
+        },
+        "to": {
+          "componentId": "seg6",
+          "pinId": "A"
+        }
+      },
+      {
+        "id": "w14",
+        "color": "#d4a545",
+        "from": {
+          "componentId": "seg6",
+          "pinId": "B"
+        },
+        "to": {
+          "componentId": "display",
+          "pinId": "g"
+        }
+      },
+      {
+        "id": "w15",
+        "color": "#6c7480",
+        "from": {
+          "componentId": "display",
+          "pinId": "K"
+        },
+        "to": {
+          "componentId": "pi",
+          "pinId": "P6"
+        }
+      },
+      {
+        "id": "w16",
+        "color": "#6c7480",
+        "from": {
+          "componentId": "display",
+          "pinId": "K2"
+        },
+        "to": {
+          "componentId": "pi",
+          "pinId": "P9"
+        }
+      }
+    ]
+  }
+}

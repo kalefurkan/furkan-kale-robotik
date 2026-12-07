@@ -1,0 +1,91 @@
+{
+  "parts": [
+    "Raspberry Pi 4 veya 5 ve USB-C güç kaynağı",
+    "1 × MCP3008 DIP-16",
+    "1 × LDR",
+    "1 × 10 kΩ direnç (gerilim bölücü)",
+    "1 × 3,3 V aktif düşük optik kesme modülü",
+    "3 × ek bağlantı kablosu"
+  ],
+  "wiring": [
+    [
+      "Fiziksel pin 1 · 3,3 V",
+      "MCP3008 VDD (16)"
+    ],
+    [
+      "Fiziksel pin 17 · 3,3 V",
+      "MCP3008 VREF (15)"
+    ],
+    [
+      "Fiziksel pin 20 · GND",
+      "MCP3008 AGND (14)"
+    ],
+    [
+      "Fiziksel pin 25 · GND",
+      "MCP3008 DGND (9)"
+    ],
+    [
+      "Fiziksel pin 23 · BCM GPIO11 · SCLK",
+      "MCP3008 CLK (13)"
+    ],
+    [
+      "Fiziksel pin 21 · BCM GPIO9 · MISO",
+      "MCP3008 DOUT (12)"
+    ],
+    [
+      "Fiziksel pin 19 · BCM GPIO10 · MOSI",
+      "MCP3008 DIN (11)"
+    ],
+    [
+      "Fiziksel pin 24 · BCM GPIO8 · CE0",
+      "MCP3008 CS (10)"
+    ],
+    [
+      "Fiziksel pin 1 · 3,3 V",
+      "Sensör uç A"
+    ],
+    [
+      "Sensör uç B",
+      "MCP3008 CH0 (1) ve 10 kΩ direnç uç A"
+    ],
+    [
+      "10 kΩ direnç uç B",
+      "Fiziksel pin 30 · GND"
+    ],
+    [
+      "Fiziksel pin 17 · 3,3 V",
+      "Modül 1 VCC"
+    ],
+    [
+      "Fiziksel pin 39 · GND",
+      "Modül 1 GND"
+    ],
+    [
+      "Fiziksel pin 16 · BCM GPIO23",
+      "Modül 1 OUT"
+    ]
+  ],
+  "img": "assets/raspberry-pi/pi-kus-gozlem-sayaci.png",
+  "steps": [
+    "Enerjiyi kes. Bağlantıları tablodaki fiziksel pin numaralarına göre kur.",
+    "Raspberry Pi OS'de gpiozero yoksa sudo apt install python3-gpiozero komutuyla kur.",
+    "Raspberry Pi yapılandırmasından SPI arabirimini etkinleştir. MCP3008'i 3,3 V ile besle.",
+    "Kodu proje.py olarak kaydet, python3 proje.py ile çalıştır. Durdurmak için Ctrl+C kullan.",
+    "Maket kapısından bir nesne geçir. Ortam ayarladığın sınırdan karanlıksa bir satır eklenir. Sayaç kuş türünü tanımaz."
+  ],
+  "code": "from gpiozero import MCP3008, Button\nfrom datetime import datetime\nimport csv\n\nwith MCP3008(channel=0) as light, Button(23, bounce_time=0.025) as gate:\n    input('LDR karanlık eşiğindeyken Enter: ')\n    threshold = sum(light.value for _ in range(16)) / 16\n    with open('gozlem.csv', 'a', newline='', encoding='utf-8') as file:\n        writer = csv.writer(file)\n        if file.tell() == 0:\n            writer.writerow(('yerel_zaman', 'bagil_isik'))\n        gate.wait_for_release()\n        while True:\n            gate.wait_for_press()\n            value = light.value\n            if value < threshold:\n                writer.writerow((datetime.now().astimezone().isoformat(), round(value, 3)))\n                file.flush()\n                print('Gece geçişi kaydedildi')\n            gate.wait_for_release()\n",
+  "notes": [
+    [
+      "BCM numaralandırma",
+      "LED() çağrısındaki sayılar BCM numaralarıdır. Kabloları fiziksel pin numarasına göre tak."
+    ],
+    [
+      "Beklenen sonuç",
+      "Maket kapısından bir nesne geçir. Ortam ayarladığın sınırdan karanlıksa bir satır eklenir. Sayaç kuş türünü tanımaz."
+    ],
+    [
+      "SPI",
+      "Varsayılan SPI0 CE0 kullanılır. MCP3008 pin numaraları DIP-16 kılıfı esas alır."
+    ]
+  ]
+}

@@ -1,0 +1,122 @@
+{
+  "schemaVersion": 1,
+  "circuit": {
+    "schemaVersion": 1,
+    "components": [
+      {
+        "id": "pi",
+        "type": "raspberrypi",
+        "x": 90,
+        "y": 230,
+        "rotation": 0,
+        "props": {}
+      },
+      {
+        "id": "module1",
+        "type": "keypad4x4",
+        "x": 575,
+        "y": 35,
+        "rotation": 0,
+        "props": {}
+      }
+    ],
+    "wires": [
+      {
+        "id": "w1",
+        "color": "#5296e8",
+        "from": {
+          "componentId": "pi",
+          "pinId": "P11"
+        },
+        "to": {
+          "componentId": "module1",
+          "pinId": "R1"
+        }
+      },
+      {
+        "id": "w2",
+        "color": "#5296e8",
+        "from": {
+          "componentId": "pi",
+          "pinId": "P13"
+        },
+        "to": {
+          "componentId": "module1",
+          "pinId": "R2"
+        }
+      },
+      {
+        "id": "w3",
+        "color": "#5296e8",
+        "from": {
+          "componentId": "pi",
+          "pinId": "P15"
+        },
+        "to": {
+          "componentId": "module1",
+          "pinId": "R3"
+        }
+      },
+      {
+        "id": "w4",
+        "color": "#5296e8",
+        "from": {
+          "componentId": "pi",
+          "pinId": "P16"
+        },
+        "to": {
+          "componentId": "module1",
+          "pinId": "R4"
+        }
+      },
+      {
+        "id": "w5",
+        "color": "#5296e8",
+        "from": {
+          "componentId": "pi",
+          "pinId": "P18"
+        },
+        "to": {
+          "componentId": "module1",
+          "pinId": "C1"
+        }
+      },
+      {
+        "id": "w6",
+        "color": "#5296e8",
+        "from": {
+          "componentId": "pi",
+          "pinId": "P22"
+        },
+        "to": {
+          "componentId": "module1",
+          "pinId": "C2"
+        }
+      },
+      {
+        "id": "w7",
+        "color": "#5296e8",
+        "from": {
+          "componentId": "pi",
+          "pinId": "P29"
+        },
+        "to": {
+          "componentId": "module1",
+          "pinId": "C3"
+        }
+      },
+      {
+        "id": "w8",
+        "color": "#5296e8",
+        "from": {
+          "componentId": "pi",
+          "pinId": "P31"
+        },
+        "to": {
+          "componentId": "module1",
+          "pinId": "C4"
+        }
+      }
+    ]
+  }
+}

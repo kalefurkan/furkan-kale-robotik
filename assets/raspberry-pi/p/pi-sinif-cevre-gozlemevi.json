@@ -1,0 +1,70 @@
+{
+  "parts": [
+    "Raspberry Pi 4 veya 5 ve USB-C güç kaynağı",
+    "1 × LED (kırmızı)",
+    "1 × 330 Ω direnç",
+    "3 × bağlantı kablosu",
+    "1 × DS18B20",
+    "1 × 4,7 kΩ çekme direnci",
+    "5 × ek bağlantı kablosu"
+  ],
+  "wiring": [
+    [
+      "Fiziksel pin 11 · BCM GPIO17",
+      "LED 1 anot (+)"
+    ],
+    [
+      "LED 1 katot (−)",
+      "330 Ω direnç 1, uç A"
+    ],
+    [
+      "Direnç 1, uç B",
+      "Fiziksel pin 6 · GND"
+    ],
+    [
+      "Fiziksel pin 1 · 3,3 V",
+      "4,7 kΩ uç A"
+    ],
+    [
+      "4,7 kΩ uç B",
+      "Fiziksel pin 7 · BCM GPIO4"
+    ],
+    [
+      "Fiziksel pin 1 · 3,3 V",
+      "DS18B20 1 VDD"
+    ],
+    [
+      "Fiziksel pin 7 · BCM GPIO4",
+      "DS18B20 1 DQ"
+    ],
+    [
+      "Fiziksel pin 20 · GND",
+      "DS18B20 1 GND"
+    ]
+  ],
+  "img": "assets/raspberry-pi/pi-sinif-cevre-gozlemevi.png",
+  "steps": [
+    "Enerjiyi kes. Bağlantıları tablodaki fiziksel pin numaralarına göre kur.",
+    "Raspberry Pi OS'de gpiozero yoksa sudo apt install python3-gpiozero komutuyla kur.",
+    "Her istasyon için malzeme listesinden bir set hazırla. Her Pi’de 1-Wire arabirimini etkinleştir.",
+    "Birinci Pi’de python3 proje.py sun YEREL_IP ile başlat. İkinci Pi’de python3 proje.py karsilastir YEREL_IP komutunda birincinin adresini kullan.",
+    "Yalnızca izinli eğitim ağı kullan. 8080 için internet üzerinden port yönlendirme açma.",
+    "Kodu proje.py olarak kaydet, python3 proje.py ile çalıştır. Durdurmak için Ctrl+C kullan.",
+    "Aynı devreyi iki Pi’de kur. Birinde sunucu, diğerinde karşılaştırma modunu çalıştır. İstemci iki değeri ve farkı gösterir."
+  ],
+  "code": "from http.server import BaseHTTPRequestHandler, HTTPServer\nfrom urllib.request import build_opener, ProxyHandler\nfrom urllib.parse import urlsplit\nfrom ipaddress import IPv4Address\nfrom gpiozero import LED\nfrom pathlib import Path\nfrom time import sleep\nimport json\nimport sys\n\ndef local_temperature():\n    sensors = sorted(Path('/sys/bus/w1/devices').glob('28-*'))\n    if len(sensors) != 1:\n        raise ValueError('Tek bir DS18B20 bağla.')\n    lines = (sensors[0] / 'w1_slave').read_text().splitlines()\n    if len(lines) != 2 or not lines[0].endswith('YES') or 't=' not in lines[1]:\n        raise ValueError('Hatalı sensör ölçümü.')\n    return int(lines[1].split('t=', 1)[1]) / 1000\n\ndef lan_address(raw):\n    addr = IPv4Address(raw)\n    if not addr.is_private or addr.is_unspecified or addr.is_loopback or addr.is_link_local:\n        raise ValueError('Pi’nin yerel IPv4 adresini gir.')\n    return str(addr)\n\nif len(sys.argv) != 3 or sys.argv[1] not in ('sun', 'karsilastir'):\n    raise SystemExit('Kullanım: python3 proje.py sun|karsilastir YEREL_IP')\nmode, ip = sys.argv[1], lan_address(sys.argv[2])\nwith LED(17) as lamp:\n    if mode == 'sun':\n        class Handler(BaseHTTPRequestHandler):\n            def do_GET(self):\n                if urlsplit(self.path).path != '/temperature':\n                    self.send_error(404)\n                    return\n                try:\n                    data = json.dumps({'celsius': local_temperature()}).encode()\n                except (ValueError, OSError):\n                    self.send_error(503)\n                    return\n                self.send_response(200)\n                self.send_header('Content-Type', 'application/json')\n                self.send_header('Content-Length', str(len(data)))\n                self.end_headers()\n                self.wfile.write(data)\n                lamp.blink(on_time=0.1, off_time=0.1, n=1)\n        with HTTPServer((ip, 8080), Handler) as server:\n            server.serve_forever()\n    else:\n        opener = build_opener(ProxyHandler({}))\n        while True:\n            try:\n                with opener.open(f'http://{ip}:8080/temperature', timeout=3) as stream:\n                    remote = float(json.loads(stream.read(1024))['celsius'])\n                local = local_temperature()\n                if not -55 <= remote <= 125:\n                    raise ValueError('Uzak ölçüm aralık dışında.')\n                print(f'Yerel: {local:.2f} °C · diğer: {remote:.2f} °C · fark: {local-remote:+.2f} °C')\n                lamp.value = abs(local - remote) >= 3\n            except (OSError, ValueError, KeyError) as error:\n                lamp.off()\n                print('Ölçüm alınamadı:', error)\n            sleep(5)\n",
+  "notes": [
+    [
+      "BCM numaralandırma",
+      "LED() çağrısındaki sayılar BCM numaralarıdır. Kabloları fiziksel pin numarasına göre tak."
+    ],
+    [
+      "Akım sınırı",
+      "Her LED'in seri direnci kendi hattında kalmalıdır."
+    ],
+    [
+      "Beklenen sonuç",
+      "Aynı devreyi iki Pi’de kur. Birinde sunucu, diğerinde karşılaştırma modunu çalıştır. İstemci iki değeri ve farkı gösterir."
+    ]
+  ]
+}

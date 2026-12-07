@@ -1,0 +1,57 @@
+{
+  "parts": [
+    "Raspberry Pi 4 veya 5 ve USB-C güç kaynağı",
+    "1 × ikinci anlık basmalı buton",
+    "2 × ek bağlantı kablosu",
+    "1 × 3,3 V beslemede çalışması belirtilmiş, iki noktalı TM1637 modülü",
+    "4 × ek bağlantı kablosu"
+  ],
+  "wiring": [
+    [
+      "Fiziksel pin 22 · BCM GPIO25",
+      "İkinci buton A"
+    ],
+    [
+      "İkinci buton B",
+      "Fiziksel pin 30 · GND"
+    ],
+    [
+      "Fiziksel pin 1 · 3,3 V",
+      "Modül 1 VCC"
+    ],
+    [
+      "Fiziksel pin 20 · GND",
+      "Modül 1 GND"
+    ],
+    [
+      "Fiziksel pin 16 · BCM GPIO23",
+      "Modül 1 CLK"
+    ],
+    [
+      "Fiziksel pin 18 · BCM GPIO24",
+      "Modül 1 DIO"
+    ]
+  ],
+  "img": "assets/raspberry-pi/pi-dort-haneli-kronometre.png",
+  "steps": [
+    "Enerjiyi kes. Bağlantıları tablodaki fiziksel pin numaralarına göre kur.",
+    "Raspberry Pi OS'de gpiozero yoksa sudo apt install python3-gpiozero komutuyla kur.",
+    "sudo apt install python3-venv python3-rpi.gpio komutuyla hazırlık yap. Pi 5’te GPIO uyumluluğu için python3-rpi-lgpio paketini kullan.",
+    "python3 -m venv --system-site-packages .venv ile ortam oluştur, source .venv/bin/activate ile aç.",
+    "python -m pip install raspberrypi-tm1637 komutuyla sürücüyü kur.",
+    "TM1637 modülünü 5 V’a bağlama. CLK ve DIO çekme dirençleri besleme gerilimine bağlı olabilir.",
+    "Kodu proje.py olarak kaydet, python3 proje.py ile çalıştır. Durdurmak için Ctrl+C kullan.",
+    "Ekran 00:00’dan başlar. Düğmeye basınca sıfırlanır. 99:59’dan sonra tekrar 00:00 gösterir."
+  ],
+  "code": "from time import monotonic, sleep\nfrom gpiozero import Button\nimport tm1637\n\ndisplay = tm1637.TM1637(clk=23, dio=24)\ndisplay.brightness(2)\ntry:\n    with Button(25, bounce_time=0.05) as reset:\n        started = monotonic()\n        previous = -1\n        while True:\n            now = monotonic()\n            if reset.is_pressed:\n                started = now\n            elapsed = int(now - started)\n            if elapsed != previous:\n                minutes, seconds = divmod(elapsed % 6000, 60)\n                display.numbers(minutes, seconds, colon=True)\n                previous = elapsed\n            sleep(0.05)\nfinally:\n    display.show('    ')\n",
+  "notes": [
+    [
+      "BCM numaralandırma",
+      "LED() çağrısındaki sayılar BCM numaralarıdır. Kabloları fiziksel pin numarasına göre tak."
+    ],
+    [
+      "Beklenen sonuç",
+      "Ekran 00:00’dan başlar. Düğmeye basınca sıfırlanır. 99:59’dan sonra tekrar 00:00 gösterir."
+    ]
+  ]
+}

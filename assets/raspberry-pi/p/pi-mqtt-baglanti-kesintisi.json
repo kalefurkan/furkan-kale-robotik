@@ -1,0 +1,51 @@
+{
+  "parts": [
+    "Raspberry Pi 4 veya 5 ve USB-C güç kaynağı",
+    "1 × DS18B20",
+    "1 × 4,7 kΩ çekme direnci",
+    "5 × ek bağlantı kablosu"
+  ],
+  "wiring": [
+    [
+      "Fiziksel pin 1 · 3,3 V",
+      "4,7 kΩ uç A"
+    ],
+    [
+      "4,7 kΩ uç B",
+      "Fiziksel pin 7 · BCM GPIO4"
+    ],
+    [
+      "Fiziksel pin 1 · 3,3 V",
+      "DS18B20 1 VDD"
+    ],
+    [
+      "Fiziksel pin 7 · BCM GPIO4",
+      "DS18B20 1 DQ"
+    ],
+    [
+      "Fiziksel pin 20 · GND",
+      "DS18B20 1 GND"
+    ]
+  ],
+  "img": "assets/raspberry-pi/pi-mqtt-baglanti-kesintisi.png",
+  "steps": [
+    "Enerjiyi kes. Bağlantıları tablodaki fiziksel pin numaralarına göre kur.",
+    "Raspberry Pi OS'de gpiozero yoksa sudo apt install python3-gpiozero komutuyla kur.",
+    "sudo raspi-config ile 1-Wire arabirimini etkinleştir ve yeniden başlat.",
+    "sudo apt install mosquitto mosquitto-clients python3-paho-mqtt ile yerel araçları kur.",
+    "Broker’ı yalnızca 127.0.0.1 üzerinde çalıştır. Ayrı terminalde mosquitto_sub -h 127.0.0.1 -t sinif/sicaklik -v ile dinle.",
+    "Kodu proje.py olarak kaydet, python3 proje.py ile çalıştır. Durdurmak için Ctrl+C kullan.",
+    "Yerel Mosquitto’yu durdurup yeniden başlat. Biriken ölçümler kimlik sırasıyla gönderilir. QoS 1 tekrar teslim edebilir; alıcı id ile ayıklayabilir."
+  ],
+  "code": "from pathlib import Path\nfrom datetime import datetime, timezone\nfrom time import sleep\n\nsensors = sorted(Path('/sys/bus/w1/devices').glob('28-*'))\nif len(sensors) != 1:\n    raise SystemExit('Bir DS18B20 bağla.')\n\ndef read_temperature():\n    lines = (sensors[0] / 'w1_slave').read_text().splitlines()\n    if len(lines) != 2 or not lines[0].endswith('YES') or 't=' not in lines[1]:\n        raise ValueError('Sensör verisi doğrulanamadı.')\n    return int(lines[1].split('t=', 1)[1]) / 1000\n\nimport json\nimport sqlite3\nfrom contextlib import closing\nfrom paho.mqtt import publish\n\nwith closing(sqlite3.connect('mqtt-kuyruk.db')) as db:\n    db.execute('CREATE TABLE IF NOT EXISTS queue (id INTEGER PRIMARY KEY AUTOINCREMENT, body TEXT NOT NULL)')\n    while True:\n        try:\n            value = read_temperature()\n            with db:\n                row = db.execute('INSERT INTO queue(body) VALUES (?)', ('',))\n                key = row.lastrowid\n                body = json.dumps({'id': key, 'utc': datetime.now(timezone.utc).isoformat(), 'celsius': value})\n                db.execute('UPDATE queue SET body = ? WHERE id = ?', (body, key))\n        except (ValueError, OSError) as error:\n            print(error)\n        for key, body in db.execute('SELECT id, body FROM queue ORDER BY id LIMIT 10').fetchall():\n            try:\n                publish.single('sinif/sicaklik', body, qos=1, hostname='127.0.0.1')\n            except OSError as error:\n                print('Kuyruk bekliyor:', error)\n                break\n            with db:\n                db.execute('DELETE FROM queue WHERE id = ?', (key,))\n        sleep(10)\n",
+  "notes": [
+    [
+      "BCM numaralandırma",
+      "LED() çağrısındaki sayılar BCM numaralarıdır. Kabloları fiziksel pin numarasına göre tak."
+    ],
+    [
+      "Beklenen sonuç",
+      "Yerel Mosquitto’yu durdurup yeniden başlat. Biriken ölçümler kimlik sırasıyla gönderilir. QoS 1 tekrar teslim edebilir; alıcı id ile ayıklayabilir."
+    ]
+  ]
+}

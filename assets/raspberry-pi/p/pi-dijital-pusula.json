@@ -1,0 +1,64 @@
+{
+  "parts": [
+    "Raspberry Pi 4 veya 5 ve USB-C güç kaynağı",
+    "1 × LED (kırmızı)",
+    "1 × 330 Ω direnç",
+    "3 × bağlantı kablosu",
+    "1 × gerçek HMC5883L modülü (I²C 0x1E)",
+    "4 × ek bağlantı kablosu"
+  ],
+  "wiring": [
+    [
+      "Fiziksel pin 11 · BCM GPIO17",
+      "LED 1 anot (+)"
+    ],
+    [
+      "LED 1 katot (−)",
+      "330 Ω direnç 1, uç A"
+    ],
+    [
+      "Direnç 1, uç B",
+      "Fiziksel pin 6 · GND"
+    ],
+    [
+      "Fiziksel pin 1 · 3,3 V",
+      "Modül VCC"
+    ],
+    [
+      "Fiziksel pin 9 · GND",
+      "Modül GND"
+    ],
+    [
+      "Fiziksel pin 3 · BCM GPIO2 · SDA",
+      "Modül SDA"
+    ],
+    [
+      "Fiziksel pin 5 · BCM GPIO3 · SCL",
+      "Modül SCL"
+    ]
+  ],
+  "img": "assets/raspberry-pi/pi-dijital-pusula.png",
+  "steps": [
+    "Enerjiyi kes. Bağlantıları tablodaki fiziksel pin numaralarına göre kur.",
+    "Raspberry Pi OS'de gpiozero yoksa sudo apt install python3-gpiozero komutuyla kur.",
+    "Raspberry Pi yapılandırmasından I²C arabirimini etkinleştir.",
+    "sudo apt install python3-smbus2 komutuyla I²C Python paketini kur.",
+    "Kodu proje.py olarak kaydet, python3 proje.py ile çalıştır. Durdurmak için Ctrl+C kullan.",
+    "Yatay döndürdüğünde açı değişir. LED, sensörün +X yönü manyetik kuzeye yakınken yanar. QMC5883L farklı yazmaçlar kullanır."
+  ],
+  "code": "from math import atan2, degrees\nfrom time import sleep\nfrom gpiozero import LED\nfrom smbus2 import SMBus\n\nADDRESS = 0x1e\ndef read_xy(bus):\n    data = bus.read_i2c_block_data(ADDRESS, 0x03, 6)\n    x = int.from_bytes(bytes(data[0:2]), 'big', signed=True)\n    y = int.from_bytes(bytes(data[4:6]), 'big', signed=True)\n    return x, y\n\nwith SMBus(1) as bus, LED(17) as north:\n    bus.write_byte_data(ADDRESS, 0x00, 0x70)\n    bus.write_byte_data(ADDRESS, 0x01, 0x20)\n    bus.write_byte_data(ADDRESS, 0x02, 0x00)\n    input('Enter sonrası kartı yatay tutarak 10 saniye tam tur çevir: ')\n    samples = []\n    for _ in range(100):\n        samples.append(read_xy(bus))\n        sleep(0.1)\n    x_values, y_values = zip(*samples)\n    offset_x = (min(x_values) + max(x_values)) / 2\n    offset_y = (min(y_values) + max(y_values)) / 2\n    while True:\n        x, y = read_xy(bus)\n        heading = degrees(atan2(y - offset_y, x - offset_x)) % 360\n        north.value = heading < 15 or heading > 345\n        print(f'Manyetik yön: {heading:.0f}°')\n        sleep(0.3)\n",
+  "notes": [
+    [
+      "BCM numaralandırma",
+      "LED() çağrısındaki sayılar BCM numaralarıdır. Kabloları fiziksel pin numarasına göre tak."
+    ],
+    [
+      "Akım sınırı",
+      "Her LED'in seri direnci kendi hattında kalmalıdır."
+    ],
+    [
+      "Beklenen sonuç",
+      "Yatay döndürdüğünde açı değişir. LED, sensörün +X yönü manyetik kuzeye yakınken yanar. QMC5883L farklı yazmaçlar kullanır."
+    ]
+  ]
+}

@@ -1,0 +1,130 @@
+{
+  "schemaVersion": 1,
+  "circuit": {
+    "schemaVersion": 1,
+    "components": [
+      {
+        "id": "pi",
+        "type": "raspberrypi",
+        "x": 90,
+        "y": 230,
+        "rotation": 0,
+        "props": {}
+      },
+      {
+        "id": "led1",
+        "type": "led",
+        "x": 75,
+        "y": 115,
+        "rotation": 0,
+        "props": {
+          "color": "#e84545"
+        }
+      },
+      {
+        "id": "r1",
+        "type": "resistor",
+        "x": 100,
+        "y": 65,
+        "rotation": 0,
+        "props": {
+          "ohms": 330
+        }
+      },
+      {
+        "id": "i2c",
+        "type": "bme280",
+        "x": 360,
+        "y": 20,
+        "rotation": 0,
+        "props": {}
+      }
+    ],
+    "wires": [
+      {
+        "id": "w1",
+        "color": "#e84545",
+        "from": {
+          "componentId": "pi",
+          "pinId": "P11"
+        },
+        "to": {
+          "componentId": "led1",
+          "pinId": "A"
+        }
+      },
+      {
+        "id": "w2",
+        "color": "#d4a545",
+        "from": {
+          "componentId": "led1",
+          "pinId": "K"
+        },
+        "to": {
+          "componentId": "r1",
+          "pinId": "A"
+        }
+      },
+      {
+        "id": "w3",
+        "color": "#6c7480",
+        "from": {
+          "componentId": "r1",
+          "pinId": "B"
+        },
+        "to": {
+          "componentId": "pi",
+          "pinId": "P6"
+        }
+      },
+      {
+        "id": "w4",
+        "color": "#e84545",
+        "from": {
+          "componentId": "pi",
+          "pinId": "P1"
+        },
+        "to": {
+          "componentId": "i2c",
+          "pinId": "VCC"
+        }
+      },
+      {
+        "id": "w5",
+        "color": "#6c7480",
+        "from": {
+          "componentId": "pi",
+          "pinId": "P9"
+        },
+        "to": {
+          "componentId": "i2c",
+          "pinId": "GND"
+        }
+      },
+      {
+        "id": "w6",
+        "color": "#5296e8",
+        "from": {
+          "componentId": "pi",
+          "pinId": "P3"
+        },
+        "to": {
+          "componentId": "i2c",
+          "pinId": "SDA"
+        }
+      },
+      {
+        "id": "w7",
+        "color": "#d4a545",
+        "from": {
+          "componentId": "pi",
+          "pinId": "P5"
+        },
+        "to": {
+          "componentId": "i2c",
+          "pinId": "SCL"
+        }
+      }
+    ]
+  }
+}

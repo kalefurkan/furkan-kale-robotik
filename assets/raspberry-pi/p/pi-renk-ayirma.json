@@ -1,0 +1,79 @@
+{
+  "parts": [
+    "Raspberry Pi 4 veya 5 ve USB-C güç kaynağı",
+    "1 × 3,3 V çıkışlı TCS3200 renk modülü",
+    "8 × ek bağlantı kablosu",
+    "1 × 3,3 V sinyalle uyumlu mikro servo",
+    "1 × regüle 5 V servo beslemesi",
+    "4 × bağlantı kablosu"
+  ],
+  "wiring": [
+    [
+      "Fiziksel pin 1 · 3,3 V",
+      "Modül 1 VCC"
+    ],
+    [
+      "Fiziksel pin 20 · GND",
+      "Modül 1 GND"
+    ],
+    [
+      "Fiziksel pin 20 · GND",
+      "Modül 1 S0"
+    ],
+    [
+      "Fiziksel pin 17 · 3,3 V",
+      "Modül 1 S1"
+    ],
+    [
+      "Fiziksel pin 16 · BCM GPIO23",
+      "Modül 1 S2"
+    ],
+    [
+      "Fiziksel pin 18 · BCM GPIO24",
+      "Modül 1 S3"
+    ],
+    [
+      "Fiziksel pin 22 · BCM GPIO25",
+      "Modül 1 OUT"
+    ],
+    [
+      "Fiziksel pin 25 · GND",
+      "Modül 1 OE"
+    ],
+    [
+      "Fiziksel pin 32 · BCM GPIO12",
+      "Servo SIG"
+    ],
+    [
+      "Harici 5 V +",
+      "Servo VCC"
+    ],
+    [
+      "Harici besleme −",
+      "Servo GND"
+    ],
+    [
+      "Harici besleme −",
+      "Fiziksel pin 34 · GND"
+    ]
+  ],
+  "img": "assets/raspberry-pi/pi-renk-ayirma.png",
+  "steps": [
+    "Enerjiyi kes. Bağlantıları tablodaki fiziksel pin numaralarına göre kur.",
+    "Raspberry Pi OS'de gpiozero yoksa sudo apt install python3-gpiozero komutuyla kur.",
+    "Servo kolunu yüksüz dene. S0 düşük ve S1 yüksek olduğunda sensör %2 frekans ölçeğindedir.",
+    "Kodu proje.py olarak kaydet, python3 proje.py ile çalıştır. Durdurmak için Ctrl+C kullan.",
+    "Beyaz referanstan sonra tek renkli örnekleri aynı uzaklıkta okut. Kol −35°, 0° veya 35° konumuna gelir."
+  ],
+  "code": "from gpiozero import AngularServo, DigitalInputDevice, DigitalOutputDevice\nfrom threading import Lock\nfrom time import sleep\n\nedge_count = 0\nlock = Lock()\n\ndef count():\n    global edge_count\n    with lock:\n        edge_count += 1\n\nfilters = ((0, 0), (1, 1), (0, 1))\nwith DigitalOutputDevice(23) as s2, DigitalOutputDevice(24) as s3, DigitalInputDevice(\n    25, pull_up=False\n) as source, AngularServo(12, min_angle=-35, max_angle=35) as sorter:\n    source.when_activated = count\n    def reading():\n        global edge_count\n        values = []\n        for a, b in filters:\n            s2.value, s3.value = a, b\n            sleep(0.04)\n            with lock:\n                edge_count = 0\n            sleep(0.25)\n            with lock:\n                values.append(edge_count)\n        return values\n\n    input('Beyaz referans yerinde: Enter ')\n    white = reading()\n    if min(white) < 5:\n        raise SystemExit('Referans sinyali yetersiz.')\n    while True:\n        if input('Kartı yerleştir; Enter veya q: ').strip().lower() == 'q':\n            break\n        scores = [value / baseline for value, baseline in zip(reading(), white)]\n        best, second, _ = sorted(range(3), key=scores.__getitem__, reverse=True)\n        if scores[best] - scores[second] < 0.12:\n            sorter.angle = 0\n            print('Belirsiz; ayırma yapılmadı.')\n        else:\n            sorter.angle = (-35, 0, 35)[best]\n            print(('Kırmızı', 'Yeşil', 'Mavi')[best])\n            sleep(1)\n",
+  "notes": [
+    [
+      "BCM numaralandırma",
+      "LED() çağrısındaki sayılar BCM numaralarıdır. Kabloları fiziksel pin numarasına göre tak."
+    ],
+    [
+      "Beklenen sonuç",
+      "Beyaz referanstan sonra tek renkli örnekleri aynı uzaklıkta okut. Kol −35°, 0° veya 35° konumuna gelir."
+    ]
+  ]
+}

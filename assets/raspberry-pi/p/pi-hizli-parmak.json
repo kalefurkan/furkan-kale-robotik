@@ -1,0 +1,54 @@
+{
+  "parts": [
+    "Raspberry Pi 4 veya 5 ve USB-C güç kaynağı",
+    "1 × LED (kırmızı)",
+    "1 × 330 Ω direnç",
+    "3 × bağlantı kablosu",
+    "1 × anlık basmalı buton",
+    "2 × ek bağlantı kablosu"
+  ],
+  "wiring": [
+    [
+      "Fiziksel pin 11 · BCM GPIO17",
+      "LED 1 anot (+)"
+    ],
+    [
+      "LED 1 katot (−)",
+      "330 Ω direnç 1, uç A"
+    ],
+    [
+      "Direnç 1, uç B",
+      "Fiziksel pin 6 · GND"
+    ],
+    [
+      "Fiziksel pin 16 · BCM GPIO23",
+      "Buton A"
+    ],
+    [
+      "Buton B",
+      "Fiziksel pin 20 · GND"
+    ]
+  ],
+  "img": "assets/raspberry-pi/pi-hizli-parmak.png",
+  "steps": [
+    "Enerjiyi kes. Bağlantıları tablodaki fiziksel pin numaralarına göre kur.",
+    "Raspberry Pi OS'de gpiozero yoksa sudo apt install python3-gpiozero komutuyla kur.",
+    "Kodu proje.py olarak kaydet, python3 proje.py ile çalıştır. Durdurmak için Ctrl+C kullan.",
+    "İlk basış turu başlatır. İkinci basışı LED yandıktan sonra yap."
+  ],
+  "code": "from gpiozero import Button, LED\nfrom random import uniform\nfrom time import monotonic\n\nwith Button(23, bounce_time=0.02) as key, LED(17) as lamp:\n    while True:\n        key.wait_for_release()\n        key.wait_for_press()\n        key.wait_for_release()\n        if key.wait_for_press(timeout=uniform(1.5, 4)):\n            print('Erken basış')\n            continue\n        lamp.on()\n        start = monotonic()\n        key.wait_for_press()\n        lamp.off()\n        print(round((monotonic() - start) * 1000), 'ms')\n",
+  "notes": [
+    [
+      "BCM numaralandırma",
+      "LED() çağrısındaki sayılar BCM numaralarıdır. Kabloları fiziksel pin numarasına göre tak."
+    ],
+    [
+      "Akım sınırı",
+      "Her LED'in seri direnci kendi hattında kalmalıdır."
+    ],
+    [
+      "Beklenen sonuç",
+      "İlk basış turu başlatır. İkinci basışı LED yandıktan sonra yap."
+    ]
+  ]
+}

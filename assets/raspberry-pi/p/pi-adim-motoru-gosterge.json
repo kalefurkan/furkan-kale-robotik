@@ -1,0 +1,104 @@
+{
+  "parts": [
+    "Raspberry Pi 4 veya 5 ve USB-C güç kaynağı",
+    "1 × anlık basmalı buton",
+    "2 × ek bağlantı kablosu",
+    "1 × A4988 sürücü",
+    "1 × 4 telli bipolar adım motoru",
+    "1 × akım sınırlamalı 12 V DC kaynak",
+    "1 × 100 µF / 25 V kondansatör",
+    "15 × bağlantı kablosu"
+  ],
+  "wiring": [
+    [
+      "Fiziksel pin 16 · BCM GPIO23",
+      "Buton A"
+    ],
+    [
+      "Buton B",
+      "Fiziksel pin 20 · GND"
+    ],
+    [
+      "Pi fiziksel pin 1",
+      "A4988 VDD"
+    ],
+    [
+      "Pi fiziksel pin 34",
+      "A4988 GND2"
+    ],
+    [
+      "Pi fiziksel pin 32",
+      "A4988 STEP"
+    ],
+    [
+      "Pi fiziksel pin 35",
+      "A4988 DIR"
+    ],
+    [
+      "Pi fiziksel pin 36",
+      "A4988 EN"
+    ],
+    [
+      "A4988 VDD",
+      "A4988 RST"
+    ],
+    [
+      "A4988 RST",
+      "A4988 SLP"
+    ],
+    [
+      "12 V kaynak P",
+      "A4988 VMOT"
+    ],
+    [
+      "12 V kaynak N",
+      "A4988 GND"
+    ],
+    [
+      "A4988 VMOT",
+      "100 µF kondansatör A"
+    ],
+    [
+      "A4988 GND",
+      "100 µF kondansatör B"
+    ],
+    [
+      "A4988 1A",
+      "Motor A1"
+    ],
+    [
+      "A4988 1B",
+      "Motor A2"
+    ],
+    [
+      "A4988 2A",
+      "Motor B1"
+    ],
+    [
+      "A4988 2B",
+      "Motor B2"
+    ]
+  ],
+  "img": "assets/raspberry-pi/pi-adim-motoru-gosterge.png",
+  "steps": [
+    "Enerjiyi kes. Bağlantıları tablodaki fiziksel pin numaralarına göre kur.",
+    "Raspberry Pi OS'de gpiozero yoksa sudo apt install python3-gpiozero komutuyla kur.",
+    "Motor bobin çiftlerini üretici bilgisi veya multimetreyle tanı. Motor kablolarını enerjiliyken takıp çıkarma.",
+    "100 µF kondansatörü VMOT ile güç GND arasına sürücüye yakın tak; polariteyi kontrol et.",
+    "Tam adım için MS1, MS2 ve MS3’ü boş bırak. Açmadan önce kartının akım sınırını motorun anma akımına göre ayarla.",
+    "Başlangıç anahtarını yakın yerleştir ve ilk denemeyi yüksüz yap; dönüş yönünü kontrol et.",
+    "Kodu proje.py olarak kaydet, python3 proje.py ile çalıştır. Durdurmak için Ctrl+C kullan.",
+    "Başlangıç anahtarı bulunursa düzenek durup ters yönde 50 adım ilerler. Anahtar görülmezse homing en fazla 250 adım sürer."
+  ],
+  "code": "from gpiozero import Button, DigitalOutputDevice\nfrom time import sleep\n\nwith DigitalOutputDevice(12) as step, DigitalOutputDevice(19) as direction, DigitalOutputDevice(\n    16, active_high=False\n) as enable, Button(23, bounce_time=0.02) as home:\n    def pulse():\n        step.on()\n        sleep(0.003)\n        step.off()\n        sleep(0.003)\n\n    try:\n        enable.on()\n        direction.off()\n        for _ in range(250):\n            if home.is_pressed:\n                break\n            pulse()\n        else:\n            if not home.is_pressed:\n                raise SystemExit('Başlangıç anahtarı bulunamadı.')\n        print('Sıfır konumu bulundu.')\n        direction.on()\n        for _ in range(50):\n            pulse()\n        print('50 tam adım ileri.')\n    finally:\n        enable.off()\n",
+  "notes": [
+    [
+      "BCM numaralandırma",
+      "LED() çağrısındaki sayılar BCM numaralarıdır. Kabloları fiziksel pin numarasına göre tak."
+    ],
+    [
+      "Beklenen sonuç",
+      "Başlangıç anahtarı bulunursa düzenek durup ters yönde 50 adım ilerler. Anahtar görülmezse homing en fazla 250 adım sürer."
+    ]
+  ]
+}
