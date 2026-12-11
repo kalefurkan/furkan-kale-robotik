@@ -1,3 +1,4 @@
+import { sandLab, fallingLetters } from './mechanics.js';
 import { paths } from './missions.js';
 
 const app = document.querySelector('#app');
@@ -199,43 +200,101 @@ if (!game) {
     tiles[0].focus();
   }
   function mosaic() {
-    const patterns = ['101010101','010111010','100110111'];
-    rounds(patterns,(pattern,next) => {
-      stage.innerHTML = '<h2>Örneği yeniden oluştur</h2><p>Yeşil kareleri seç. Bir kareye tekrar dokunarak seçimi kaldır.</p>';
-      const sample = board(3);
-      sample.setAttribute('aria-label','Örnek desen');
-      for (const mark of pattern) {
-        const cell=document.createElement('span');
-        cell.className='cell';
-        cell.textContent=mark === '1' ? '🟩' : '·';
-        sample.append(cell);
+    rounds(['coast','night','garden'],(scene,next)=>{
+      stage.innerHTML=`<h2>Resmi parçalardan tamamla</h2><p>Parçayı sürükle veya seçip boş bir kareye dokun.</p><div class="picture-puzzle ${scene}"><div><h3>Örnek</h3><div class="picture-art"></div></div><div><h3>Yapboz</h3><div class="picture-grid" data-grid="slots"></div></div><div><h3>Parçalar</h3><div class="picture-grid" data-grid="pieces"></div></div></div>`;
+      const slots=stage.querySelector('[data-grid=slots]'), tray=stage.querySelector('[data-grid=pieces]');
+      let selected=null, placed=0;
+      const pieces=new Map();
+      function showPiece(node,index) {
+        node.classList.add('picture-art');
+        node.style.backgroundSize='300% 300%';
+        node.style.backgroundPosition=(index%3)*50+'% '+Math.floor(index/3)*50+'%';
       }
-      const grid = board(3);
-      const state = Array(9).fill('0');
-      state.forEach((_,i) => {
-        const tile = button(grid,'·',() => {
-          state[i] = state[i] === '1' ? '0' : '1';
-          tile.textContent = state[i] === '1' ? '🟩' : '·';
-          tile.setAttribute('aria-pressed',state[i] === '1');
-        });
-        tile.setAttribute('aria-label','Kare ' + (i+1));
-        tile.setAttribute('aria-pressed','false');
-      });
-      button(stage,'Deseni kontrol et',() => state.join('') === pattern ? next() : say('Örnekle kendi desenini kare kare karşılaştır.'),true);
-      const tray=button(stage,'🟩 Desen parçası',()=>grid.firstElementChild.focus());
-      tray.draggable=true;
-      tray.ondragstart=event=>event.dataTransfer.setData('text/plain','desen');
-      for (const tile of grid.children) {
+      function place(tile,index,part) {
+        if(!pieces.has(part)||tile.disabled)return;
+        if(index!==part)return say('Bu parça başka bir kareye ait. Örneğe tekrar bak.');
+        showPiece(tile,index);tile.disabled=true;pieces.get(part).remove();pieces.delete(part);selected=null;
+        placed++;say(placed+' / 9 parça');
+        if(placed===9)button(stage,'Devam et',next,true).focus();
+        else tray.firstElementChild?.focus();
+      }
+      for(let index=0;index<9;index++){
+        const tile=button(slots,'',()=>{if(selected!==null)place(tile,index,selected);else say('Önce bir parça seç.');});
+        tile.setAttribute('aria-label','Boş kare '+(index+1));
         tile.ondragover=event=>event.preventDefault();
-        tile.ondrop=event=>{
-          event.preventDefault();
-          if (event.dataTransfer.getData('text/plain')==='desen' && tile.getAttribute('aria-pressed')==='false') tile.click();
-        };
+        tile.ondrop=event=>{event.preventDefault(); const part=event.dataTransfer.getData('text/plain'); if(/^picture-[0-8]$/.test(part))place(tile,index,Number(part.slice(-1)));};
       }
-      grid.firstElementChild.focus();
+      for(const index of shuffle(Array.from({length:9},(_,i)=>i))){
+        const piece=button(tray,'',()=>{
+          selected=index;
+          for(const [key,node] of pieces)node.setAttribute('aria-pressed',key===index);
+          say('Parça seçildi. Yapbozdaki yerini seç.');
+        });
+        piece.setAttribute('aria-label','Resim parçası '+(tray.children.length));
+        piece.setAttribute('aria-pressed','false');
+        piece.draggable=true;
+        piece.ondragstart=event=>event.dataTransfer.setData('text/plain','picture-'+index);
+        showPiece(piece,index);pieces.set(index,piece);
+      }
+    });
+  }
+  function atlas() {
+    rounds([
+      [['Arı','Bal'],['Kuş','Gaga'],['Balık','Yüzgeç']],
+      [['Dünya','Ay'],['Satürn','Belirgin halkalar'],['Mars','Kızıl Gezegen']]
+    ],(pairs,next)=>{
+      stage.innerHTML='<h2>Bilgi kartlarını tamamla</h2><p>Bir bilgi parçası seç, ardından ait olduğu karta dokun.</p><div class="choices"></div><div class="toolbar"></div>';
+      const cards=stage.querySelector('.choices'), tray=stage.querySelector('.toolbar');
+      let chosen=null;
+      const answers=new Map();
+      for(const value of shuffle(pairs.map(pair=>pair[1]))){
+        const option=button(tray,value,()=>{
+          chosen=value;
+          for(const [text,node] of answers)node.setAttribute('aria-pressed',text===value);
+        });
+        option.setAttribute('aria-pressed','false');answers.set(value,option);
+      }
+      for(const [term,value] of pairs){
+        const card=button(cards,term+' · …',()=>{
+          if(chosen!==value)return say(chosen?'Bilgi parçası bu karta ait değil.':'Önce bir bilgi parçası seç.');
+          card.textContent=term+' · '+value;card.disabled=true;
+          answers.get(value).remove();answers.delete(value);chosen=null;
+          say('Kart tamamlandı.');
+          if(!answers.size)button(stage,'Devam et',next,true).focus();
+        });
+      }
     });
   }
   function drawing() {
+    stage.innerHTML='<h2>Fırçanın yolunu izle</h2><p>Yeşil noktadan başla ve sırayla diğer noktalardan geç. Parmağını veya fareyi basılı tutabilirsin.</p><canvas width="720" height="340" aria-label="Çizgi izleme alanı"></canvas><div class="toolbar"></div>';
+    const canvas=stage.querySelector('canvas'), context=canvas.getContext('2d');
+    const checkpoints=[[90,240],[245,105],[385,205],[530,110],[635,185]];
+    let next=0;
+    function drawTrail() {
+      context.clearRect(0,0,720,340);
+      context.beginPath();context.moveTo(...checkpoints[0]);
+      checkpoints.slice(1).forEach(point=>context.lineTo(...point));
+      context.lineWidth=12;context.strokeStyle='#b4d8cb';context.stroke();
+      checkpoints.forEach(([x,y],index)=>{
+        context.beginPath();context.arc(x,y,23,0,Math.PI*2);
+        context.fillStyle=index<=next?'#268264':'#527495';context.fill();
+        context.fillStyle='white';context.font='bold 18px system-ui';context.textAlign='center';context.textBaseline='middle';
+        context.fillText(String(index+1),x,y);
+      });
+    }
+    function trace(event){
+      const rect=canvas.getBoundingClientRect();
+      const [x,y]=checkpoints[next];
+      if(Math.hypot((event.clientX-rect.left)*720/rect.width-x,(event.clientY-rect.top)*340/rect.height-y)>37)return;
+      next++;hud.textContent=next+' / '+checkpoints.length+' nokta';drawTrail();
+      if(next===checkpoints.length)freeDrawing();
+    }
+    canvas.onpointerdown=event=>{canvas.setPointerCapture(event.pointerId);trace(event);};
+    canvas.onpointermove=event=>{if(canvas.hasPointerCapture(event.pointerId))trace(event);};
+    button(stage.querySelector('.toolbar'),'Serbest çizime geç',freeDrawing);
+    drawTrail();
+  }
+  function freeDrawing() {
     stage.innerHTML = '<h2>Kendi işaretini tasarla</h2><p>Üç çizgiyle bir işaret çiz. Renk değiştir, bir çizgiyi geri al veya çalışmanı tamamla.</p><canvas width="720" height="340" aria-label="Çizim alanı"></canvas><div class="toolbar"><label>Kalem rengi <input type="color" value="#247e68"></label></div>';
     const canvas = stage.querySelector('canvas');
     const context = canvas.getContext('2d');
@@ -275,33 +334,6 @@ if (!game) {
     button(tools,'Geri al',() => { strokes.pop(); current=null; redraw(); });
     button(tools,'Tamamla',() => strokes.filter(line => line.points.length > 1).length >= 3 ? finish() : say('Çizimini tamamlamak için en az üç çizgi oluştur.'),true);
     redraw();
-  }
-  function timing() {
-    rounds([3,5,7],(seconds,next) => {
-      stage.innerHTML = `<h2>${seconds} saniyeyi tahmin et</h2><p>Başlat’a dokun, süreyi içinden say ve Durdur’a dokun.</p><div class="sand-clock" aria-hidden="true"><i></i><i></i></div>`;
-      let started;
-      const control = button(stage,'Başlat',() => {
-        if (started === undefined) {
-          started = performance.now();
-          stage.querySelector('.sand-clock').classList.add('running');
-          control.textContent = 'Durdur';
-          say('Süre başladı.');
-          return;
-        }
-        const elapsed = (performance.now() - started) / 1000;
-        started = undefined;
-        stage.querySelector('.sand-clock').classList.remove('running');
-        if (Math.abs(elapsed-seconds) > 1) {
-          say(elapsed.toLocaleString('tr',{maximumFractionDigits:1}) + ' saniye geçti. Yeniden dene.');
-          control.textContent = 'Başlat';
-          return;
-        }
-        say(elapsed.toLocaleString('tr',{maximumFractionDigits:1}) + ' saniye. Hedefe ulaştın.');
-        control.disabled = true;
-        button(stage,'Devam et',next,true).focus();
-      },true);
-      control.focus();
-    });
   }
   const directions = [['←',-1,0],['↑',0,-1],['↓',0,1],['→',1,0]];
   function route() {
@@ -415,6 +447,39 @@ if (!game) {
       controls.firstElementChild.focus();
     });
   }
+  function mixing() {
+    const pigments = {Kırmızı:'#e54e50', Mavi:'#397bd9', Sarı:'#ffcd45', Beyaz:'#fff', Siyah:'#282735'};
+    const combinations = [
+      ['Turuncu','#ed8d40','Kırmızı','Sarı'],['Yeşil','#57a473','Mavi','Sarı'],
+      ['Mor','#9652bd','Mavi','Kırmızı'],['Pembe','#e995ab','Beyaz','Kırmızı']
+    ];
+    rounds(combinations,([name,color,...answer],next)=>{
+      stage.innerHTML=`<h2>Karışım hedefi · ${name}</h2><p>İki boya seç ve karıştır.</p><div class="mix-table"><div class="mix-cup" style="--paint:${color}">Hedef</div><div class="mix-cup" id="mixture">Karışım</div></div><div class="toolbar"></div>`;
+      const tools=stage.querySelector('.toolbar'), chosen=new Set();
+      for(const [label,paint] of Object.entries(pigments)){
+        const choice=button(tools,label,()=>{
+          if(chosen.has(label))chosen.delete(label);
+          else if(chosen.size<2)chosen.add(label);
+          else return say('Önce seçtiğin boyalardan birini kaldır.');
+          choice.setAttribute('aria-pressed',chosen.has(label));
+        });
+        choice.setAttribute('aria-pressed','false');
+        const swatch=document.createElement('i');swatch.className='swatch';swatch.style.background=paint;choice.prepend(swatch);
+      }
+      button(stage,'Karıştır',()=>{
+        if(chosen.size!==2)return say('İki boya seç.');
+        const match=answer.every(item=>chosen.has(item));
+        const cup=stage.querySelector('#mixture');
+        cup.style.setProperty('--paint',match?color:`color-mix(in srgb,${[...chosen].map(item=>pigments[item]).join(',')})`);
+        cup.animate([{transform:'rotate(-8deg)'},{transform:'rotate(8deg)'},{transform:'rotate(0)'}],matchMedia('(prefers-reduced-motion: reduce)').matches?0:420);
+        if(!match)return say('Hedef renk farklı. Başka bir karışım dene.');
+        say(name+' elde ettin!');
+        stage.querySelectorAll('button').forEach(control=>{control.disabled=true;});
+        button(stage,'Devam et',next,true).focus();
+      },true);
+    });
+  }
+  const controls = {stage,hud,say,button,finish};
   const modes = {
     color:()=>quiz([
       ['Yosun yeşiline en yakın renk hangisi?','Yeşil','Kırmızı','Mor'],
@@ -426,8 +491,8 @@ if (!game) {
       ['Dört kutunun her birinde üç pil var. Kaç pil var?','12','7','16'],
       ['İstasyona 2 + 3 × 4 enerji birimi gerekiyor. Kaç birim?','14','20','24']
     ]),
-    quiz:()=>quiz(data), draw:drawing, target:targets, match:memory, mosaic,
-    time:timing, typing, gap:typing, scramble:typing, maze:route, code:route, loop:route, snake:route
+    quiz:()=>id==='pigment'?mixing():id==='atlas'?atlas():quiz(data), draw:drawing, target:targets, match:memory, mosaic,
+    time:()=>sandLab(controls), typing:()=>id==='hasat'||id==='radar'?fallingLetters(controls,id==='radar'):typing(), gap:typing, scramble:typing, maze:route, code:route, loop:route, snake:route
   };
   modes[mode]();
 }

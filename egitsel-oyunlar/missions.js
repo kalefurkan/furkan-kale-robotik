@@ -6,7 +6,7 @@ export const paths = [
     ['mozaik','Mozaik Restorasyonu','Puzzle Bahçesi','mosaic'],
     ['koru','Koru Gözlemcisi','Tavşancık Koş!','target','🐇','🦊'],
     ['arsiv','Meyve Arşivi','Hafıza Kartları','match'],
-    ['ritim','Zaman Laboratuvarı','Kum Saati','time']
+    ['ritim','Kum Laboratuvarı','Kum Saati','time']
   ]],
   ['Klavye ve Türkçe','Tuşları tanı, kelimeleri kur ve akıcı yazmaya geç.',[
     ['hasat','Hasat Tuşları','Meyve Sepeti','typing',['a','el','dut','incir','üzüm','armut']],

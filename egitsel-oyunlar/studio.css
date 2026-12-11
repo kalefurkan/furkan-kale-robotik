@@ -73,3 +73,24 @@ h1,h2,.card strong{font-family:var(--f-display);letter-spacing:-.02em}
 .sand-clock i:nth-child(2){transform:rotate(180deg);transform-origin:center;opacity:.35}
 .sand-clock.running i:first-child{animation:sift 1.3s infinite alternate}
 @keyframes sift{to{transform:scale(.82);opacity:.55}}
+.letter-field{height:290px;border-radius:12px}
+.letter-field button{position:absolute;top:6px;min-width:48px;font-size:20px;animation:fall-letter var(--fall) linear both}
+.letter-field button:focus-visible{animation-play-state:paused}
+@keyframes fall-letter{to{top:calc(100% - 45px)}}
+.mix-table{display:flex;gap:16px;margin:14px 0}
+.mix-cup{width:110px;aspect-ratio:1;display:grid;place-items:center;text-align:center;border:3px solid var(--trace);border-top-width:6px;border-radius:5px 5px 22px 22px;background:linear-gradient(transparent 32%,var(--paint,transparent) 32%);color:var(--ink);font-weight:700;text-shadow:0 0 6px var(--surface)}
+[aria-pressed=true]{outline:2px solid var(--mask);outline-offset:1px}
+.picture-puzzle{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.picture-puzzle h3{margin:4px 0;font-size:15px}
+.picture-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px}
+.picture-grid button{padding:0;min-height:0;aspect-ratio:1;border-radius:3px}
+.picture-grid button:disabled{opacity:1}
+.picture-art{aspect-ratio:1;border-radius:7px;background:
+radial-gradient(circle at 73% 26%,#ffd159 0 11%,transparent 12%),
+radial-gradient(ellipse at 25% 32%,#fff 0 9%,transparent 10%),
+linear-gradient(138deg,transparent 54%,#1d8c86 55% 63%,transparent 64%),
+linear-gradient(30deg,#387c50 21%,#8ace73 22% 44%,transparent 45%),
+linear-gradient(#83d2e9,#fff2bf)}
+.night .picture-art{filter:hue-rotate(53deg) saturate(1.6) brightness(.72)}
+.garden .picture-art{filter:hue-rotate(-32deg) saturate(1.35)}
+@media(max-width:550px){.picture-puzzle{grid-template-columns:1fr 1fr}.picture-puzzle>div:last-child{grid-column:1/-1;max-width:250px;width:100%;margin:auto}}
