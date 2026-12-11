@@ -5,11 +5,16 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Dikkat, Türkçe, fen ve algoritma becerilerini geliştiren 21 eğitsel oyun.">
 <title>Eğitsel Oyunlar | Furkan Kale</title>
+<script>(()=>{let t;try{t=localStorage.getItem('fk-theme')}catch{}document.documentElement.dataset.theme=t==='dark'||t==='light'?t:matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'})();</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Figtree:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="studio.css">
 <script type="module" src="studio.js"></script>
 </head>
 <body>
-<header><a href="/">Furkan Kale</a><a href="./">Eğitsel Oyunlar</a></header>
+<header class="site-top"><div class="site-wrap">
+<a class="site-brand" href="/"><img class="brand-light" src="/assets/logo.svg" width="48" height="40" alt=""><img class="brand-dark" src="/assets/logo-dark.svg" width="48" height="40" alt=""><span><b>Furkan Kale</b><small>robotik · kodlama</small></span></a>
+<nav aria-label="Ana menü"><a href="/">Ana sayfa</a><a href="./" aria-current="page">Eğitsel Oyunlar</a></nav>
+</div></header>
 <main id="app"></main>
 <noscript>Oyunları açmak için JavaScript’i etkinleştir.</noscript>
 </body>

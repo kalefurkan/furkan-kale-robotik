@@ -19,18 +19,23 @@ const shuffle = items => {
   return copy;
 };
 
+const scenery = (icon, theme = '') => `<div class="scenery ${theme}" aria-hidden="true"><span class="actor">${icon}</span></div>`;
+const icons = ['🎨','🖌️','🎈','🧩','🐇','🍓','⏳','🍎','🌧️','🐭','🎵','🔤','📡','✍️','⚙️','🧪','🤖','🪐','🧱','🐍','🧭'];
+const artwork = item => scenery(icons[all.indexOf(item)], all.indexOf(item) >= 14 ? 'space' : all.indexOf(item) >= 7 ? 'warm' : '');
+
 if (!game) {
   const next = all.find(item => !completed.includes(item[0]));
-  app.innerHTML = `<div class="hero"><strong>FURKAN KALE / OYUN ATÖLYESİ</strong><h1>Eğitsel Oyunlar</h1><p>Üç öğrenme yolunda 21 oyun. Kaldığın yerden devam et veya ilgini çeken bir görevi seç.</p><p>${completed.length} / ${all.length} görev tamamlandı</p>${next ? `<a class="action primary" href="${link(next[0])}">${completed.length ? 'Devam et' : 'İlk göreve başla'}</a>` : ''}</div>` +
-    paths.map(([title, intro, games]) => `<section><h2>${title}</h2><p>${intro}</p><div class="cards">${games.map(([id,name,source], index) => `<a class="card" href="${link(id)}"><small>${completed.includes(id) ? '✓ Tamamlandı' : (index + 1) + '. görev'}</small><strong>${name}</strong><span>${source} becerisi</span></a>`).join('')}</div></section>`).join('');
+  app.innerHTML = `<div class="hero"><div><strong>FURKAN KALE / OYUN ATÖLYESİ</strong><h1>Eğitsel Oyunlar</h1><p>Üç öğrenme yolunda 21 oyun. Kaldığın yerden devam et veya ilgini çeken bir görevi seç.</p><p>${completed.length} / ${all.length} görev tamamlandı</p>${next ? `<a class="action primary" href="${link(next[0])}">${completed.length ? 'Devam et' : 'İlk göreve başla'}</a>` : ''}</div>${scenery('<i class="robot-eye"></i>', 'robot-scene')}</div>` +
+    paths.map(([title, intro, games]) => `<section><h2>${title}</h2><p>${intro}</p><div class="cards">${games.map((item, index) => { const [id,name] = item; return `<a class="card" href="${link(id)}">${artwork(item)}<div class="card-copy"><small>${completed.includes(id) ? '✓ Tamamlandı' : (index + 1) + '. görev'}</small><strong>${name}</strong></div></a>`; }).join('')}</div></section>`).join('');
 } else {
   const [id, title, source, mode, data, extra] = game;
   document.title = title + ' | Eğitsel Oyunlar';
   app.className = 'player';
-  app.innerHTML = `<a href="./" class="back">← Öğrenme yolları</a><h1>${title}</h1><div class="arena"><div id="hud" class="meta"></div><div id="stage"></div><p id="status" class="status" role="status"></p></div>`;
+  app.innerHTML = `<a href="./" class="back">← Öğrenme yolları</a><h1>${title}</h1><div class="arena"><div class="game-banner">${artwork(game)}</div><div id="hud" class="meta"></div><div id="stage"></div><p id="status" class="status" role="status"></p></div>`;
   const stage = document.querySelector('#stage');
   const hud = document.querySelector('#hud');
   const status = document.querySelector('#status');
+  const actor = document.querySelector('.game-banner .actor');
   const say = message => { status.textContent = message; };
   function button(parent, label, action, primary = false) {
     const node = document.createElement('button');
@@ -64,7 +69,7 @@ if (!game) {
       hud.textContent = (index + 1) + ' / ' + items.length;
       say('');
       stage.innerHTML = '';
-      render(items[index], () => { index++; next(); });
+      render(items[index], () => { actor.classList.remove('stage-success'); void actor.offsetWidth; actor.classList.add('stage-success'); index++; next(); });
     }
     next();
   }
@@ -84,6 +89,13 @@ if (!game) {
           say('Doğru cevap · ' + answer);
           button(stage,'Devam et',next,true).focus();
         });
+        if (mode === 'color') {
+          const palette = {Yeşil:'#429959',Kırmızı:'#d64545',Mor:'#884ed0',Lacivert:'#182361',Sarı:'#ffd243',Turuncu:'#ef852b',Pembe:'#ea72aa',Mavi:'#399bf1'};
+          const swatch = document.createElement('span');
+          swatch.className = 'swatch';
+          swatch.style.background = palette[choice];
+          option.prepend(swatch);
+        }
       }
       choices.firstElementChild.focus();
     });
@@ -113,22 +125,50 @@ if (!game) {
       form.onsubmit = check;
       const submit = button(form.lastElementChild,'Kontrol et',null,true);
       submit.type = 'submit';
-      input.focus();
+      const letters = document.createElement('div');
+      letters.className = 'toolbar letter-tiles';
+      form.append(letters);
+      for (const letter of new Set(shuffle([...word]).filter(char => char !== ' '))) {
+        button(letters,letter,() => { input.value += letter; });
+      }
+      if (word.includes(' ')) button(letters,'Boşluk',() => { input.value += ' '; });
+      button(letters,'Sil',() => { input.value = input.value.slice(0,-1); });
     });
   }
   function targets() {
-    rounds(Array.from({length:8},(_,i)=>i), (_,next) => {
-      stage.innerHTML = `<h2>Hedefi seç ${data}</h2><p>${extra} simgelerine dokunmadan hedefi bul.</p>`;
-      const grid = board(3);
-      for (const symbol of shuffle([data,...Array(8).fill(extra)])) {
-        const option = button(grid,symbol,() => {
-          if (symbol === data) next();
-          else { option.className = 'wrong'; say('Hedef ' + data + '. Bir kez daha bak.'); }
-        });
-        option.setAttribute('aria-label', symbol === data ? 'Hedef ' + data : 'Engel ' + extra);
+    let hits = 0;
+    let wave = 0;
+    stage.innerHTML = `<h2>${data} hedeflerini yakala</h2><p>${extra} engellerine dokunmadan 8 hedef yakala.</p><div class="scenery flight" aria-label="Hedef alanı"></div>`;
+    const field = stage.querySelector('.flight');
+    const lanes = [4,28,52,76];
+    function spawn() {
+      const laneOrder = shuffle(lanes);
+      const hazard = button(field,extra,() => {
+        hazard.classList.add('wrong');
+        say('Bu bir engel. Hedef ' + data);
+      });
+      hazard.setAttribute('aria-label','Engel');
+      const target = button(field,data,() => {
+        hits++;
+        say('Yakalandı!');
+        if (hits === 8) return finish();
+        spawn();
+        field.querySelector('.flight-target').focus({preventScroll:true});
+      });
+      target.setAttribute('aria-label','Hedef');
+      target.className = 'flight-target' + (id === 'istasyon' ? ' balloon' : '');
+      field.replaceChildren(hazard,target);
+      for (const [i,node] of [hazard,target].entries()) {
+        node.style.left=laneOrder[i]+'%';
+        node.style.setProperty('--duration',Math.max(3.5,6-wave/3)+'s');
       }
-      grid.firstElementChild.focus();
-    });
+      target.addEventListener('animationiteration',() => {
+        if (!field.contains(document.activeElement)) spawn();
+      });
+      wave++;
+      hud.textContent = hits + ' / 8 hedef';
+    }
+    spawn();
   }
   function memory() {
     const cards = shuffle(['🍐','🍎','🍓','🍇','🍐','🍎','🍓','🍇']);
@@ -182,6 +222,16 @@ if (!game) {
         tile.setAttribute('aria-pressed','false');
       });
       button(stage,'Deseni kontrol et',() => state.join('') === pattern ? next() : say('Örnekle kendi desenini kare kare karşılaştır.'),true);
+      const tray=button(stage,'🟩 Desen parçası',()=>grid.firstElementChild.focus());
+      tray.draggable=true;
+      tray.ondragstart=event=>event.dataTransfer.setData('text/plain','desen');
+      for (const tile of grid.children) {
+        tile.ondragover=event=>event.preventDefault();
+        tile.ondrop=event=>{
+          event.preventDefault();
+          if (event.dataTransfer.getData('text/plain')==='desen' && tile.getAttribute('aria-pressed')==='false') tile.click();
+        };
+      }
       grid.firstElementChild.focus();
     });
   }
@@ -228,17 +278,19 @@ if (!game) {
   }
   function timing() {
     rounds([3,5,7],(seconds,next) => {
-      stage.innerHTML = `<h2>${seconds} saniyeyi tahmin et</h2><p>Başlat’a dokun, süreyi içinden say ve Durdur’a dokun.</p>`;
+      stage.innerHTML = `<h2>${seconds} saniyeyi tahmin et</h2><p>Başlat’a dokun, süreyi içinden say ve Durdur’a dokun.</p><div class="sand-clock" aria-hidden="true"><i></i><i></i></div>`;
       let started;
       const control = button(stage,'Başlat',() => {
         if (started === undefined) {
           started = performance.now();
+          stage.querySelector('.sand-clock').classList.add('running');
           control.textContent = 'Durdur';
           say('Süre başladı.');
           return;
         }
         const elapsed = (performance.now() - started) / 1000;
         started = undefined;
+        stage.querySelector('.sand-clock').classList.remove('running');
         if (Math.abs(elapsed-seconds) > 1) {
           say(elapsed.toLocaleString('tr',{maximumFractionDigits:1}) + ' saniye geçti. Yeniden dene.');
           control.textContent = 'Başlat';
@@ -334,13 +386,22 @@ if (!game) {
       }).setAttribute('aria-label',{'←':'Sol','↑':'Yukarı','↓':'Aşağı','→':'Sağ'}[direction[0]]);
       if (programmed) {
         button(controls,'Son komutu sil',()=>{program.pop(); draw();});
-        button(controls,'Çalıştır',()=>{
+        button(controls,'Çalıştır',async()=>{
           if (!program.length) return say('Önce bir komut ekle.');
           if (repeats && (!repeats.reportValidity() || Number(repeats.value) < 2)) return say('Tekrar sayısını 2 ile 5 arasında seç.');
           reset(); draw(); say('');
-          for (let i=0;i<Number(repeats?.value ?? 1);i++) {
-            for (const direction of program) if (!move(direction)) return;
+          const sequence = Array.from({length:Number(repeats?.value ?? 1)},()=>program).flat();
+          const buttons = [...controls.querySelectorAll('button')];
+          buttons.forEach(control=>{control.disabled=true;});
+          for (const [step,direction] of sequence.entries()) {
+            commands.textContent = 'Komut ' + (step+1) + ' / ' + sequence.length + ' · ' + direction[0];
+            if (!matchMedia('(prefers-reduced-motion: reduce)').matches) await new Promise(resolve=>setTimeout(resolve,240));
+            if (!move(direction)) {
+              if (!finished) buttons.forEach(control=>{control.disabled=false;});
+              return;
+            }
           }
+          buttons.forEach(control=>{control.disabled=false;});
           say('Dizi bitti. Yıldıza ulaşmak için komutlarını gözden geçir.');
         },true);
       } else {
