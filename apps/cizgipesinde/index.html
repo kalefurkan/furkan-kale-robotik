@@ -1,0 +1,455 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Çizgi Peşinde</title>
+<style>
+:root{color-scheme:light;--ink:#23264c;--muted:#5b5f79;--violet:#6545bf;--line:#e6e0f3;--paper:#fff;--cream:#fff9f0}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 90% -20%,#efe0ff 0,transparent 52%),var(--cream);color:var(--ink);font:16px "Avenir Next","Segoe UI",system-ui,sans-serif}button{font:inherit;color:inherit;cursor:pointer}button:focus-visible{outline:3px solid var(--violet);outline-offset:4px}[hidden]{display:none!important}
+.page{max-width:1150px;margin:auto;padding:24px clamp(14px,4vw,40px) 35px}.mast{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:29px}.brand{display:flex;align-items:center;gap:9px;font-weight:800;letter-spacing:-.02em}.mark{width:39px;height:39px;display:grid;place-items:center;background:#e9dcff;border-radius:12px}
+h1{font-size:clamp(2.6rem,7vw,4.6rem);margin:0;line-height:.99;letter-spacing:-.065em}h2,h3,p{margin:0}.intro{color:var(--muted);margin:12px 0 24px;max-width:520px;line-height:1.5}
+.workspace{background:var(--paper);border:1px solid var(--line);box-shadow:0 7px 24px #3d276a0c;border-radius:20px}
+.workspace{padding:clamp(12px,2vw,20px)}.board-title{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}.board-title h2{font-size:1.2rem}.quiet{font-size:.82rem;border:1px solid #dcd3ee;background:#fff;border-radius:10px;padding:7px 10px}.quiet:hover{background:#f4edff}.board{position:relative;background:#fdfaff radial-gradient(#dcd0f1 1px,transparent 1px);background-size:18px 18px;border:1px solid #e9e2f4;border-radius:16px;overflow:hidden}
+#canvas{display:block;width:100%;height:clamp(300px,50vh,480px);touch-action:none;user-select:none;cursor:crosshair}.guide{vector-effect:non-scaling-stroke;fill:none;stroke:#9689bb;stroke-width:3;stroke-dasharray:7 7;stroke-linecap:round;stroke-linejoin:round}.ink{fill:none;stroke:#7050cf;stroke-width:6;stroke-linecap:round;stroke-linejoin:round}.reveal{stroke:#433669;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;opacity:0;transition:opacity .34s ease}.complete .reveal{opacity:1}.complete .guide,.complete .ink,.complete .complete-label{position:absolute;top:12px;left:12px;background:#e1f7e8;color:#22543b;font-weight:750;border-radius:99px;padding:6px 11px;font-size:.78rem;pointer-events:none}.lower{margin-top:12px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 12px;align-items:center}.feedback{color:var(--muted);font-size:.9rem;min-height:1.35em}.progress-line{display:flex;align-items:center;gap:8px;font-size:.8rem;font-variant-numeric:tabular-nums;color:var(--muted)}progress{width:clamp(40px,8vw,85px);height:9px;accent-color:#7956d4}.primary{grid-column:2;border:0;border-radius:10px;background:#6847c4;color:white;padding:8px 12px;font-weight:750;font-size:.83rem}
+@media(max-width:700px){.intro{margin-bottom:15px}.mast{margin-bottom:20px}}@media(prefers-reduced-motion:reduce){.reveal{transition:none}}
+.criteria{grid-column:1/-1;color:var(--muted);font-size:.79rem;line-height:1.35}.criteria span{font-weight:750}.progress-line strong{min-width:3ch;text-align:right;color:var(--violet)}
+@media(max-width:390px){.lower{grid-template-columns:1fr}.primary{grid-column:1;justify-self:start}}
+
+.count-chip{color:#55438b;font-size:.8rem;font-weight:750;background:#f2e9ff;border-radius:99px;padding:6px 11px}
+.map-header{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:11px}.map-header p{color:var(--muted);font-size:.88rem}
+.chapters{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:19px}.chapters a{color:#4c3985;background:#eee6fb;border-radius:8px;padding:6px 10px;font-weight:700;font-size:.82rem;text-decoration:none}.chapters a:hover,.chapters a:focus-visible{background:#ddcef7}
+.level-groups>section{margin:0 0 23px;scroll-margin-top:12px}.level-groups h3{font-size:1rem;margin-bottom:9px}.level-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,165px),1fr));gap:9px}
+.level-card{position:relative;display:grid;grid-template-columns:auto 1fr;gap:7px 8px;align-items:center;text-align:left;min-height:95px;background:#fff;border:1px solid #ded6ef;border-radius:12px;padding:8px 9px}.level-card.current{border:2px solid #8966df;background:#f6efff}.level-card.passed{border-color:#90c9ae}.level-card:disabled{cursor:default;background:#fdfafa;color:#454769}.level-card:not(:disabled):hover{box-shadow:0 0 0 2px #bc9ffb}
+.level-card svg{grid-column:1;width:41px;height:41px;background:var(--level-tint);border-radius:8px}.level-card:disabled svg{opacity:.58}.card-index{grid-column:1;color:#5e4b81;font-size:.72rem;font-weight:800;line-height:1}.card-state{grid-column:2;grid-row:1;text-align:right;font-size:.68rem;color:#5a5c76}.current .card-state{color:#5332b0;font-weight:800}.passed .card-state{color:#28674c;font-weight:750}.card-name b,.card-name small{display:block}.card-name b{font-size:.83rem;line-height:1.2}.card-name small{font-size:.68rem;color:var(--muted);margin-top:3px}
+.board-heading{text-align:center}.board-heading small{font-size:.74rem;font-weight:760;color:var(--violet)}.board-heading :focus{outline:none}
+@media(max-width:390px){.level-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.level-card svg{width:33px;height:33px}.board-heading h2{font-size:1rem}.board-title .quiet{font-size:.73rem}}
+
+.page.drawing-view>h1,.page.drawing-view>.intro{display:none}.page.drawing-view .mast{margin-bottom:13px}
+#canvas{-webkit-user-select:none;-webkit-touch-callout:none}
+@media(any-pointer:coarse){
+  .quiet,.primary,.chapters a{min-height:44px}
+  .chapters a{display:inline-grid;place-items:center;min-width:44px}
+  .board-title button,.lower button{touch-action:manipulation}
+  #canvas{aspect-ratio:500/360;height:auto;max-height:66svh;min-height:min(300px,56svh)}
+}
+
+.mark{position:relative;overflow:hidden}.mark img{position:absolute;width:78px;height:78px;max-width:none;left:-19px;top:-12px}
+.game-logo{position:relative;width:clamp(210px,30vw,270px);aspect-ratio:100/70;overflow:hidden}.game-logo img{position:absolute;top:-22%;left:0;width:100%;height:auto}
+</style>
+</head>
+<body>
+<main class="page">
+<header class="mast">
+<div class="brand"><span class="mark" aria-hidden="true"><img src="logo.png" alt="" width="78" height="78"></span> Çizim alıştırması</div>
+<span class="count-chip">180 bölüm</span>
+</header>
+<h1 class="game-logo"><img src="logo.png" alt="Çizgi Peşinde" width="420" height="420"></h1>
+<p class="intro">Parmağınla, tablet kaleminle ya da fareyle kesikli çizgiyi istediğin yönde takip et. Çizimin şekle yeterince benzediğinde nesne renklerine kavuşacak.</p>
+<section id="level-map" aria-labelledby="levels-heading">
+<div class="map-header"><h2 id="levels-heading" tabindex="-1">Bölümler</h2><p id="map-progress" aria-live="polite"></p></div>
+<nav id="chapters" class="chapters" aria-label="Bölüm aralıkları"></nav>
+<div id="cards" class="level-groups"></div>
+</section>
+<section class="workspace" id="workspace" aria-labelledby="shape-name" hidden>
+<header class="board-title"><button class="quiet" id="back">← Bölümler</button><div class="board-heading"><small id="level-number"></small><h2 id="shape-name" tabindex="-1"></h2></div><button class="quiet" id="reset">Baştan çiz</button></header>
+<div class="board">
+<svg id="canvas" viewBox="0 0 500 360" role="img" aria-labelledby="drawing-title">
+<title id="drawing-title"></title>
+<defs><clipPath id="shape-clip"><path id="clip-outline"></path></clipPath></defs>
+<g id="reveal" class="reveal"></g>
+<path id="guide" class="guide"></path>
+<path id="ink" class="ink"></path>
+</svg>
+<span class="complete-label" id="complete" hidden>Çizim tamamlandı!</span>
+</div>
+<div class="lower">
+<p class="feedback" id="feedback" role="status">Çizgi üzerinde istediğin yerden başlayabilirsin.</p>
+<div class="progress-line"><label for="progress">Benzerlik</label><progress id="progress" max="100" value="0"></progress><strong id="percent">%0</strong></div>
+<p class="criteria">Tamamlamak için %85 benzerliğe ulaş ve şeklin en az %90’ını çiz. <span id="coverage"></span></p>
+<button class="primary" id="next" hidden>Sonraki şekil →</button>
+</div>
+</section>
+</main>
+<script>
+'use strict';
+const starterLevels = [
+  {
+    name:'Fincan', size:'Geniş dönüşler', palette:'#e8dcff', color:'#bc9cff',
+    path:'M 137 120 Q 212 106 302 120 L 310 146 C 372 130 384 178 363 210 C 352 225 332 230 304 229 C 294 259 271 275 226 275 C 169 275 142 250 135 199 Q 129 157 137 120 Z',
+    details:'<ellipse cx="219" cy="125" rx="82" ry="14" fill="#f4e7ff"/><path d="M312 165C363 150 359 207 312 209Z" fill="#fdfaff"/><path d="M174 195q12-12 24 0t24 0t24 0t24 0" fill="none" stroke="#f6e7ff" stroke-width="6"/><path d="M198 99q-12-13 0-26m32 19q-12-13 0-26" fill="none" stroke="#8e6bd3" stroke-width="4"/>'
+  },{
+    name:'Şemsiye', size:'Kıvrımlı kenarlar', palette:'#d8f4f2', color:'#7edbd1',
+    path:'M 248 67 C 308 67 371 102 390 172 Q 356 152 328 176 Q 297 153 261 177 L 261 260 Q 261 304 224 304 Q 192 304 190 275 Q 190 264 201 264 Q 209 264 210 274 Q 211 286 224 286 Q 241 286 241 260 L 241 177 Q 207 153 173 176 Q 145 151 110 172 C 128 106 184 67 248 67 Z',
+    details:'<path d="M248 69Q195 83 173 174M248 69Q300 83 328 174M248 69L251 171" fill="none" stroke="#3c928d"/><path d="M125 101l-10 13m243-24l-10 13m49 98l-10 13M152 215l-10 13" fill="none" stroke="#58a8df" stroke-width="4"/>'
+  },{
+    name:'Uçurtma', size:'Köşeler ve dönüşler', palette:'#ffe9d1', color:'#ffc47c',
+    path:'M 250 42 L 365 145 L 263 237 L 268 257 C 276 273 315 271 320 290 C 325 309 303 316 294 305 C 306 298 299 290 287 290 C 258 292 242 269 243 245 L 135 145 Z',
+    details:'<path d="M250 44l-1 192M136 145h228" fill="none" stroke="#bb7751"/><path d="M250 44L363 145H250Z" fill="#ffeaaa" stroke="none"/><path d="M250 145H137l112 88Z" fill="#f5a2a3" stroke="none"/><path d="M269 271l-20 7 11-20 8 13 19-11-3 22Z" fill="#e7b8ff" stroke-width="2"/>'
+  }
+];
+const silhouettes = [
+  ["Elma", "M50 29C37 13 16 21 13 43C9 61 24 87 38 89Q45 90 50 86Q55 90 62 89C77 87 91 60 87 43C84 25 68 20 55 29Q56 16 66 12Q52 10 49 23Q42 7 27 12Q32 28 50 29Z"],
+  ["Armut", "M50 25Q48 14 58 9L63 14Q53 17 55 26C66 29 66 44 73 53C99 80 78 93 51 93C24 93 2 80 28 53C35 45 35 29 50 25Z"],
+  ["Portakal", "M47 23Q53 14 64 14L64 18Q57 20 54 24C75 25 89 41 89 59C89 80 70 93 50 93C28 93 11 79 11 59C11 40 27 24 47 23Z"],
+  ["Muz", "M17 20L24 16C28 39 46 56 67 58Q80 59 86 48L92 54C89 79 69 87 51 83C25 78 12 50 17 20Z"],
+  ["Çilek", "M50 27L40 16L50 19L56 11L61 22L74 18L66 29C85 30 91 44 83 58Q68 85 51 93Q34 87 18 58C10 42 20 28 39 28L37 21Z"],
+  ["Havuç", "M62 29L55 13Q53 8 59 7L68 24L72 9Q74 6 79 10L76 28L88 18Q93 18 91 23L79 37Q84 45 76 54L26 94Q20 98 22 90L48 42Q53 32 62 29Z"],
+  ["Kiraz", "M48 17Q54 8 66 8L70 13Q60 15 58 20Q62 35 70 50C86 46 94 60 90 74C87 87 78 91 66 88C54 86 49 74 54 62Q45 44 45 25Q34 38 31 63C45 69 44 84 32 92C20 99 8 91 8 78C8 67 16 61 25 62Q29 34 48 17Z"],
+  ["Mantar", "M16 53C16 31 30 15 50 15C70 15 84 31 84 53Q77 62 62 58L65 82Q67 90 50 91Q33 90 35 82L38 58Q23 62 16 53Z"],
+  ["Ekmek", "M12 46C4 28 19 15 50 15C81 15 96 28 88 46Q84 53 79 53L79 83Q79 89 72 89L28 89Q21 89 21 83L21 53Q16 53 12 46Z"],
+  ["Dondurma", "M23 50C16 46 17 36 22 33C22 17 35 10 50 10C65 10 79 17 79 33C84 37 84 46 77 50L55 91Q50 99 45 91Z"],
+  ["Çaydanlık", "M37 29L37 25Q37 19 44 19Q43 9 50 9Q58 9 57 19Q65 19 66 27L66 31Q76 33 80 42C98 40 100 63 82 70Q75 86 53 87L32 87Q14 84 17 61L7 38L14 35L30 49Q34 38 37 29Z"],
+  ["Sürahi", "M22 18L59 18L64 28C87 25 95 34 91 51C89 62 77 70 66 68L66 81Q66 89 58 89L29 89Q22 89 22 81Z"],
+  ["Tava", "M21 34C34 18 62 21 74 38L94 29Q99 29 99 34Q99 38 94 40L80 49C87 73 64 83 47 83C27 83 13 70 14 53Q14 42 21 34Z"],
+  ["Tencere", "M15 42L22 42Q25 28 40 25L40 19Q40 14 45 14L55 14Q60 14 60 19L60 25Q75 28 78 42L85 42Q94 42 94 48Q94 54 85 54L78 54L74 78Q73 86 64 86L36 86Q27 86 26 78L22 54L15 54Q6 54 6 48Q6 42 15 42Z"],
+  ["Yemek kaşığı", "M16 25C28 12 48 13 55 25C62 36 51 50 38 53L35 86Q33 94 27 92Q22 91 22 86L25 51C13 48 9 37 16 25Z"],
+  ["Çatal", "M20 16L26 16L26 39L32 39L32 16L38 16L38 39L44 39L44 16L50 16L50 47Q50 57 41 61L41 87Q40 94 35 94Q29 94 29 87L29 61Q20 57 20 47Z"],
+  ["Spatula", "M16 17Q16 12 22 12L46 12Q52 12 52 17L52 49Q51 57 41 59L41 89Q40 95 34 95Q28 95 28 89L28 59Q16 57 16 49Z"],
+  ["Su şişesi", "M37 13Q37 9 42 9L58 9Q63 9 63 13L63 28Q63 33 69 38Q75 44 75 52L75 83Q75 93 65 93L35 93Q25 93 25 83L25 52Q25 44 31 38Q37 33 37 28Z"],
+  ["Huni", "M9 21Q9 17 15 17L85 17Q92 17 91 23L60 56L58 82L46 90L46 56Z"],
+  ["Kavanoz", "M27 19Q27 14 32 14L68 14Q73 14 73 19L73 28Q80 31 81 43L81 80Q81 90 71 90L29 90Q19 90 19 80L19 43Q20 31 27 28Z"],
+  ["Açık kitap", "M8 24Q28 17 50 31Q72 17 92 24L92 81Q71 76 50 90Q29 76 8 81Z"],
+  ["Kurşun kalem", "M20 73L67 14Q71 8 77 12L86 19Q91 23 87 28L40 87L14 94Z"],
+  ["Makas", "M25 74C8 62 20 44 34 50L45 36L39 10Q47 11 55 25L68 10Q73 24 61 43L65 53C81 49 90 65 80 79C72 90 53 87 52 73Q51 66 56 61L51 53L43 62C49 76 37 87 25 74Z"],
+  ["Sırt çantası", "M22 40Q22 25 39 25L39 18Q39 10 50 10Q61 10 61 18L61 25Q78 25 78 40L78 76Q78 91 64 91L36 91Q22 91 22 76Z"],
+  ["Cetvel", "M15 68L25 68L25 61L35 61L35 68L45 68L45 61L55 61L55 68L65 68L65 61L75 61L75 68L85 68L85 40L15 40Z"],
+  ["Fırça", "M42 56Q29 54 24 44Q15 27 32 12Q32 23 44 26Q55 30 54 44Q54 51 48 56L61 83Q64 91 59 94Q53 97 49 89Z"],
+  ["Boya paleti", "M49 14C73 9 92 25 91 45C90 59 77 65 66 60Q56 57 54 63Q51 68 59 75C72 89 46 96 29 87C9 77 4 52 15 34Q27 17 49 14Z"],
+  ["Zarf", "M12 23Q8 23 8 30L8 78Q8 84 15 84L85 84Q92 84 92 78L92 30Q92 23 85 23L50 46Z"],
+  ["Klasör", "M10 23Q10 16 17 16L36 16L47 27L84 27Q91 27 91 34L91 80Q91 87 84 87L17 87Q10 87 10 80Z"],
+  ["Sayfa", "M25 10L61 10L79 28L79 86Q79 93 72 93L25 93Q18 93 18 86L18 17Q18 10 25 10Z"],
+  ["Kol saati", "M37 9L63 9L66 23C82 30 89 45 86 62Q83 77 66 82L63 95L37 95L34 82C18 77 12 65 13 51C14 37 22 28 34 23Z"],
+  ["Lamba", "M30 14L69 14L83 51L56 51L56 79L70 79Q76 79 76 86Q76 91 70 91L30 91Q24 91 24 86Q24 79 30 79L44 79L44 51L17 51Z"],
+  ["Sandalye", "M22 12L33 12L33 48L77 48Q85 48 85 57L85 65L79 65L79 92L70 92L70 65L32 65L30 92L21 92Z"],
+  ["Masa", "M12 34Q12 27 19 27L81 27Q88 27 88 34L88 43Q88 49 82 49L80 88L69 88L68 49L32 49L31 88L20 88L18 49Q12 49 12 43Z"],
+  ["Yastık", "M18 26Q26 18 37 23Q50 26 63 23Q74 18 82 26Q90 32 85 46Q82 56 85 65Q90 79 80 84Q72 89 60 84Q49 80 39 84Q26 89 18 84Q9 79 15 66Q18 55 15 44Q10 33 18 26Z"],
+  ["Anahtar", "M34 12C50 12 61 25 58 41L85 65L85 76L74 76L74 86L61 86L41 60C23 64 11 52 11 37C11 23 20 12 34 12Z"],
+  ["Asma kilit", "M27 39L27 28Q27 9 50 9Q73 9 73 28L73 39Q81 39 81 49L81 82Q81 90 73 90L27 90Q19 90 19 82L19 49Q19 39 27 39Z"],
+  ["Süpürge", "M53 14Q55 8 60 10Q65 12 64 18L55 53Q69 63 70 86Q48 96 24 85Q29 61 44 51Z"],
+  ["Askı", "M47 34Q43 26 52 18Q59 12 54 8Q49 5 45 12L38 9Q43 0 53 1Q67 4 64 15Q62 21 54 26Q50 30 54 34L91 67Q98 76 88 82L12 82Q2 76 9 67Z"],
+  ["Bot", "M21 13L48 13L48 47Q50 57 62 57L75 57Q91 58 91 70L91 85Q90 91 82 91L18 91Q11 91 11 82L16 56Z"],
+  ["Şapka", "M27 31Q31 15 50 15Q69 15 73 31L77 52Q90 54 95 62Q98 72 79 77Q50 86 20 77Q2 73 5 64Q8 56 23 52Z"],
+  ["Tişört", "M32 14Q39 23 50 23Q61 23 68 14L90 28L80 48L69 43L69 89L31 89L31 43L20 48L10 28Z"],
+  ["Eldiven", "M31 86L24 63L13 48Q8 39 15 35Q21 32 27 41L31 45L31 20Q31 12 38 12Q45 12 45 20L45 37L48 13Q49 6 56 7Q62 8 62 15L60 38L66 19Q69 13 75 16Q80 18 78 25L74 42L81 33Q85 28 91 32Q95 36 92 43L81 63L74 86Z"],
+  ["Çorap", "M23 12L54 12L54 49Q54 57 64 61L80 68Q91 75 85 85Q80 93 67 91L37 87Q22 84 22 68Z"],
+  ["Gözlük", "M7 46L10 34Q29 24 44 35Q50 30 56 35Q71 24 90 34L93 46L89 47Q87 70 71 73Q57 75 52 55Q50 50 48 55Q43 75 29 73Q13 70 11 47Z"],
+  ["Fotoğraf makinesi", "M13 28L28 28L35 18L61 18L68 28L87 28Q94 28 94 35L94 75Q94 82 87 82L13 82Q6 82 6 75L6 35Q6 28 13 28Z"],
+  ["Cep telefonu", "M35 9L65 9Q74 9 74 18L74 84Q74 93 65 93L35 93Q26 93 26 84L26 18Q26 9 35 9Z"],
+  ["Kulaklık", "M14 48C14 24 28 11 50 11C72 11 86 24 86 48L86 75Q86 84 77 84L70 84Q64 84 64 75L64 57Q64 49 74 49C74 32 64 22 50 22C36 22 26 32 26 49Q36 49 36 57L36 75Q36 84 30 84L23 84Q14 84 14 75Z"],
+  ["Masaüstü ekran", "M10 15L90 15Q95 15 95 20L95 67Q95 73 89 73L56 73L56 83L72 83L72 92L28 92L28 83L44 83L44 73L11 73Q5 73 5 67L5 20Q5 15 10 15Z"],
+  ["Kürek", "M43 11Q43 6 50 6Q57 6 57 11L57 51L77 48L74 69Q69 90 50 96Q31 90 26 69L23 48L43 51Z"],
+  ["Saksı", "M48 49Q45 36 33 35Q15 36 12 18Q30 13 43 28Q46 21 52 15Q61 7 74 9Q73 29 56 37L56 49L83 49L83 58L77 58L71 90L29 90L23 58L17 58L17 49Z"],
+  ["Sulama kabı", "M25 34Q29 20 47 20Q64 20 68 34L77 35L91 19L97 24L84 52L73 58L73 76Q73 85 62 85L31 85Q20 85 20 75L20 52C3 48 5 30 19 31Z"],
+  ["Paten", "M20 16L52 16L52 38L67 48L80 48Q92 48 92 60L92 70L84 70C89 81 80 90 72 86Q64 82 65 73L43 73C44 86 33 91 25 84Q20 79 22 73L14 73L14 56Z"],
+  ["Oyuncak araba", "M10 54L22 47L35 28L65 28L79 47L89 50Q95 53 95 61L95 72L83 72Q80 84 70 84Q60 84 57 72L43 72Q40 84 30 84Q20 84 17 72L6 72L6 62Q6 56 10 54Z"],
+  ["Pilli tren", "M8 39L30 39L30 25L49 25L49 39L63 39L63 48L76 48L76 29L85 29L85 48Q95 51 95 63L95 73L83 73Q79 86 69 86Q60 86 56 73L45 73Q41 86 31 86Q22 86 18 73L8 73Z"],
+  ["Oyuncak tekne", "M10 65L44 65L44 14L50 9L50 16L83 55L50 55L50 65L91 65Q82 87 63 89L31 89Q15 88 10 65Z"],
+  ["Oyuncak uçak", "M45 14Q50 6 55 14L58 43L88 60L88 69L58 59L56 78L68 86L68 92L50 88L32 92L32 86L44 78L42 59L12 69L12 60L42 43Z"],
+  ["Top", "M50 10C73 10 91 28 91 51C91 74 73 92 50 92C27 92 9 74 9 51C9 28 27 10 50 10Z"],
+  ["Davul", "M20 19Q50 10 80 19Q86 22 86 28L86 74Q86 85 70 89Q50 93 30 89Q14 85 14 74L14 28Q14 22 20 19Z"]
+];
+
+const colorSets = [
+  ['#c2a7ff','#f0e6ff','#f8efff'], ['#75d4be','#dbf6ec','#e5fff7'],
+  ['#ffb87a','#ffe9d4','#fff6df'], ['#f0a6bb','#fce5ed','#fff0f4'],
+  ['#88b8f1','#e2efff','#f0f8ff'], ['#ecc76d','#fff1cb','#fff9e8']
+];
+const roundStyles = [
+  { label:'Temel çizim', x:3.35, y:2.85, tilt:0 },
+  { label:'Geniş görünüm', x:3.75, y:2.5, tilt:-8 },
+  { label:'Dik görünüm', x:2.64, y:3.05, tilt:10 }
+];
+const accents = {
+  'Elma':'<path d="M24 45q2-9 8-12"/>',
+  'Armut':'<path d="M25 70q0-6 5-11"/>',
+  'Muz':'<path d="M23 34q13 34 44 36"/>',
+  'Çilek':'<path d="M29 43l2 4m18-12l2 4m17 4l2 4m-28 9l2 4m17 0l2 4m-12 9l2 4"/>',
+  'Ekmek':'<path d="M25 38q26-17 50 0"/>',
+  'Dondurma':'<path d="M29 50h42m-32 4l17 22m6-19L47 76"/>',
+  'Çaydanlık':'<path d="M39 30h27m-36 29q15 13 31 4"/>',
+  'Açık kitap':'<path d="M50 31v55M20 42q11-1 20 5m-20 8q11-1 20 5m20-13q10-6 20-5m-20 18q10-6 20-5"/>',
+  'Sırt çantası':'<path d="M30 66q0-8 8-8h24q8 0 8 8v11H30Zm0-19q17-12 40 0"/>',
+  'Klasör':'<path d="M18 41h64m-61-8h18"/>',
+  'Yemek kaşığı':'<path d="M21 35q6-13 18-10"/>',
+  'Kol saati':'<circle cx="50" cy="52" r="21"/><path d="M50 39v14l8 6"/>',
+  'Fotoğraf makinesi':'<circle cx="51" cy="56" r="17"/><circle cx="51" cy="56" r="10"/><path d="M75 39h8"/>',
+  'Cep telefonu':'<rect x="33" y="20" width="34" height="57" rx="3"/><path d="M46 85h8"/>',
+  'Masaüstü ekran':'<rect x="14" y="23" width="72" height="40" rx="3"/>',
+  'Oyuncak araba':'<path d="M28 49l11-14h21l12 14Zm22-14v14"/><circle cx="30" cy="72" r="5"/><circle cx="70" cy="72" r="5"/>',
+  'Oyuncak tekne':'<path d="M20 73h62m-30-30h16"/>',
+  'Oyuncak uçak':'<path d="M46 31q4-7 8 0m-9 12h3m4 0h3"/>',
+  'Top':'<path d="M50 10C26 38 73 62 50 92M13 37q35-19 75 0m-75 28q36 20 75 0"/>',
+  'Davul':'<path d="M16 31q34 15 68 0m-67 42q34 16 66 0M25 36l10 41 14-34 14 36 12-43"/>'
+};
+
+function generateLevels() {
+  const byComplexity = [...silhouettes].sort((a,b)=>a[1].match(/[CLQ]/g).length-b[1].match(/[CLQ]/g).length);
+  const generated = roundStyles.flatMap((round,variant)=>byComplexity.map(([name,path],index)=>{
+    const [color,palette,highlight] = colorSets[(index+variant*2)%colorSets.length];
+    const tilt = index%2===0?round.tilt:-round.tilt;
+    const matrix = new DOMMatrix()
+      .translate(250,181)
+      .rotate(tilt)
+      .scale(round.x,round.y)
+      .translate(-50,-50);
+    const details = accents[name]
+      ? '<g fill="none" stroke="#544370" stroke-width="1.45" opacity=".75">'+accents[name]+'</g>'
+      : '<ellipse cx="45" cy="37" rx="55" ry="13" transform="rotate(-17 45 37)" fill="'+highlight+'" opacity=".34" stroke="none" clip-path="url(#shape-clip)"/>';
+    return { name, size:round.label, palette, color, path, details, matrix };
+  }));
+  return [...starterLevels,...generated];
+}
+
+const shapes = generateLevels();
+
+const $ = id => document.getElementById(id);
+const svg = $('canvas');
+const guide = $('guide');
+const ink = $('ink');
+const progress = $('progress');
+const feedback = $('feedback');
+const sampleInterval = 4;
+const coverageRadius = 10;
+const cleanRadius = 5;
+const outerRadius = 16;
+const requiredSimilarity = 0.85;
+const requiredCoverage = 0.9;
+const levelsPerGroup = 30;
+const savedProgressKey = 'cizgi-pesinde-ilerleme';
+let unlocked = 0;
+try {
+  const saved = Number(localStorage.getItem(savedProgressKey));
+  if (Number.isInteger(saved)) unlocked = Math.min(shapes.length, Math.max(0,saved));
+} catch {}
+let selected = 0;
+const cards = [];
+let samples = [];
+let covered = new Uint8Array();
+let coveredCount = 0;
+let strokeLength = 0;
+let matchedLength = 0;
+let pathCommands = '';
+let pointer = null;
+let previousPoint = null;
+let completed = false;
+
+function choose(index) {
+  if (index < 0 || index >= shapes.length || index > unlocked) return;
+  selected = index;
+  $('level-map').hidden = true;
+  $('workspace').hidden = false;
+  $('workspace').closest('main').classList.add('drawing-view');
+  const shape = shapes[index];
+  const previousPointer = pointer;
+  pointer = null;
+  if (previousPointer !== null && svg.hasPointerCapture(previousPointer)) svg.releasePointerCapture(previousPointer);
+  previousPoint = null;
+  coveredCount = 0;
+  strokeLength = 0;
+  matchedLength = 0;
+  pathCommands = '';
+  completed = false;
+  svg.classList.remove('complete');
+  $('complete').hidden = $('next').hidden = true;
+  $('shape-name').textContent = shape.name;
+  $('level-number').textContent = 'Bölüm '+(index+1)+' / '+shapes.length;
+  $('drawing-title').textContent = shape.name + ' için çizim alanı';
+  guide.setAttribute('d', shape.path);
+  $('clip-outline').setAttribute('d',shape.path);
+  const transform = shape.matrix?.toString() ?? '';
+  guide.setAttribute('transform',transform);
+  $('reveal').setAttribute('transform',transform);
+  ink.removeAttribute('d');
+  const length = guide.getTotalLength();
+  const scale = shape.matrix ? Math.max(Math.hypot(shape.matrix.a,shape.matrix.b),Math.hypot(shape.matrix.c,shape.matrix.d)) : 1;
+  const count = Math.ceil(length * scale / sampleInterval);
+  samples = Array.from({length: count}, (_,i) => {
+    const point = guide.getPointAtLength(i * length / count);
+    return shape.matrix ? new DOMPoint(point.x,point.y).matrixTransform(shape.matrix) : point;
+  });
+  covered = new Uint8Array(count);
+  const stroke = shape.matrix ? ' stroke-width="1.05"' : '';
+  $('reveal').innerHTML = '<path d="' + shape.path + '" fill="' + shape.color + '"'+stroke+'/>' + shape.details;
+  feedback.textContent = 'Çizgi üzerinde istediğin yerden başlayabilirsin.';
+  renderScore();
+}
+
+function renderScore() {
+  const coverage = coveredCount / samples.length;
+  const precision = strokeLength ? matchedLength / strokeLength : 0;
+  // The harmonic mean requires both a matching stroke and a covered outline.
+  const similarity = coverage + precision ? 2 * coverage * precision / (coverage + precision) : 0;
+  const percent = Math.floor(similarity * 100 + 1e-8);
+  progress.value = percent;
+  $('percent').textContent = '%' + percent;
+  $('coverage').textContent = strokeLength ? ' Çizilen kısım %' + Math.floor(coverage * 100) + '.' : '';
+  return { coverage, similarity };
+}
+
+function finish() {
+  completed = true;
+  if (selected === unlocked) {
+    unlocked++;
+    try { localStorage.setItem(savedProgressKey,String(unlocked)); } catch {}
+  }
+  svg.classList.add('complete');
+  $('complete').hidden = false;
+  $('next').hidden = selected === shapes.length - 1;
+  feedback.textContent = unlocked===shapes.length && selected===shapes.length-1 ? 'Tebrikler, 180 bölümün tamamını bitirdin!' : shapes[selected].name + ' ortaya çıktı. Tebrikler!';
+}
+
+function pointFrom(event, inverse = svg.getScreenCTM().inverse()) {
+  return new DOMPoint(event.clientX,event.clientY).matrixTransform(inverse);
+}
+
+function appendPoint(command,point) {
+  pathCommands += command + point.x.toFixed(2) + ' ' + point.y.toFixed(2);
+}
+
+function scorePoint(x,y) {
+  let nearestSquared = Infinity;
+  for (let i=0; i<samples.length; i++) {
+    const guidePoint = samples[i];
+    const dx = x - guidePoint.x;
+    const dy = y - guidePoint.y;
+    const squared = dx*dx + dy*dy;
+    nearestSquared = Math.min(nearestSquared,squared);
+    if (!covered[i] && squared <= coverageRadius*coverageRadius) {
+      covered[i] = 1;
+      coveredCount++;
+    }
+  }
+  return Math.max(0,Math.min(1,(outerRadius-Math.sqrt(nearestSquared))/(outerRadius-cleanRadius)));
+}
+
+function strokeTowards(end) {
+  const start = previousPoint;
+  const dx = end.x - start.x;
+  const dy = end.y - start.y;
+  const distance = Math.hypot(dx,dy);
+  if (distance < 0.1) return;
+  const steps = Math.ceil(distance / 3);
+  const weight = distance / steps;
+  for(let step=0;step<steps;step++) {
+    const fraction = (step+0.5) / steps;
+    matchedLength += weight * scorePoint(start.x+dx*fraction,start.y+dy*fraction);
+  }
+  strokeLength += distance;
+  previousPoint = end;
+  appendPoint('L',end);
+  ink.setAttribute('d',pathCommands);
+  renderScore();
+}
+
+function concludeStroke() {
+  const {coverage,similarity} = renderScore();
+  if (coverage >= requiredCoverage && similarity >= requiredSimilarity) {
+    finish();
+  } else if (coverage >= requiredCoverage) {
+    feedback.textContent = 'Şeklin çevresini çizdin. Daha yüksek benzerlik için “Baştan çiz” ile yeniden deneyebilirsin.';
+  } else if (strokeLength) {
+    feedback.textContent = 'Kesikli çizginin kalan kısmından devam edebilirsin.';
+  }
+}
+
+svg.addEventListener('pointerdown',event=>{
+  if (completed || pointer!==null || !event.isPrimary || event.button!==0) return;
+  pointer=event.pointerId;
+  previousPoint=pointFrom(event);
+  appendPoint('M',previousPoint);
+  svg.setPointerCapture(pointer);
+  feedback.textContent='Şekli istediğin yönde çizebilirsin.';
+});
+svg.addEventListener('pointermove',event=>{
+  if (event.pointerId!==pointer) return;
+  const points = event.getCoalescedEvents?.();
+  const inverse = svg.getScreenCTM().inverse();
+  for (const point of points?.length ? points : [event]) strokeTowards(pointFrom(point,inverse));
+});
+function release(event) {
+  if(event.pointerId!==pointer) return;
+  if(event.type==='pointerup') strokeTowards(pointFrom(event));
+  pointer=null;
+  previousPoint=null;
+  if(event.type==='pointerup') concludeStroke();
+  else feedback.textContent='Çizginin kaldığı yerden devam edebilirsin.';
+}
+svg.addEventListener('contextmenu',event=>{
+  if(event.pointerType==='touch' || event.pointerType==='pen') event.preventDefault();
+});
+for(const name of ['pointerup','pointercancel','lostpointercapture']) svg.addEventListener(name,release);
+
+function buildLevelMap() {
+  for(let begin=0; begin<shapes.length; begin+=levelsPerGroup) {
+    const end = Math.min(begin+levelsPerGroup,shapes.length);
+    const group = document.createElement('section');
+    group.id = 'bolumler-'+(begin+1);
+    const title = document.createElement('h3');
+    title.textContent = (begin+1)+'–'+end+'. bölümler';
+    const jump = document.createElement('a');
+    jump.href = '#'+group.id;
+    jump.textContent = (begin+1)+'–'+end;
+    $('chapters').append(jump);
+    const grid = document.createElement('div');
+    grid.className = 'level-grid';
+    for(let index=begin; index<end; index++) {
+      const shape = shapes[index];
+      const card = document.createElement('button');
+      card.className = 'level-card';
+      card.type = 'button';
+      const viewBox = shape.matrix ? '52 16 396 329' : '92 25 316 306';
+      const stroke = shape.matrix ? '2.6' : '8';
+      const transform = shape.matrix ? ' transform="'+shape.matrix.toString()+'"' : '';
+      card.innerHTML = '<span class="card-index">'+String(index+1).padStart(2,'0')+'</span>'
+        + '<svg viewBox="'+viewBox+'" aria-hidden="true"><path fill="'+shape.color+'" stroke="#5e4b81" stroke-width="'+stroke+'" d="'+shape.path+'"'+transform+'/></svg>'
+        + '<span class="card-name"><b>'+shape.name+'</b><small>'+shape.size+'</small></span>'
+        + '<span class="card-state"></span>';
+      card.style.setProperty('--level-tint',shape.palette);
+      card.onclick = () => openLevel(index);
+      cards.push(card);
+      grid.append(card);
+    }
+    group.append(title,grid);
+    $('cards').append(group);
+  }
+}
+
+function showLevelMap(focus=false) {
+  const id = pointer;
+  pointer = null;
+  previousPoint = null;
+  if (id!==null && svg.hasPointerCapture(id)) svg.releasePointerCapture(id);
+  $('workspace').hidden = true;
+  $('workspace').closest('main').classList.remove('drawing-view');
+  $('level-map').hidden = false;
+  $('map-progress').textContent = unlocked+' / '+shapes.length+' bölüm tamamlandı';
+  cards.forEach((card,index)=>{
+    const status = index<unlocked?'Tamamlandı':index===unlocked?'Başla':'Kilitli';
+    card.disabled = index>unlocked;
+    card.classList.toggle('current',index===unlocked);
+    card.classList.toggle('passed',index<unlocked);
+    card.querySelector('.card-state').textContent = status;
+  });
+  if (focus) {
+    const current = cards[Math.min(unlocked,shapes.length-1)];
+    current.focus({preventScroll:true});
+    current.scrollIntoView({block:'center'});
+  }
+}
+
+function openLevel(index) {
+  if (index > unlocked) return;
+  choose(index);
+  $('shape-name').focus({preventScroll:true});
+  $('workspace').scrollIntoView({block:'nearest'});
+}
+
+$('back').addEventListener('click',()=>showLevelMap(true));
+$('reset').addEventListener('click',()=>choose(selected));
+$('next').addEventListener('click',()=>openLevel(selected+1));
+buildLevelMap();
+showLevelMap();
+</script>
+</body>
+</html>
