@@ -1,0 +1,10 @@
+{
+  "name": "tusyorungesi",
+  "compatibility_date": "2026-12-12",
+  "workers_dev": false,
+  "preview_urls": false,
+  "assets": { "directory": "../apps/tusyorungesi" },
+  "routes": [
+    { "pattern": "tusyorungesi.furkankale.com", "custom_domain": true }
+  ]
+}

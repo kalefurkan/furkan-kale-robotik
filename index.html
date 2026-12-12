@@ -191,6 +191,7 @@ dialog#detail::backdrop{background:rgba(5,20,13,.6)}
 .app-screen{height:180px;background:var(--sunken);border-bottom:1px solid var(--line);display:grid;place-items:center;padding:20px}
 .app-body{display:flex;flex-direction:column;gap:12px;padding:22px}
 .app-id{display:flex;align-items:center;gap:12px;min-width:0}
+.tusyorungesi-icon{display:grid;place-items:center;background:#a5f6d6;color:#15263a;font-size:26px}
 .app-logo{width:44px;height:44px;border-radius:10px;flex:none;box-shadow:0 0 0 1px var(--line)}
 .app-title{display:flex;justify-content:space-between;align-items:center;gap:12px}
 .app h3{font-size:24px}
@@ -328,7 +329,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
         <a class="btn btn-primary" href="#basla">Bana uygun başlangıcı bul ↗</a>
         <a class="btn btn-ghost" href="#araclar">Uygulamaları keşfet →</a>
       </div>
-      <div class="hero-facts"><span><b>12</b> eğitim uygulaması</span><span><b>90</b> Arduino projesi</span><span><b>150</b> Python dersi</span></div>
+      <div class="hero-facts"><span><b>13</b> eğitim uygulaması</span><span><b>90</b> Arduino projesi</span><span><b>150</b> Python dersi</span></div>
     </div>
     <figure class="sim" style="margin:0">
       <div class="sim-bar"><span><i></i> Atölyeden bir deneme</span><span class="live">canlı</span></div>
@@ -361,8 +362,14 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
         <p>Ne öğrenmek istediğini seç, sana uygun uygulamayı bul. Kartlardaki bağlantılar uygulamayı yeni sekmede açar.</p>
       </div>
     </div>
-    <div class="app-filters" role="group" aria-label="Uygulama seçimi"><button type="button" data-app-filter="all" aria-pressed="true">Tüm uygulamalar <span>9</span></button><button type="button" data-app-filter="oyun" aria-pressed="false">Oyunla öğren</button><button type="button" data-app-filter="python" aria-pressed="false">Python</button><button type="button" data-app-filter="tasarim" aria-pressed="false">Devre ve tasarım</button></div>
+    <div class="app-filters" role="group" aria-label="Uygulama seçimi"><button type="button" data-app-filter="all" aria-pressed="true">Tüm uygulamalar <span>13</span></button><button type="button" data-app-filter="oyun" aria-pressed="false">Oyunla öğren</button><button type="button" data-app-filter="python" aria-pressed="false">Python</button><button type="button" data-app-filter="tasarim" aria-pressed="false">Devre ve tasarım</button></div>
     <div class="tools four">
+      <div class="tool">
+        <div class="app-title"><div class="app-id"><span class="app-logo tusyorungesi-icon" aria-hidden="true">✦</span><h3>Tuş Yörüngesi</h3></div><span class="status live">Yayında</span></div>
+        <p>Türkçe Q klavyede yazma alıştırması. Düşen kelimeleri ve sembolleri doğru tuşlara basarak yakala.</p>
+        <details class="app-details"><summary>Neler sunuyor?</summary><ul class="feat"><li>10.000 farklı Türkçe kelime</li><li>Kelimeler, noktalama ve özel işaretler için üç oyun modu</li><li>Süre sınırı olmadan, giderek hızlanan turlar</li></ul></details>
+        <div class="app-foot"><span class="platforms">Web · Fiziksel klavye</span><a href="https://tusyorungesi.furkankale.com/" target="_blank" rel="noopener">Oyna →</a></div>
+      </div>
       <div class="tool">
         <div class="app-title"><div class="app-id"><img class="app-logo" src="assets/logos/pylearn.svg" alt="" width="44" height="44" loading="lazy"><h3>PyLearn</h3></div><span class="status live">Yayında</span></div>
         <p>Python öğrenme platformu. Türkçe dersler, her ders için otomatik kontrol edilen alıştırmalar ve kodu doğrudan tarayıcıda çalıştıran editör.</p>
@@ -510,7 +517,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 <nav class="mcta" aria-label="Hızlı erişim"><a class="btn btn-primary" href="#icerikler">İçeriklere göz at →</a></nav>
 
 <script src="assets/motion.js" defer data-mode="site"></script>
-<script src="assets/site-2026.js" defer></script>
+<script src="assets/site-2026.js?v=20261212" defer></script>
 <script>
 (() => {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
