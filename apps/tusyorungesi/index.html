@@ -52,9 +52,9 @@ header{margin-bottom:16px}.logo{background:linear-gradient(145deg,#d9ffef,#72dbc
 .turret-shell::before{left:10px}.turret-shell::after{right:10px;transform:scaleX(-1)}
 .turret-core{position:absolute;bottom:13px;left:40px;width:32px;height:31px;clip-path:polygon(25% 0,75% 0,100% 31%,88% 84%,50% 100%,12% 84%,0 31%);background:linear-gradient(140deg,#d4fff4,#88e6d4 22%,#387d82 60%,#284052)}
 .turret-core::after{content:"";position:absolute;inset:8px 9px 7px;background:linear-gradient(150deg,#f5fff8,#7dffe1 50%,#329a9a);clip-path:polygon(50% 0,100% 45%,75% 100%,25% 100%,0 45%)}
-.turret-emitter{position:absolute;top:3px;left:44px;width:24px;height:25px;background:linear-gradient(90deg,#474c76,#8f90c2 20%,#62688c 59%,#353d62);border:1px solid #a3a7d5;border-radius:7px 7px 5px 5px}
+.turret-barrel{position:absolute;left:50%;bottom:27px;width:0;height:0;transform-origin:0 0}.turret-emitter{position:absolute;top:-33px;left:-12px;width:24px;height:34px;background:linear-gradient(90deg,#474c76,#8f90c2 20%,#62688c 59%,#353d62);border:1px solid #a3a7d5;border-radius:7px 7px 5px 5px}
 .turret-emitter::before{content:"";position:absolute;top:-3px;left:2px;right:2px;height:6px;border-radius:50%;background:#b1ffe9;box-shadow:0 0 11px #8bfde1}
-.turret-flare{position:absolute;top:-5px;left:48px;width:16px;height:16px;border-radius:50%;background:#dafff4;box-shadow:0 0 12px 6px #8dffe6;opacity:0}
+.turret-flare{position:absolute;top:-41px;left:-8px;width:16px;height:16px;border-radius:50%;background:#dafff4;box-shadow:0 0 12px 6px #8dffe6;opacity:0}
 </style>
 </head>
 <body>
@@ -73,8 +73,9 @@ header{margin-bottom:16px}.logo{background:linear-gradient(145deg,#d9ffef,#72dbc
   <div class="stars" aria-hidden="true"></div>
   <div class="danger" aria-hidden="true"></div><div class="turret" aria-hidden="true">
     <div class="turret-glow"></div><div class="turret-base"></div>
-    <div class="turret-emitter"></div><div class="turret-shell"></div>
-    <div class="turret-core"></div><div class="turret-flare"></div>
+    <div class="turret-shell"></div>
+    <div class="turret-barrel"><div class="turret-emitter"></div><div class="turret-flare"></div></div>
+    <div class="turret-core"></div>
   </div>
   <div class="targets"></div><div class="effects" aria-hidden="true"></div>
   <div class="overlay" id="welcome">
@@ -836,7 +837,7 @@ const byId = id => document.getElementById(id);
 const arena = document.querySelector('.arena');
 const targetLayer = document.querySelector('.targets');
 const effects = document.querySelector('.effects');
-const emitter = document.querySelector('.turret-emitter');
+const barrel = document.querySelector('.turret-barrel');
 const flare = document.querySelector('.turret-flare');
 let flashAnimation;
 const danger = document.querySelector('.danger');
@@ -1026,13 +1027,11 @@ function paint(target) {
   typed.textContent = value.slice(0, index);
   element.classList.toggle('active', target === active);
   element.replaceChildren(typed);
-  if (target === active) {
-    const next = document.createElement('span');
-    next.className = 'next';
-    next.textContent = value[index] ?? '';
-    element.append(next);
-  }
-  element.append(document.createTextNode(value.slice(index + (target === active ? 1 : 0))));
+  const next = document.createElement('span');
+  next.className = target === active ? 'next' : '';
+  next.textContent = value[index];
+  target.nextLetter = next;
+  element.append(next, document.createTextNode(value.slice(index + 1)));
 }
 
 function focusTarget(target) {
@@ -1071,6 +1070,7 @@ function reset() {
   targetLayer.replaceChildren();
   effects.replaceChildren();
   flashAnimation?.cancel();
+  barrel.style.transform = "";
   targets = [];
   active = null;
   decks.clear();
@@ -1094,6 +1094,7 @@ function start() {
   show('playing');
   document.activeElement.blur();
   spawn();
+  aimAt();
   frame = requestAnimationFrame(tick);
 }
 
@@ -1146,17 +1147,33 @@ function tick(now) {
     spawn();
     untilSpawn = Math.max(1.2, 3.15 - elapsed * 0.018);
   }
+  aimAt();
   frame = requestAnimationFrame(tick);
+}
+
+function aimAt(target = active || targets[0]) {
+  if (!target) {
+    barrel.style.transform = '';
+    return;
+  }
+  const letter = target.nextLetter.getBoundingClientRect();
+  const point = { x: letter.left + letter.width / 2, y: letter.top + letter.height / 2 };
+  const pivot = barrel.getBoundingClientRect();
+  const angle = Math.atan2(point.x - pivot.left, pivot.top - point.y);
+  barrel.style.transform = 'rotate(' + angle + 'rad)';
+  return point;
 }
 
 function fire(target, finished) {
   const area = arena.getBoundingClientRect();
-  const box = target.element.querySelector('.next').getBoundingClientRect();
-  const x = box.left - area.left - arena.clientLeft + box.width / 2;
-  const y = box.top - area.top - arena.clientTop + box.height / 2;
-  const nozzle = emitter.getBoundingClientRect();
-  const fromX = nozzle.left - area.left - arena.clientLeft + nozzle.width / 2;
-  const fromY = nozzle.top - area.top - arena.clientTop;
+  const originX = area.left + arena.clientLeft;
+  const originY = area.top + arena.clientTop;
+  const point = aimAt(target);
+  const x = point.x - originX;
+  const y = point.y - originY;
+  const nozzle = flare.getBoundingClientRect();
+  const fromX = nozzle.left + nozzle.width / 2 - originX;
+  const fromY = nozzle.top + nozzle.height / 2 - originY;
   flashAnimation?.cancel();
   flashAnimation = flare.animate(
     [{ opacity: 0.9 }, { opacity: 0 }],
@@ -1218,9 +1235,11 @@ function type(key) {
   target.index++;
   if (!finished) {
     paint(target);
+    aimAt(target);
     return;
   }
   removeTarget(target);
+  aimAt();
   completed++;
   score += 100;
   if (score > readRecord()) {
