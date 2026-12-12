@@ -28,11 +28,12 @@
 @media(max-width:510px){.unit-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.unit-card{padding:11px;min-height:135px}.prompt{padding:9px 10px}.overview-head{padding:0 2px}}
 .voice-toggle[aria-pressed=true]{border-color:#6bbfa8;color:var(--mint)}.voice-toggle{font-size:.82rem}
 .game-link{display:inline-flex;align-items:center;text-decoration:none;border-radius:10px}.game-link:hover{color:var(--mint)}.game-link:focus-visible{outline:2px solid var(--mint);outline-offset:4px}
+.brand-emblem{position:relative;display:inline-block;width:42px;height:26px;overflow:hidden;flex:none}.brand-emblem img{position:absolute;width:60px;height:60px;max-width:none;left:-9px;top:-5px}.game-link{gap:8px}
 </style>
 </head>
 <body>
 <main>
-<header><a class="brand game-link" href="../"><span class="mark" aria-hidden="true">✦</span> <span>Oyuna dön</span></a><button id="voice-toggle" class="voice-toggle" aria-pressed="true">Seslendirme açık</button></header>
+<header><a class="brand game-link" href="../"><span class="brand-emblem" aria-hidden="true"><img src="../logo.png" alt="" width="60" height="60"></span> <span>Oyuna dön</span></a><button id="voice-toggle" class="voice-toggle" aria-pressed="true">Seslendirme açık</button></header>
 <section class="hero"><h1>Klavye eğitimi</h1><p>Parmaklarını yerleştir, ışığı takip et ve kendi hızında yaz.</p></section>
 <nav class="strip" id="tracks" aria-label="Eğitim bölümleri"></nav>
 <section id="overview" aria-labelledby="overview-title">
