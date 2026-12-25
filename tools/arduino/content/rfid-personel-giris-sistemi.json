@@ -5,10 +5,10 @@
   "Arduino Uno ve USB kablosu",
   "Breadboard",
   "1 × RC522 RFID okuyucu modülü (kart ve anahtarlık ile)",
-  "1 × 16x2 LCD ekran (HD44780)",
+  "1 × 16x2 LCD ekran (HD44780, 16 pinli başlık; 12 pinine dişi-erkek kablo takılır)",
   "1 × 220 Ω direnç (LCD arka ışığı)",
   "1 × aktif buzzer",
-  "Jumper kablolar (23 adet)"
+  "Jumper kablolar (24 adet)"
  ],
  "wiring": [
   [
@@ -74,13 +74,13 @@
  ],
  "steps": [
   "Devreyi enerjisiz kur: USB kablosu takılı olmasın.",
-  "LCD'yi breadboard'un en üst sırasına (a satırı) tak: 12 pini sırayla 2–13. sütunlara gelsin (VSS, VDD, V0, RS, RW, E, D4, D5, D6, D7, A, K). Gerçek 16x2 LCD'nin 16 pini vardır; D0–D3 pinleri 4 bit modda boş kalır, simülatördeki ekran yalnızca kullanılan 12 pini gösterir.",
+  "LCD breadboard dışında durur (takılı değil): kartı Uno'nun altına koy. Gerçek 16x2 LCD kartı 80×36 mm'dir ve yarım breadboard'u neredeyse tamamen kaplar. 16 pinlik başlık kartın üst kenarının solundadır; pinler soldan sağa 1–16: VSS, VDD, V0, RS, RW, E, D0, D1, D2, D3, D4, D5, D6, D7, A, K. Kullanılan pinlere dişi-erkek jumper kablo tak; D0–D3 (7–10. pinler) 4 bit modda boş kalır.",
   "Arduino 5V pinini alttaki artı (+) rayına, GND2 pinini alttaki eksi (−) rayına kablola.",
-  "LCD güç kabloları: e2 → eksi rayı (VSS), e3 → artı rayı (VDD), e4 → eksi rayı (V0), e6 → eksi rayı (RW), e13 → eksi rayı (K). Arka ışık için 220 Ω direnci d12 ile d16 arasına tak (A bacağı üzerinden) ve e16 → artı rayı.",
-  "LCD veri kabloları: D2 → e5 (RS), D3 → e7 (E), D4 → e8 (D4), D5 → e9 (D5), D6 → e10 (D6), D7 → e11 (D7).",
+  "LCD güç kabloları: VSS (1) → eksi rayı, VDD (2) → artı rayı, V0 (3) → eksi rayı, RW (5) → eksi rayı, K (16) → eksi rayı. V0'ı GND'ye bağlamak en yüksek kontrastı verir; gerçek ekranda yazı yerine dolu kareler görürsen V0'ı 10 kΩ potun orta ucuna bağlayıp ayarla. Arka ışık için 220 Ω direnci h8 ile h12 deliklerine tak: A (15) → j8, j12 → artı rayı.",
+  "LCD veri kabloları: D2 → RS (4), D3 → E (6), D4 → D4 (11), D5 → D5 (12), D6 → D6 (13), D7 → D7 (14).",
   "Bu projede LCD'yi D2–D7 pinlerine bağladık, çünkü D11, D12 ve D13 pinleri RC522'nin SPI hattına ayrılmıştır.",
-  "RC522'yi a20 (3.3V), a21 (RST), a22 (GND), a23 (MISO), a24 (MOSI), a25 (SCK), a26 (SDA) deliklerine tak. DİKKAT: RC522 yalnızca 3,3 V ile beslenir. Arduino 3V3 pinini e20'ye kablola.",
-  "RC522 kabloları: e22 → eksi rayı, D9 → e21 (RST), D12 → e23 (MISO), D11 → e24 (MOSI), D13 → e25 (SCK), D10 → e26 (SDA).",
+  "RC522'yi a20 (3.3V), a21 (RST), a22 (GND), a23 (IRQ, boş), a24 (MISO), a25 (MOSI), a26 (SCK), a27 (SDA) deliklerine tak. DİKKAT: RC522 yalnızca 3,3 V ile beslenir. Arduino 3V3 pinini e20'ye kablola.",
+  "RC522 kabloları: e22 → eksi rayı, D9 → e21 (RST), D12 → e24 (MISO), D11 → e25 (MOSI), D13 → e26 (SCK), D10 → e27 (SDA).",
   "Aktif buzzer'ı c28 (+) ve c29 (−) deliklerine tak. D8 pinini e28'e, e29'u eksi rayına kablola.",
   "Kodu yükle (simülatörde çalıştır): RC522'yi seç, \"kart yakın\" seçeneğini aç. A1B2C3D4 UID'si için LCD'de \"Giris: Ahmet\", 5A6B7C8D için \"Giris: Zeynep\" görünür; başka UID için \"Giris reddedildi\" yazılır."
  ],
@@ -105,5 +105,8 @@
    "Dene",
    "Üçüncü bir kişi ekle (kayitli[] dizisini 12 bayta çıkar) ya da her kişinin kaç kez giriş yaptığını sayıp LCD'de göster."
   ]
+ ],
+ "free": [
+  "lcd1"
  ]
 }

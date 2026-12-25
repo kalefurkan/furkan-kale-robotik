@@ -1,0 +1,404 @@
+diff --git a/arduino/src/circuit/catalog.ts b/arduino/src/circuit/catalog.ts
+index 48a1a8c..2907fa6 100644
+--- a/arduino/src/circuit/catalog.ts
++++ b/arduino/src/circuit/catalog.ts
+@@ -52,7 +52,7 @@ export const CATALOG: Record<ComponentType, CatalogEntry> = {
+   passivebuzzer: { type: "passivebuzzer", label: "Pasif buzzer", description: "Pasif buzzer (+/−): kendi osilatörü yok, tone() ile sürülür", simulated: "tone(pin, frekans) ile çalar ve frekansı gösterilir (ses çıkmaz); digitalWrite(HIGH) ile öttürülmez. + ucu sürücü pine (doğrudan ya da seri dirençle), − ucu GND'ye bağlı olmalı; DC'de yüksek empedans (piezo gibi) kabul edilir, akım çekmez", defaultProps: {}, width: 12, height: 24 },
+   dht11: { type: "dht11", label: "DHT11 sıcaklık/nem sensörü", description: "VCC / DATA / GND (3,3–5 V)", simulated: "DHT.h ile readTemperature()/readHumidity(); değerler kaydırıcıdan (0–50 °C, %20–90), tam sayıdır. VCC ≥ 3 V ve GND bağlı, DATA sketch'teki pine bağlı değilse NaN. 1 Wire zamanlaması, 2 sn okuma aralığı, ±2 °C/±%5 hata ve çekme direnci modellenmez", defaultProps: { tempC: 25, humidity: 50 }, width: 40, height: 62 },
+   ttp223: { type: "ttp223", label: "TTP223 dokunmatik sensör", description: "Kapasitif dokunma modülü (VCC, OUT, GND)", simulated: "Dokunuluyorken OUT = VCC (HIGH), değilken 0 V; VCC ≥ 2,5 V ve doğrudan 5V/3V3'e, GND doğrudan GND'ye bağlıyken çalışır. Modülün varsayılan (kilitlemesiz, aktif-HIGH) modu; kapasitif algılamanın kendisi modellenmez, dokunma düğmeyle verilir", defaultProps: { touched: false }, width: 36, height: 36 },
+-  lcd16x2: { type: "lcd16x2", label: "16×2 LCD (HD44780)", description: "Paralel 4 bit: VSS, VDD, V0, RS, RW, E, D4–D7, A, K", simulated: "LiquidCrystal.h ile 16×2 metin. Yalnızca VDD=5V, VSS=GND, V0 bir yere bağlı (kontrast; gerilim değeri/ayar etkisi modellenmez), RW=GND ve RS/E/D4–D7 sketch'teki Arduino pinlerine bağlıyken, lcd.begin() çağrıldıktan sonra metin görünür. A/K arka ışığı LED gibi çözülür (direnç gerekir). D0–D3, 8 bit mod, özel karakter, kaydırma, imleç ve I2C arka paketi yoktur; ekran ROM'unda Türkçe harf yoktur", defaultProps: {}, width: 212, height: 108 },
++  lcd16x2: { type: "lcd16x2", label: "16×2 LCD (HD44780)", description: "16 pin (1–16): VSS, VDD, V0, RS, RW, E, D0–D7, A, K; 4 bit modda D0–D3 boş kalır", simulated: "LiquidCrystal.h ile 16×2 metin. Yalnızca VDD=5V, VSS=GND, V0 bir yere bağlı (kontrast; gerilim değeri/ayar etkisi modellenmez), RW=GND ve RS/E/D4–D7 sketch'teki Arduino pinlerine bağlıyken, lcd.begin() çağrıldıktan sonra metin görünür. A/K arka ışığı LED gibi çözülür (direnç gerekir). D0–D3, 8 bit mod, özel karakter, kaydırma, imleç ve I2C arka paketi yoktur; ekran ROM'unda Türkçe harf yoktur", defaultProps: {}, width: 378, height: 172 },
+   keypad4x4: { type: "keypad4x4", label: "4×4 tuş takımı", description: "Matris tuş takımı (R1–R4 satır, C1–C4 sütun)", simulated: "Keypad.h ile getKey()/waitForKey(): basılan tuşun satır ve sütun ucu sketch'teki rowPins/colPins pinlerine bağlıysa o tuşa karşılık gelen keys[satır][sütun] karakteri döner (bağlantı eksik ya da yanlışsa tuş algılanmaz; satır/sütun yeri değişse bile bağlantı varsa algılanır, ama harita kaymış olur). Bir basış getKey()'e bir kez döner, kısa tıklamalar kaçmaz. Tuşlara tuvalden ya da denetçiden basılır. Sıçrama (debounce), basılı tutma (HOLD) ve çoklu tuş basışı modellenmez; basılı tuş, satır ile sütunu 0,05 Ω ile bağlayan anahtar gibi çözülür", defaultProps: { key: "" }, width: 100, height: 112 },
+   waterlevel: { type: "waterlevel", label: "Su seviye sensörü", description: "Analog izli sensör (S sinyal, + besleme, − GND)", simulated: "S = VCC × 0,68 × seviye: 5 V beslemede analogRead ≈ 0 (kuru) … ≈ 696 (tamamen batık); gerçek modüller 0–700 arasında okur ama doğrusal değildir, iletkenliğe ve suya göre değişir. + doğrudan 5V/3V3 (≥ 3 V), − doğrudan GND'ye bağlı değilse okuma 0. Suyun iletkenliği, paslanma ve sıcaklık modellenmez", defaultProps: { level: 0 }, width: 36, height: 100 },
+   rainsensor: { type: "rainsensor", label: "Yağmur sensörü modülü", description: "Plaka + LM393 kartı (VCC, GND, AO, DO)", simulated: "AO = VCC × (1 − 0,8 × ıslaklık): kuruyken ≈ VCC (analogRead ≈ 1023), ıslandıkça düşer (tam ıslakta ≈ 205). DO, ıslaklık > %50 (AO < 0,6 × VCC) iken LOW, değilken HIGH (modül ıslakken LOW verir); eşik sabittir, karttaki ayar potu ve histerezis modellenmez. VCC doğrudan 5V/3V3 (≥ 3 V), GND doğrudan GND'ye bağlı olmalı; değilse çıkışlar yüzer (okuma 0)", defaultProps: { wetness: 0 }, width: 60, height: 100 },
+@@ -196,38 +196,38 @@ export function pinDefinitions(type: ComponentType): PinDefinition[] {
+     case "passivebuzzer": return [p("P", "+", 0, 0), p("N", "−", PITCH, 0)];
+     case "dht11": return [p("VCC", "VCC", 0, 0, "power"), p("DATA", "DATA", PITCH, 0, "digital"), p("GND", "GND", 2 * PITCH, 0, "gnd")];
+     case "ttp223": return [p("VCC", "VCC", 0, 0, "power"), p("OUT", "OUT", PITCH, 0, "digital"), p("GND", "GND", 2 * PITCH, 0, "gnd")];
+-    case "lcd16x2": return [p("VSS", "VSS", 0, 0, "gnd"), p("VDD", "VDD", PITCH, 0, "power"), p("V0", "V0", 2 * PITCH, 0, "analog"), p("RS", "RS", 3 * PITCH, 0, "digital"), p("RW", "RW", 4 * PITCH, 0, "digital"), p("E", "E", 5 * PITCH, 0, "digital"),
+-      p("D4", "D4", 6 * PITCH, 0, "digital"), p("D5", "D5", 7 * PITCH, 0, "digital"), p("D6", "D6", 8 * PITCH, 0, "digital"), p("D7", "D7", 9 * PITCH, 0, "digital"), p("A", "A", 10 * PITCH, 0, "power"), p("K", "K", 11 * PITCH, 0, "gnd")];
++    case "lcd16x2": return (["VSS", "VDD", "V0", "RS", "RW", "E", "D0", "D1", "D2", "D3", "D4", "D5", "D6", "D7", "A", "K"] as const).map((id, i) =>
++      p(id, id, i * PITCH, 0, id === "VSS" || id === "K" ? "gnd" : id === "VDD" || id === "A" ? "power" : id === "V0" ? "analog" : "digital"));
+     case "keypad4x4": return [...[1, 2, 3, 4].map((k) => p(`R${k}`, `R${k}`, (k - 1) * PITCH, 0, "digital")), ...[1, 2, 3, 4].map((k) => p(`C${k}`, `C${k}`, (k + 3) * PITCH, 0, "digital"))];
+     case "waterlevel": return [p("S", "S", 0, 0, "analog"), p("VCC", "+", PITCH, 0, "power"), p("GND", "−", 2 * PITCH, 0, "gnd")];
+-    case "rainsensor": return [p("VCC", "VCC", 0, 0, "power"), p("GND", "GND", PITCH, 0, "gnd"), p("AO", "AO", 2 * PITCH, 0, "analog"), p("DO", "DO", 3 * PITCH, 0, "digital")];
++    case "rainsensor": return [p("VCC", "VCC", 0 * PITCH, 0, "power"), p("GND", "GND", 1 * PITCH, 0, "gnd"), p("DO", "DO", 2 * PITCH, 0, "digital"), p("AO", "AO", 3 * PITCH, 0, "analog")];
+     case "irsensor": return [p("VCC", "VCC", 0, 0, "power"), p("GND", "GND", PITCH, 0, "gnd"), p("OUT", "OUT", 2 * PITCH, 0, "digital")];
+     case "hallsensor": return [p("VCC", "VCC", 0, 0, "power"), p("GND", "GND", PITCH, 0, "gnd"), p("DO", "DO", 2 * PITCH, 0, "digital")];
+-    case "hmc5883l": return [p("VCC", "VCC", 0, 0, "power"), p("GND", "GND", PITCH, 0, "gnd"), p("SCL", "SCL", 2 * PITCH, 0, "digital"), p("SDA", "SDA", 3 * PITCH, 0, "digital")];
+-    case "hc05": return [p("VCC", "VCC", 0, 0, "power"), p("GND", "GND", PITCH, 0, "gnd"), p("TXD", "TXD", 2 * PITCH, 0, "digital"), p("RXD", "RXD", 3 * PITCH, 0, "digital")];
++    case "hmc5883l": return [p("VCC", "VCC", 0 * PITCH, 0, "power"), p("GND", "GND", 1 * PITCH, 0, "gnd"), p("SCL", "SCL", 2 * PITCH, 0, "digital"), p("SDA", "SDA", 3 * PITCH, 0, "digital"), p("DRDY", "DRDY", 4 * PITCH, 0, "digital")];
++    case "hc05": return [p("EN", "EN", 0 * PITCH, 0, "digital"), p("VCC", "VCC", 1 * PITCH, 0, "power"), p("GND", "GND", 2 * PITCH, 0, "gnd"), p("TXD", "TXD", 3 * PITCH, 0, "digital"), p("RXD", "RXD", 4 * PITCH, 0, "digital"), p("STATE", "STATE", 5 * PITCH, 0, "digital")];
+     case "l298n": return [p("V12", "12V", 0, 0, "power"), p("GND", "GND", PITCH, 0, "gnd"), p("V5", "5V", 2 * PITCH, 0, "power"), p("ENA", "ENA", 3 * PITCH, 0, "digital"), p("IN1", "IN1", 4 * PITCH, 0, "digital"), p("IN2", "IN2", 5 * PITCH, 0, "digital"),
+       p("IN3", "IN3", 6 * PITCH, 0, "digital"), p("IN4", "IN4", 7 * PITCH, 0, "digital"), p("ENB", "ENB", 8 * PITCH, 0, "digital"), p("OUT1", "OUT1", 9 * PITCH, 0), p("OUT2", "OUT2", 10 * PITCH, 0), p("OUT3", "OUT3", 11 * PITCH, 0), p("OUT4", "OUT4", 12 * PITCH, 0)];
+     case "joystick": return [p("GND", "GND", 0, 0, "gnd"), p("VCC", "+5V", PITCH, 0, "power"), p("VRX", "VRx", 2 * PITCH, 0, "analog"), p("VRY", "VRy", 3 * PITCH, 0, "analog"), p("SW", "SW", 4 * PITCH, 0, "digital")];
+-    case "rc522": return [p("3V3", "3.3V", 0, 0, "power"), p("RST", "RST", PITCH, 0, "digital"), p("GND", "GND", 2 * PITCH, 0, "gnd"), p("MISO", "MISO", 3 * PITCH, 0, "digital"), p("MOSI", "MOSI", 4 * PITCH, 0, "digital"), p("SCK", "SCK", 5 * PITCH, 0, "digital"), p("SDA", "SDA", 6 * PITCH, 0, "digital")];
++    case "rc522": return [p("3V3", "3.3V", 0 * PITCH, 0, "power"), p("RST", "RST", 1 * PITCH, 0, "digital"), p("GND", "GND", 2 * PITCH, 0, "gnd"), p("IRQ", "IRQ", 3 * PITCH, 0, "digital"), p("MISO", "MISO", 4 * PITCH, 0, "digital"), p("MOSI", "MOSI", 5 * PITCH, 0, "digital"), p("SCK", "SCK", 6 * PITCH, 0, "digital"), p("SDA", "SDA", 7 * PITCH, 0, "digital")];
+     case "sdcard": return [p("GND", "GND", 0, 0, "gnd"), p("VCC", "VCC", PITCH, 0, "power"), p("MISO", "MISO", 2 * PITCH, 0, "digital"), p("MOSI", "MOSI", 3 * PITCH, 0, "digital"), p("SCK", "SCK", 4 * PITCH, 0, "digital"), p("CS", "CS", 5 * PITCH, 0, "digital")];
+-    case "ds3231": return [p("VCC", "VCC", 0, 0, "power"), p("GND", "GND", PITCH, 0, "gnd"), p("SCL", "SCL", 2 * PITCH, 0, "digital"), p("SDA", "SDA", 3 * PITCH, 0, "digital")];
+-    case "neo6m": return [p("VCC", "VCC", 0, 0, "power"), p("GND", "GND", PITCH, 0, "gnd"), p("TX", "TX", 2 * PITCH, 0, "digital"), p("RX", "RX", 3 * PITCH, 0, "digital")];
+-    case "nrf24": return [p("GND", "GND", 0, 0, "gnd"), p("VCC", "3.3V", PITCH, 0, "power"), p("CE", "CE", 2 * PITCH, 0, "digital"), p("CSN", "CSN", 3 * PITCH, 0, "digital"), p("SCK", "SCK", 4 * PITCH, 0, "digital"), p("MOSI", "MOSI", 5 * PITCH, 0, "digital"), p("MISO", "MISO", 6 * PITCH, 0, "digital")];
+-    case "relay4": return [p("VCC", "VCC", 0, 0, "power"), p("GND", "GND", PITCH, 0, "gnd"), ...[1, 2, 3, 4].map((k) => p(`IN${k}`, `IN${k}`, (k + 1) * PITCH, 0, "digital")),
+-      ...[1, 2, 3, 4].flatMap((k) => (["COM", "NO", "NC"] as const).map((n, j) => p(`${n}${k}`, `${n}${k}`, ((k - 1) * 3 + j) * PITCH, -RELAY4_ROW))) ];
+-    case "as608": return [p("VCC", "VCC", 0, 0, "power"), p("GND", "GND", PITCH, 0, "gnd"), p("TX", "TX", 2 * PITCH, 0, "digital"), p("RX", "RX", 3 * PITCH, 0, "digital")];
+-    case "hx711": return [p("VCC", "VCC", 0, 0, "power"), p("GND", "GND", PITCH, 0, "gnd"), p("DT", "DT", 2 * PITCH, 0, "digital"), p("SCK", "SCK", 3 * PITCH, 0, "digital")];
+-    case "mq135": case "mq2": case "soundsensor": return [p("VCC", "VCC", 0, 0, "power"), p("GND", "GND", PITCH, 0, "gnd"), p("AO", "AO", 2 * PITCH, 0, "analog"), p("DO", "DO", 3 * PITCH, 0, "digital")];
++    case "ds3231": return [p("GND", "GND", 0 * PITCH, 0, "gnd"), p("VCC", "VCC", 1 * PITCH, 0, "power"), p("SDA", "SDA", 2 * PITCH, 0, "digital"), p("SCL", "SCL", 3 * PITCH, 0, "digital")];
++    case "neo6m": return [p("VCC", "VCC", 0 * PITCH, 0, "power"), p("RX", "RX", 1 * PITCH, 0, "digital"), p("TX", "TX", 2 * PITCH, 0, "digital"), p("GND", "GND", 3 * PITCH, 0, "gnd")];
++    case "nrf24": return [p("GND", "GND", 0, 0, "gnd"), p("CE", "CE", PITCH, 0, "digital"), p("SCK", "SCK", 2 * PITCH, 0, "digital"), p("MISO", "MISO", 3 * PITCH, 0, "digital"), p("VCC", "3.3V", 0, -PITCH, "power"), p("CSN", "CSN", PITCH, -PITCH, "digital"), p("MOSI", "MOSI", 2 * PITCH, -PITCH, "digital"), p("IRQ", "IRQ", 3 * PITCH, -PITCH, "digital")];
++    case "relay4": return [...(["GND", "IN1", "IN2", "IN3", "IN4", "VCC"] as const).map((id, i) => p(id, id, i * PITCH, 0, id === "GND" ? "gnd" : id === "VCC" ? "power" : "digital")), ...[1, 2, 3, 4].flatMap((k) => (["COM", "NO", "NC"] as const).map((n, j) => p(`${n}${k}`, `${n}${k}`, ((k - 1) * 3 + j) * PITCH, -RELAY4_ROW)))];
++    case "as608": return [p("VCC", "VCC", 0 * PITCH, 0, "power"), p("TX", "TX", 1 * PITCH, 0, "digital"), p("RX", "RX", 2 * PITCH, 0, "digital"), p("GND", "GND", 3 * PITCH, 0, "gnd")];
++    case "hx711": return [p("GND", "GND", 0 * PITCH, 0, "gnd"), p("DT", "DT", 1 * PITCH, 0, "digital"), p("SCK", "SCK", 2 * PITCH, 0, "digital"), p("VCC", "VCC", 3 * PITCH, 0, "power")];
++    case "mq135": case "mq2": return [p("VCC", "VCC", 0 * PITCH, 0, "power"), p("GND", "GND", 1 * PITCH, 0, "gnd"), p("DO", "DO", 2 * PITCH, 0, "digital"), p("AO", "AO", 3 * PITCH, 0, "analog")];
++    case "soundsensor": return [p("VCC", "VCC", 0, 0, "power"), p("GND", "GND", PITCH, 0, "gnd"), p("AO", "AO", 2 * PITCH, 0, "analog"), p("DO", "DO", 3 * PITCH, 0, "digital")];
+     case "sw420": return [p("VCC", "VCC", 0, 0, "power"), p("GND", "GND", PITCH, 0, "gnd"), p("DO", "DO", 2 * PITCH, 0, "digital")];
+     case "acs712": return [p("VCC", "VCC", 0, 0, "power"), p("OUT", "OUT", PITCH, 0, "analog"), p("GND", "GND", 2 * PITCH, 0, "gnd")];
+     case "irarray": return [p("VCC", "VCC", 0, 0, "power"), p("GND", "GND", PITCH, 0, "gnd"), ...[1, 2, 3, 4, 5].map((k) => p(`OUT${k}`, `OUT${k}`, (k + 1) * PITCH, 0, "digital"))];
+     case "irreceiver": return [p("OUT", "OUT", 0, 0, "digital"), p("GND", "GND", PITCH, 0, "gnd"), p("VCC", "VCC", 2 * PITCH, 0, "power")];
+-    case "mpu6050": return [p("VCC", "VCC", 0, 0, "power"), p("GND", "GND", PITCH, 0, "gnd"), p("SCL", "SCL", 2 * PITCH, 0, "digital"), p("SDA", "SDA", 3 * PITCH, 0, "digital"), p("AD0", "AD0", 4 * PITCH, 0, "digital")];
++    case "mpu6050": return [p("VCC", "VCC", 0 * PITCH, 0, "power"), p("GND", "GND", 1 * PITCH, 0, "gnd"), p("SCL", "SCL", 2 * PITCH, 0, "digital"), p("SDA", "SDA", 3 * PITCH, 0, "digital"), p("XDA", "XDA", 4 * PITCH, 0, "digital"), p("XCL", "XCL", 5 * PITCH, 0, "digital"), p("AD0", "AD0", 6 * PITCH, 0, "digital"), p("INT", "INT", 7 * PITCH, 0, "digital")];
+     case "encmotor": return [p("M1", "M1", 0, 0), p("M2", "M2", PITCH, 0), p("GND", "GND", 2 * PITCH, 0, "gnd"), p("VCC", "VCC", 3 * PITCH, 0, "power"), p("ENCA", "A", 4 * PITCH, 0, "digital"), p("ENCB", "B", 5 * PITCH, 0, "digital")];
+-    case "esp8266": return [p("VCC", "VCC", 0, 0, "power"), p("GND", "GND", PITCH, 0, "gnd"), p("TX", "TX", 2 * PITCH, 0, "digital"), p("RX", "RX", 3 * PITCH, 0, "digital"), p("CH_PD", "CH_PD", 4 * PITCH, 0, "digital")];
++    case "esp8266": return [p("TX", "TX", 0, 0, "digital"), p("CH_PD", "EN", PITCH, 0, "digital"), p("RST", "RST", 2 * PITCH, 0, "digital"), p("VCC", "3V3", 3 * PITCH, 0, "power"), p("GND", "GND", 0, -PITCH, "gnd"), p("IO2", "IO2", PITCH, -PITCH, "digital"), p("IO0", "IO0", 2 * PITCH, -PITCH, "digital"), p("RX", "RX", 3 * PITCH, -PITCH, "digital")];
+     case "dht22": return [p("VCC", "VCC", 0, 0, "power"), p("DATA", "DATA", PITCH, 0, "digital"), p("GND", "GND", 2 * PITCH, 0, "gnd")];
+     case "bme280": return [p("VCC", "VCC", 0, 0, "power"), p("GND", "GND", PITCH, 0, "gnd"), p("SCL", "SCL", 2 * PITCH, 0, "digital"), p("SDA", "SDA", 3 * PITCH, 0, "digital")];
+-    case "pn532": return [p("VCC", "VCC", 0, 0, "power"), p("GND", "GND", PITCH, 0, "gnd"), p("SDA", "SDA", 2 * PITCH, 0, "digital"), p("SCL", "SCL", 3 * PITCH, 0, "digital"), p("IRQ", "IRQ", 4 * PITCH, 0, "digital"), p("RST", "RST", 5 * PITCH, 0, "digital")];
++    case "pn532": return [p("GND", "GND", 0 * PITCH, 0, "gnd"), p("VCC", "VCC", 1 * PITCH, 0, "power"), p("SDA", "SDA", 2 * PITCH, 0, "digital"), p("SCL", "SCL", 3 * PITCH, 0, "digital"), p("IRQ", "IRQ", 4 * PITCH, 0, "digital"), p("RST", "RST", 5 * PITCH, 0, "digital")];
+     case "tcs3200": return [p("VCC", "VCC", 0, 0, "power"), p("GND", "GND", PITCH, 0, "gnd"), p("S0", "S0", 2 * PITCH, 0, "digital"), p("S1", "S1", 3 * PITCH, 0, "digital"), p("S2", "S2", 4 * PITCH, 0, "digital"), p("S3", "S3", 5 * PITCH, 0, "digital"), p("OUT", "OUT", 6 * PITCH, 0, "digital"), p("OE", "OE", 7 * PITCH, 0, "digital")];
+     case "ds18b20": return [p("GND", "GND", 0, 0, "gnd"), p("DQ", "DQ", PITCH, 0, "digital"), p("VDD", "VDD", 2 * PITCH, 0, "power")];
+     case "solarpanel": return [p("P", "+", 0, 0), p("N", "−", 2 * PITCH, 0)];
+@@ -235,7 +235,7 @@ export function pinDefinitions(type: ComponentType): PinDefinition[] {
+       ...(["EN", "MS1", "MS2", "MS3", "RST", "SLP", "STEP", "DIR"] as const).map((id, i) => p(id, id, i * PITCH, -A4988_ROW, "digital"))];
+     case "stepper": return [p("A1", "A+", 0, 0), p("A2", "A−", PITCH, 0), p("B1", "B+", 2 * PITCH, 0), p("B2", "B−", 3 * PITCH, 0)];
+     case "laser": return [p("S", "S", 0, 0, "digital"), p("VCC", "VCC", PITCH, 0, "power"), p("GND", "GND", 2 * PITCH, 0, "gnd")];
+-    case "flame": return [p("VCC", "VCC", 0, 0, "power"), p("GND", "GND", PITCH, 0, "gnd"), p("AO", "AO", 2 * PITCH, 0, "analog"), p("DO", "DO", 3 * PITCH, 0, "digital")];
++    case "flame": return [p("VCC", "VCC", 0 * PITCH, 0, "power"), p("GND", "GND", 1 * PITCH, 0, "gnd"), p("DO", "DO", 2 * PITCH, 0, "digital"), p("AO", "AO", 3 * PITCH, 0, "analog")];
+     case "voicerec": case "tfmini": return [p("VCC", "VCC", 0, 0, "power"), p("GND", "GND", PITCH, 0, "gnd"), p("TX", "TX", 2 * PITCH, 0, "digital"), p("RX", "RX", 3 * PITCH, 0, "digital")];
+     case "ov7670": return [
+       p("GND", "GND", 0, 0, "gnd"), p("SDA", "SDA", PITCH, 0, "digital"), p("HS", "HREF", 2 * PITCH, 0, "digital"), p("XCLK", "XCLK", 3 * PITCH, 0, "digital"), p("D6", "D6", 4 * PITCH, 0, "digital"), p("D4", "D4", 5 * PITCH, 0, "digital"), p("D2", "D2", 6 * PITCH, 0, "digital"), p("D0", "D0", 7 * PITCH, 0, "digital"), p("PWDN", "PWDN", 8 * PITCH, 0, "digital"),
+diff --git a/arduino/src/circuit/validator.ts b/arduino/src/circuit/validator.ts
+index 65e37d2..db21d7f 100644
+--- a/arduino/src/circuit/validator.ts
++++ b/arduino/src/circuit/validator.ts
+@@ -13,7 +13,7 @@ const SPI_PINS: [string, string][] = [["MOSI", "D11"], ["MISO", "D12"], ["SCK",
+ /** Bobini/sargısı olan (indüktif) yükler ve uçları: serbest dönüş diyotu bunlara paralel bağlanır. */
+ const INDUCTIVE: Record<string, [string, string]> = { dcmotor: ["A", "B"], encmotor: ["M1", "M2"], relay: ["C1", "C2"] };
+ /** Boş bırakılabilen (isteğe bağlı) uçlar: bağlı değilse uyarı verilmez. */
+-const OPTIONAL_PINS: Record<string, string[]> = { pn532: ["IRQ", "RST"], tcs3200: ["OE"], mpu6050: ["AD0"], laser: ["VCC"], a4988: ["MS1", "MS2", "MS3", "EN", "SLP"], ov7670: ["SCL", "SDA", "VS", "HS", "PCLK", "XCLK", "D0", "D1", "D2", "D3", "D4", "D5", "D6", "D7", "RST", "PWDN"] };
++const OPTIONAL_PINS: Record<string, string[]> = { lcd16x2: ["D0", "D1", "D2", "D3"], rc522: ["IRQ"], hc05: ["EN", "STATE"], hmc5883l: ["DRDY"], nrf24: ["IRQ"], esp8266: ["IO0", "IO2", "RST"], pn532: ["IRQ", "RST"], tcs3200: ["OE"], mpu6050: ["AD0", "XDA", "XCL", "INT"], laser: ["VCC"], a4988: ["MS1", "MS2", "MS3", "EN", "SLP"], ov7670: ["SCL", "SDA", "VS", "HS", "PCLK", "XCLK", "D0", "D1", "D2", "D3", "D4", "D5", "D6", "D7", "RST", "PWDN"] };
+ 
+ /**
+  * Statik devre denetimi (çalıştırmadan). Çalışma zamanındaki gerçek akımlar çözücüden gelir;
+diff --git a/arduino/src/ui/draw.ts b/arduino/src/ui/draw.ts
+index 5bf5829..b18c00d 100644
+--- a/arduino/src/ui/draw.ts
++++ b/arduino/src/ui/draw.ts
+@@ -61,13 +61,13 @@ export const BODY_BOX: Record<ComponentType, { x: number; y: number; w: number;
+   passivebuzzer: { x: -24, y: -56, w: 62, h: 58 },
+   dht11: { x: -10, y: -64, w: 44, h: 78 },
+   ttp223: { x: -10, y: -40, w: 44, h: 54 },
+-  lcd16x2: { x: -22, y: -104, w: 216, h: 118 },
++  lcd16x2: { x: -40, y: -6, w: 382, h: 180 },
+   keypad4x4: { x: -10, y: -112, w: 104, h: 126 },
+   waterlevel: { x: -10, y: -102, w: 44, h: 118 },
+   rainsensor: { x: -14, y: -102, w: 66, h: 118 },
+   irsensor: { x: -16, y: -76, w: 56, h: 92 },
+   hallsensor: { x: -12, y: -62, w: 48, h: 78 },
+-  hmc5883l: { x: -12, y: -54, w: 60, h: 70 },
++  hmc5883l: { x: -12, y: -54, w: 72, h: 70 },
+   ...MODULE_BOXES,
+   ...(NEW3_BOXES as Record<"a4988" | "stepper" | "laser" | "flame" | "voicerec" | "tfmini" | "ov7670" | "esp32" | "esp32cam", { x: number; y: number; w: number; h: number }>),
+   ...(NEW_BOXES as Record<"irarray" | "irreceiver" | "mpu6050" | "encmotor" | "esp8266" | "dht22" | "bme280" | "pn532" | "tcs3200" | "ds18b20" | "solarpanel", { x: number; y: number; w: number; h: number }>),
+@@ -77,7 +77,7 @@ export const BODY_BOX: Record<ComponentType, { x: number; y: number; w: number;
+ export const KEYPAD_GEOM = { x0: -1, y0: -104, cw: 22, ch: 22, w: 20, h: 18 };
+ 
+ /** LCD cam penceresi ve karakter hücreleri (yerel koordinat) — canvas.ts canlı güncelleme için de kullanır. */
+-export const LCD_GEOM = { cols: 16, rows: 2, x0: -2, y0: [-85, -59] as const, cw: 11, ch: 22 };
++export const LCD_GEOM = { cols: 16, rows: 2, x0: 17, y0: [60, 88] as const, cw: 16.8, ch: 26 };
+ export const LCD_COLORS = { off: "#566350", dim: "#8a9b72", on: "#c6ea4f", ink: "#1b2a0b", cell: "#1b2a0b" };
+ 
+ /** Potansiyometre milinin dönme merkezi (yerel koordinat; canlı önizleme de kullanır). */
+@@ -355,19 +355,24 @@ ${label(0, 9, "VCC", "#ff8a80")}${label(12, 9, "OUT")}${label(24, 9, "GND")}`;
+ }
+ 
+ function lcd16x2(): string {
++  // Gerçek 1602 modülü ölçeğinde (1 mm ≈ 4,72 px; PITCH = 2,54 mm): kart 80×36 mm, 16 pinlik başlık sol kenardan 8 mm içeride,
++  // 1. pin (VSS) bileşen orijininde; çerçeve 71,2×24,2 mm, görüş alanı 64,5×16 mm; köşelerde M3 montaj delikleri (75×31 mm).
+   const g = LCD_GEOM;
+   const cells = [0, 1].map((r) => Array.from({ length: g.cols }, (_, i) => {
+     const x = g.x0 + i * g.cw;
+-    return `<rect x="${x + 0.9}" y="${g.y0[r] + 1.5}" width="${g.cw - 1.8}" height="${g.ch - 3}" fill="${LCD_COLORS.cell}" fill-opacity=".07" data-dyn="cell-${r}-${i}"/><text x="${x + g.cw / 2}" y="${g.y0[r] + g.ch - 5}" font-size="16" font-family="ui-monospace,Menlo,Consolas,monospace" font-weight="700" text-anchor="middle" fill="${LCD_COLORS.ink}" data-dyn="ch-${r}-${i}"> </text>`;
++    return `<rect x="${x + 0.9}" y="${g.y0[r] + 1.5}" width="${g.cw - 1.8}" height="${g.ch - 3}" fill="${LCD_COLORS.cell}" fill-opacity=".07" data-dyn="cell-${r}-${i}"/><text x="${x + g.cw / 2}" y="${g.y0[r] + g.ch - 5}" font-size="19" font-family="ui-monospace,Menlo,Consolas,monospace" font-weight="700" text-anchor="middle" fill="${LCD_COLORS.ink}" data-dyn="ch-${r}-${i}"> </text>`;
+   }).join("")).join("");
+-  const pads = Array.from({ length: 12 }, (_, i) => `${leg(i * 12, 0, i * 12, -8)}${circle(i * 12, -12.5, 2.4, 'fill="#d4af37" stroke="#8d7320" stroke-width=".6"')}`).join("");
+-  return `${pads}
+-<rect x="-20" y="-102" width="212" height="94" rx="3" fill="#23479e" stroke="#142c66"/>
+-${[[-15, -97], [187, -97], [-15, -13], [187, -13]].map(([x, y]) => circle(x, y, 2.4, 'fill="#0e1f4a" stroke="#c9d3ee" stroke-width=".8"')).join("")}
+-<rect x="-13" y="-96" width="198" height="72" rx="2" fill="#16181b" stroke="#000"/>
+-<rect x="-7" y="-91" width="186" height="62" rx="1" fill="${LCD_COLORS.off}" stroke="#2c3324" data-dyn="glass"/>
++  const names = ["VSS", "VDD", "V0", "RS", "RW", "E", "D0", "D1", "D2", "D3", "D4", "D5", "D6", "D7", "A", "K"];
++  // Başlık kartın ÜST kenarında (gerçek modüldeki gibi); kart aşağı doğru uzanır, pinlere dişi-erkek kablo takılır
++  const header = `<rect x="-6" y="8" width="${15 * 12 + 12}" height="12" rx="1" fill="#1b1b1b"/>` +
++    names.map((n, i) => `${leg(i * 12, 0, i * 12, 10)}${circle(i * 12, 14, 2.6, 'fill="#d4af37" stroke="#8d7320" stroke-width=".6"')}<text x="${i * 12}" y="27" font-size="4.2" text-anchor="middle" fill="#e8ecf7">${n}</text><text x="${i * 12}" y="32.5" font-size="3.6" text-anchor="middle" fill="#9fb0d8">${i + 1}</text>`).join("");
++  return `<rect x="-37.8" y="2" width="378" height="170" rx="3" fill="#1f6b3a" stroke="#0f3d20"/>
++${[[-26, 14], [328, 14], [-26, 160], [328, 160]].map(([x, y]) => circle(x, y, 6, 'fill="#0b0d10" stroke="#c9b26a" stroke-width="1.6"')).join("")}
++<rect x="-16.8" y="38" width="336" height="114" rx="3" fill="#16181b" stroke="#000"/>
++<rect x="-1.2" y="57" width="305" height="76" rx="1.5" fill="${LCD_COLORS.off}" stroke="#2c3324" data-dyn="glass"/>
+ ${cells}
+-<text x="-14" y="-17.5" font-size="5" fill="#cfd8f2" data-dyn="status">HD44780 · 16×2</text>`;
++${header}
++<text x="200" y="166" font-size="6" fill="#cfe8d6" data-dyn="status">HD44780 · 1602 · 16 pin</text>`;
+ }
+ 
+ function keypad4x4(): string {
+@@ -407,7 +412,7 @@ function rainsensor(c: ComponentInstance): string {
+ <rect x="30" y="-35" width="14" height="12" rx="1" fill="#2c6fd1" stroke="#1b4a99"/><circle cx="37" cy="-29" r="3.4" fill="#e6e8eb" stroke="#8a8f96"/><line x1="35.4" y1="-30.6" x2="38.6" y2="-27.4" stroke="#555" stroke-width=".8"/>
+ <circle cx="12" cy="-30" r="2" fill="#2a4a2a" data-dyn="pw"/><circle cx="20" cy="-30" r="2" fill="#4a2a2a" data-dyn="do"/><text x="12" y="-24" font-size="3" text-anchor="middle" fill="#cfe">PWR</text><text x="20" y="-24" font-size="3" text-anchor="middle" fill="#cfe">DO</text>
+ <text x="2" y="-13" font-size="4.4" fill="#d6ffd9">YAĞMUR</text>
+-${label(0, 9, "VCC", "#ff8a80", 4)}${label(12, 9, "GND", "#bbb", 4)}${label(24, 9, "AO", "#bbb", 4)}${label(36, 9, "DO", "#bbb", 4)}`;
++${label(0, 9, "VCC", "#ff8a80", 4)}${label(12, 9, "GND", "#bbb", 4)}${label(24, 9, "DO", "#bbb", 4)}${label(36, 9, "AO", "#bbb", 4)}`;
+ }
+ 
+ function irsensor(c: ComponentInstance): string {
+@@ -438,14 +443,14 @@ ${label(0, 9, "VCC", "#ff8a80", 4.4)}${label(12, 9, "GND", "#bbb", 4.4)}${label(
+ function hmc5883l(c: ComponentInstance): string {
+   const h = Math.round(c.props.heading ?? 0);
+   const ticks = [0, 90, 180, 270].map((a) => `<line x1="18" y1="-44" x2="18" y2="-41" stroke="#e8def8" stroke-width="1" transform="rotate(${a} 18 -30)"/>`).join("");
+-  return `${[0, 1, 2, 3].map((i) => leg(i * 12, 0, i * 12, -8)).join("")}
+-<rect x="-10" y="-52" width="58" height="44" rx="2" fill="#5b3b9e" stroke="#3a2470"/>
++  return `${[0, 1, 2, 3, 4].map((i) => leg(i * 12, 0, i * 12, -8)).join("")}
++<rect x="-10" y="-52" width="68" height="44" rx="2" fill="#5b3b9e" stroke="#3a2470"/>
+ <circle cx="18" cy="-30" r="14" fill="#2c1f55" stroke="#c9b8f2"/>${ticks}<text x="18" y="-35.5" font-size="4.4" text-anchor="middle" fill="#fff" font-weight="700">K</text>
+ <g transform="rotate(${h} 18 -30)" data-dyn="needle"><path d="M18 -41 L21 -30 L15 -30 Z" fill="#ff5252"/><path d="M18 -19 L21 -30 L15 -30 Z" fill="#dfe3ea"/></g><circle cx="18" cy="-30" r="1.4" fill="#222"/>
+ <rect x="-6" y="-48" width="10" height="10" fill="#17191c"/><text x="-1" y="-41" font-size="2.6" text-anchor="middle" fill="#9aa">5883</text>
+ <circle cx="-6" cy="-12" r="2" fill="#2a4a2a" data-dyn="pw"/>
+ <text x="44" y="-10.8" font-size="5" text-anchor="end" fill="#e8def8" font-weight="700" data-dyn="hd">${h}°</text><text x="-1" y="-10.8" font-size="3.6" fill="#d6c8ff">GY-271</text>
+-${label(0, 9, "VCC", "#ff8a80", 4.2)}${label(12, 9, "GND", "#bbb", 4.2)}${label(24, 9, "SCL", "#bbb", 4.2)}${label(36, 9, "SDA", "#bbb", 4.2)}`;
++${label(0, 9, "VCC", "#ff8a80", 4.2)}${label(12, 9, "GND", "#bbb", 4.2)}${label(24, 9, "SCL", "#bbb", 4.2)}${label(36, 9, "SDA", "#bbb", 4.2)}${label(48, 9, "DRDY", "#bbb", 3.6)}`;
+ }
+ 
+ export function drawBody(c: ComponentInstance): string {
+diff --git a/arduino/src/ui/drawModules.ts b/arduino/src/ui/drawModules.ts
+index fdd3674..db5b50a 100644
+--- a/arduino/src/ui/drawModules.ts
++++ b/arduino/src/ui/drawModules.ts
+@@ -17,13 +17,13 @@ const chip = (x: number, y: number, w: number, h: number, t = "") => `<rect x="$
+ const pot = (x: number, y: number) => `<rect x="${x}" y="${y}" width="12" height="11" rx="1" fill="#2c6fd1" stroke="#1b4a99"/>${circle(x + 6, y + 5.5, 3.4, 'fill="#e6e8eb" stroke="#8a8f96"')}<line x1="${x + 4.5}" y1="${y + 4}" x2="${x + 7.5}" y2="${y + 7}" stroke="#555" stroke-width=".8"/>`;
+ 
+ function hc05(): string {
+-  return `${legs(4)}
+-<rect x="-10" y="-60" width="56" height="52" rx="2" fill="#1d5fa8" stroke="#103a66"/>
++  return `${legs(6)}
++<rect x="-10" y="-60" width="80" height="52" rx="2" fill="#1d5fa8" stroke="#103a66"/>
+ <rect x="-4" y="-56" width="44" height="26" rx="1" fill="#b9bec5" stroke="#6b7078"/><text x="18" y="-45" font-size="6" font-weight="700" text-anchor="middle" fill="#2a2d33">HC-05</text><text x="18" y="-37" font-size="3.6" text-anchor="middle" fill="#2a2d33">Bluetooth SPP</text>
+ <path d="M30 -52 l5 5 l-5 5 M30 -52 l-3 3 M30 -42 l-3 -3" fill="none" stroke="#1d5fa8" stroke-width="1"/>
+ ${pw(-4, -22)}<circle cx="2" cy="-22" r="1.6" fill="#ff5252" opacity=".4"/>
+ ${status(18, -17, "#e8f0ff", 3.8, "hazır")}
+-${pinLabels(["VCC", "GND", "TXD", "RXD"])}`;
++${pinLabels(["EN", "VCC", "GND", "TXD", "RXD", "STATE"], 1, 3.4)}`;
+ }
+ 
+ function l298n(): string {
+@@ -58,14 +58,14 @@ ${pinLabels(["GND", "+5V", "VRx", "VRy", "SW"], 1)}`;
+ 
+ function rc522(c: ComponentInstance): string {
+   const present = c.props.cardPresent ?? false, uid = (c.props.cardUid ?? "").replace(/(..)(?=.)/g, "$1:");
+-  return `${legs(7)}
++  return `${legs(8)}
+ ${present ? `<rect x="2" y="-86" width="64" height="34" rx="4" fill="#f3f1ea" stroke="#9c978a" data-dyn="card"/><rect x="8" y="-80" width="12" height="9" rx="1" fill="#d4af37"/><text x="34" y="-60" font-size="5" text-anchor="middle" fill="#2a2a2a" font-weight="700" data-dyn="uid">${uid}</text>` : ""}
+-<rect x="-10" y="-66" width="92" height="58" rx="2" fill="#1d5fa8" stroke="#103a66"/>
++<rect x="-10" y="-66" width="104" height="58" rx="2" fill="#1d5fa8" stroke="#103a66"/>
+ <rect x="-4" y="-62" width="64" height="40" rx="2" fill="none" stroke="#e5c15d" stroke-width="2.4"/><rect x="2" y="-56" width="52" height="28" rx="1" fill="none" stroke="#e5c15d" stroke-width="1.6"/>
+ ${chip(62, -60, 14, 14, "RC522")}${pw(-4, -14)}
+ <text x="34" y="-40" font-size="7" font-weight="700" text-anchor="middle" fill="#fbe9a8">RFID</text>
+ ${status(40, -13.5, "#e8f0ff", 3.8, "")}
+-${pinLabels(["3.3V", "RST", "GND", "MISO", "MOSI", "SCK", "SDA"], 0, 3.4)}`;
++${pinLabels(["3.3V", "RST", "GND", "IRQ", "MISO", "MOSI", "SCK", "SDA"], 0, 3.4)}`;
+ }
+ 
+ function sdcard(c: ComponentInstance): string {
+@@ -85,7 +85,7 @@ function ds3231(): string {
+ ${circle(18, -42, 14, 'fill="#c9ccd1" stroke="#7d838b"')}${circle(18, -42, 9, 'fill="none" stroke="#9aa0a8"')}<text x="18" y="-41" font-size="3.6" text-anchor="middle" fill="#555">CR2032</text>
+ ${chip(-6, -22, 14, 8, "DS3231")}${pw(40, -56)}
+ ${status(24, -12.5, "#e8f0ff", 4.4, "00:00:00")}
+-${pinLabels(["VCC", "GND", "SCL", "SDA"])}`;
++${pinLabels(["GND", "VCC", "SDA", "SCL"], 1)}`;
+ }
+ 
+ function neo6m(): string {
+@@ -95,17 +95,20 @@ function neo6m(): string {
+ <path d="M19 -52 l-6 14 h12 z" fill="none" stroke="#9c978a" stroke-width=".8"/><text x="19" y="-31.5" font-size="3.6" text-anchor="middle" fill="#6b655a">GPS</text>
+ ${chip(42, -62, 12, 12, "NEO-6M")}${pw(-5, -60)}
+ ${status(24, -13.5, "#c9e6ff", 3.6, "")}
+-${pinLabels(["VCC", "GND", "TX", "RX"])}`;
++${pinLabels(["VCC", "RX", "TX", "GND"])}`;
+ }
+ 
+ function nrf24(): string {
+-  return `${legs(7)}
+-<rect x="-10" y="-68" width="92" height="60" rx="2" fill="#1e1e22" stroke="#000"/>
+-<rect x="40" y="-66" width="40" height="10" rx="1" fill="#b9bec5" stroke="#6b7078"/><path d="M44 -61 h6 v-4 h6 v8 h6 v-8 h6 v8 h6 v-8 h6" fill="none" stroke="#6b7078" stroke-width="1"/>
+-${chip(8, -52, 18, 18, "nRF24")}<text x="18" y="-42" font-size="3.4" text-anchor="middle" fill="#cfd6e4">L01+</text>
+-${pw(-4, -60)}
+-${status(36, -13.5, "#e8f0ff", 3.8, "")}
+-${pinLabels(["GND", "3.3V", "CE", "CSN", "SCK", "MOSI", "MISO"], 1, 3.4)}`;
++  // Gerçek modül: 2×4 erkek başlık (1 GND kare pad). Breadboard'a takılırsa iki sıra kısa devre olur; dişi-erkek kabloyla bağlanır.
++  const top = ["3.3V", "CSN", "MOSI", "IRQ"], bot = ["GND", "CE", "SCK", "MISO"];
++  const hdr = [0, 1, 2, 3].map((i) => `<line x1="${i * PITCH}" y1="0" x2="${i * PITCH}" y2="6" stroke="#aeb3ba" stroke-width="1.8"/><line x1="${i * PITCH}" y1="${-PITCH}" x2="${i * PITCH}" y2="${-PITCH + 6}" stroke="#aeb3ba" stroke-width="1.8"/>`).join("");
++  return `<rect x="-8" y="-20" width="${3 * PITCH + 16}" height="28" rx="1" fill="#17191c"/>${hdr}
++<rect x="-10" y="-84" width="92" height="66" rx="2" fill="#1e1e22" stroke="#000"/>
++<rect x="40" y="-82" width="40" height="10" rx="1" fill="#b9bec5" stroke="#6b7078"/><path d="M44 -77 h6 v-4 h6 v8 h6 v-8 h6 v8 h6 v-8 h6" fill="none" stroke="#6b7078" stroke-width="1"/>
++${chip(50, -60, 18, 18, "nRF24")}<text x="59" y="-36" font-size="3.4" text-anchor="middle" fill="#cfd6e4">L01+</text>
++${pw(-4, -76)}
++${status(60, -24, "#e8f0ff", 3.8, "")}
++${top.map((n, i) => label(i * PITCH, -PITCH - 4, n, i === 0 ? "#ff8a80" : "#bbb", 3.2)).join("")}${bot.map((n, i) => label(i * PITCH, 11, n, "#bbb", 3.2)).join("")}`;
+ }
+ 
+ function relay4(c: ComponentInstance): string {
+@@ -123,7 +126,7 @@ ${[1, 2, 3, 4].flatMap((k) => ["COM", "NO", "NC"].map((n, j) => label(((k - 1) *
+ ${blocks}
+ ${pw(-4, -12)}
+ <text x="100" y="-12" font-size="4.2" text-anchor="middle" fill="#e8f0ff" font-weight="700" data-dyn="status">${low ? "aktif LOW" : "aktif HIGH"}</text>
+-${pinLabels(["VCC", "GND", "IN1", "IN2", "IN3", "IN4"], 0)}`;
++${pinLabels(["GND", "IN1", "IN2", "IN3", "IN4", "VCC"], 5)}`;
+ }
+ 
+ function as608(c: ComponentInstance): string {
+@@ -136,7 +139,7 @@ ${circle(20, -62, 19, `fill="${on ? "#7fe0ff" : "#2b6e86"}" stroke="${on ? "#c8f
+ <text x="20" y="-38" font-size="4.6" text-anchor="middle" fill="#9aa0a8" font-weight="700">AS608</text>
+ ${pw(-4, -26)}
+ ${status(20, -16, "#e8f0ff", 3.8, "")}
+-${pinLabels(["VCC", "GND", "TX", "RX"])}`;
++${pinLabels(["VCC", "TX", "RX", "GND"])}`;
+ }
+ 
+ function hx711(c: ComponentInstance): string {
+@@ -148,7 +151,7 @@ ${chip(4, -48, 24, 10, "HX711")}${pw(-4, -52)}
+ <path d="M46 -34 h30 q8 0 8 ${(bend).toFixed(1)}" fill="none" stroke="#c9ccd1" stroke-width="9" stroke-linecap="round"/>
+ <rect x="44" y="-46" width="10" height="24" rx="1" fill="#8a8f96" stroke="#555"/>
+ <text x="70" y="-14" font-size="3.8" text-anchor="middle" fill="#cfd6e4">yük hücresi</text>
+-${pinLabels(["VCC", "GND", "DT", "SCK"])}`;
++${pinLabels(["GND", "DT", "SCK", "VCC"], 3)}`;
+ }
+ 
+ function gasSensor(c: ComponentInstance, name: string, board: string): string {
+@@ -160,7 +163,7 @@ ${chip(-8, -30, 14, 8, "LM393")}${pot(30, -34)}${circle(-6, -57, 2, 'fill="#4a2a
+ <path d="M-4 -72 a18 18 0 0 1 36 0" fill="none" stroke="#9aa0a8" stroke-width="1"/>${Array.from({ length: 5 }, (_, i) => `<line x1="${-2 + i * 7}" y1="-86" x2="${-2 + i * 7}" y2="-66" stroke="#6b7078" stroke-width=".8"/>`).join("")}
+ <text x="14" y="-92" font-size="4.4" text-anchor="middle" fill="#cfd6e4" font-weight="700">${name}</text>
+ <text x="17" y="-14" font-size="4.4" text-anchor="middle" fill="#fff" font-weight="700" data-dyn="status">${ppm} ppm</text>
+-${pinLabels(["VCC", "GND", "AO", "DO"])}`;
++${pinLabels(["VCC", "GND", "DO", "AO"])}`;
+ }
+ 
+ function sw420(c: ComponentInstance): string {
+@@ -219,14 +222,14 @@ export function drawModule(c: ComponentInstance & { type: ModuleType }): string
+ 
+ export type ModuleType = "hc05" | "l298n" | "joystick" | "rc522" | "sdcard" | "ds3231" | "neo6m" | "nrf24" | "relay4" | "as608" | "hx711" | "mq135" | "mq2" | "sw420" | "acs712" | "soundsensor";
+ export const MODULE_BOXES: Record<ModuleType, { x: number; y: number; w: number; h: number }> = {
+-  hc05: { x: -12, y: -62, w: 60, h: 76 },
++  hc05: { x: -12, y: -62, w: 84, h: 76 },
+   l298n: { x: -14, y: -84, w: 174, h: 96 },
+   joystick: { x: -12, y: -64, w: 72, h: 76 },
+-  rc522: { x: -12, y: -88, w: 96, h: 100 },
++  rc522: { x: -12, y: -88, w: 108, h: 100 },
+   sdcard: { x: -12, y: -64, w: 84, h: 76 },
+   ds3231: { x: -12, y: -66, w: 64, h: 78 },
+   neo6m: { x: -12, y: -70, w: 72, h: 82 },
+-  nrf24: { x: -12, y: -70, w: 96, h: 82 },
++  nrf24: { x: -12, y: -86, w: 96, h: 100 },
+   relay4: { x: -14, y: -92, w: 156, h: 104 },
+   as608: { x: -14, y: -100, w: 68, h: 112 },
+   hx711: { x: -12, y: -60, w: 98, h: 72 },
+diff --git a/arduino/src/ui/drawModules2.ts b/arduino/src/ui/drawModules2.ts
+index 289f895..6aaa42d 100644
+--- a/arduino/src/ui/drawModules2.ts
++++ b/arduino/src/ui/drawModules2.ts
+@@ -50,14 +50,14 @@ ${pinLabels(["OUT", "GND", "VCC"], 2)}`;
+ 
+ function mpu6050(c: ComponentInstance): string {
+   const roll = c.props.roll ?? 0, pitch = c.props.pitch ?? 0;
+-  return `${legs(5)}
+-<rect x="-10" y="-68" width="68" height="60" rx="2" fill="#1d4fa0" stroke="#0f2c5e"/>
++  return `${legs(8)}
++<rect x="-10" y="-68" width="104" height="60" rx="2" fill="#1d4fa0" stroke="#0f2c5e"/>
+ ${chip(14, -50, 22, 22, "MPU-6050")}
+ <g transform="translate(25 -39) rotate(${roll})"><line x1="-16" y1="0" x2="16" y2="0" stroke="#ffd23f" stroke-width="1" opacity=".7"/><polygon points="16,0 12,-2.4 12,2.4" fill="#ffd23f" opacity=".7"/></g>
+ ${circle(-3, -62, 2, 'fill="#2a4a2a" data-dyn="pw"')}
+ <text x="25" y="-15" font-size="4" text-anchor="middle" fill="#fff" font-weight="700" data-dyn="status">${roll}° / ${pitch}°</text>
+ <text x="-4" y="-33" font-size="3.4" fill="#cfd6e4">GY-521</text>
+-${pinLabels(["VCC", "GND", "SCL", "SDA", "AD0"], 0, 3.6)}`;
++${pinLabels(["VCC", "GND", "SCL", "SDA", "XDA", "XCL", "AD0", "INT"], 0, 3.4)}`;
+ }
+ 
+ function encmotor(): string {
+@@ -73,13 +73,16 @@ ${pinLabels(["M1", "M2", "GND", "VCC", "A", "B"], 3, 3.6)}`;
+ }
+ 
+ function esp8266(c: ComponentInstance): string {
+-  return `${legs(5)}
+-<rect x="-10" y="-36" width="70" height="28" rx="2" fill="#1c1f26" stroke="#000"/>
+-<rect x="2" y="-34" width="34" height="14" rx="1" fill="#b9bec5" stroke="#6b7078"/><text x="19" y="-24" font-size="5" font-weight="700" text-anchor="middle" fill="#2a2d33">ESP-01</text>
+-<path d="M40 -33 q6 3 12 0 M40 -29 q6 3 12 0 M40 -25 q6 3 12 0" fill="none" stroke="#e5c15d" stroke-width="1.2"/>
+-${pw(-4, -31)}
+-<text x="26" y="-13" font-size="3.8" text-anchor="middle" fill="#e8f0ff" font-weight="700" data-dyn="status">${c.props.wifiUp === false ? "Wi-Fi kapalı" : "AT bekliyor"}</text>
+-${pinLabels(["VCC", "GND", "TX", "RX", "CH_PD"], 0, 3.4)}`;
++  // Gerçek ESP-01: 2×4 erkek başlık; breadboard'a takılamaz (iki sıra kısa devre olur), dişi-erkek kabloyla bağlanır.
++  const top = ["GND", "IO2", "IO0", "RX"], bot = ["TX", "EN", "RST", "3V3"];
++  const hdr = [0, 1, 2, 3].map((i) => `<line x1="${i * PITCH}" y1="0" x2="${i * PITCH}" y2="6" stroke="#aeb3ba" stroke-width="1.8"/><line x1="${i * PITCH}" y1="${-PITCH}" x2="${i * PITCH}" y2="${-PITCH + 6}" stroke="#aeb3ba" stroke-width="1.8"/>`).join("");
++  return `<rect x="-8" y="-20" width="${3 * PITCH + 16}" height="28" rx="1" fill="#17191c"/>${hdr}
++<rect x="-10" y="-66" width="70" height="48" rx="2" fill="#1c1f26" stroke="#000"/>
++<rect x="-4" y="-62" width="34" height="18" rx="1" fill="#b9bec5" stroke="#6b7078"/><text x="13" y="-50" font-size="5" font-weight="700" text-anchor="middle" fill="#2a2d33">ESP-01</text>
++<path d="M36 -62 h18 M36 -62 v10 h6 v-6 h6 v6 h6" fill="none" stroke="#e5c15d" stroke-width="1.2"/>
++${pw(50, -24)}
++<text x="22" y="-36" font-size="3.8" text-anchor="middle" fill="#e8f0ff" font-weight="700" data-dyn="status">${c.props.wifiUp === false ? "Wi-Fi kapalı" : "AT bekliyor"}</text>
++${top.map((n, i) => label(i * PITCH, -PITCH - 4, n, "#bbb", 3.2)).join("")}${bot.map((n, i) => label(i * PITCH, 11, n, i === 3 ? "#ff8a80" : "#bbb", 3.2)).join("")}`;
+ }
+ 
+ function dht22(c: ComponentInstance): string {
+@@ -113,7 +116,7 @@ ${present ? `<rect x="2" y="-96" width="62" height="34" rx="4" fill="#f3f1ea" st
+ ${chip(54, -56, 14, 14, "PN532")}${pw(-4, -15)}
+ <text x="25" y="-37" font-size="6" font-weight="700" text-anchor="middle" fill="#fbe9a8">NFC</text>
+ ${status(36, -13.5, "#e8f0ff", 3.8, c.props.cardPresent ? "kart var" : "kart yok")}
+-${pinLabels(["VCC", "GND", "SDA", "SCL", "IRQ", "RST"], 0, 3.4)}`;
++${pinLabels(["GND", "VCC", "SDA", "SCL", "IRQ", "RST"], 1, 3.4)}`;
+ }
+ 
+ function tcs3200(c: ComponentInstance): string {
+@@ -171,9 +174,9 @@ export function drawNew(c: ComponentInstance): string {
+ export const NEW_BOXES: Partial<Record<ComponentType, { x: number; y: number; w: number; h: number }>> = {
+   irarray: { x: -12, y: -62, w: 98, h: 76 },
+   irreceiver: { x: -10, y: -54, w: 76, h: 68 },
+-  mpu6050: { x: -12, y: -70, w: 72, h: 84 },
++  mpu6050: { x: -12, y: -70, w: 108, h: 84 },
+   encmotor: { x: -16, y: -68, w: 98, h: 82 },
+-  esp8266: { x: -12, y: -38, w: 74, h: 54 },
++  esp8266: { x: -12, y: -68, w: 74, h: 84 },
+   dht22: { x: -12, y: -66, w: 48, h: 78 },
+   bme280: { x: -12, y: -62, w: 62, h: 76 },
+   pn532: { x: -12, y: -98, w: 88, h: 110 },
+diff --git a/arduino/src/ui/drawModules3.ts b/arduino/src/ui/drawModules3.ts
+index eb04589..cf4017b 100644
+--- a/arduino/src/ui/drawModules3.ts
++++ b/arduino/src/ui/drawModules3.ts
+@@ -66,7 +66,7 @@ function flame(c: ComponentInstance): string {
+ ${circle(34, -22, 4.5, 'fill="#2e6bd8" stroke="#10306e"')}
+ ${pw(-5, -57)}${circle(41, -15, 2, 'fill="#4a2a2a" data-dyn="do"')}
+ <text x="18" y="-13" font-size="3.6" text-anchor="middle" fill="#fff" font-weight="700" data-dyn="status">alev %${f}</text>
+-${pinLabels(["VCC", "GND", "AO", "DO"], 0, 3.8)}`;
++${pinLabels(["VCC", "GND", "DO", "AO"], 0, 3.8)}`;
+ }
+ 
+ function voicerec(c: ComponentInstance): string {
+diff --git a/arduino/src/ui/main.ts b/arduino/src/ui/main.ts
+index 7c55b75..6a457c8 100644
+--- a/arduino/src/ui/main.ts
++++ b/arduino/src/ui/main.ts
+@@ -216,7 +216,7 @@ async function boot() {
+   };
+   const artwork = new CircuitCanvas(canvasHost, state, canvasHooks);
+   let canvas: CircuitCanvas | CircuitScene = artwork;
+-  try {
++  if (!new URLSearchParams(location.search).has("flat")) try {
+     const { CircuitScene } = await import("./circuit3d");
+     canvas = new CircuitScene(canvasHost, state, canvasHooks, artwork);
+     artwork.useAsArtwork();

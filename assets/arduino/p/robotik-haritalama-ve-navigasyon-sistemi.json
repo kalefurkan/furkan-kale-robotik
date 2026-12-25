@@ -8,7 +8,7 @@
   "1 × L298N motor sürücü",
   "1 × ayarlanabilir güç kaynağı (8 V'a ayarlı; gerçekte 2 × 18650 ya da 6 × AA pil)",
   "Robot şasisi, 2 tekerlek, bilyalı (sarhoş) tekerlek ve pil kutusu (devre dışı mekanik parça: devre görüntüsünde yoktur); 65 mm çaplı tekerlekler",
-  "Jumper kablolar (32 adet)"
+  "Jumper kablolar (36 adet)"
  ],
  "wiring": [
   [
@@ -84,7 +84,7 @@
   "Güç kaynağı (breadboard dışında, takılı değil): + ucunu e4'e (12V), − ucunu e5'e (GND) kablola; d5 → eksi rayı (GND ortak). e6 → artı rayı (mantık beslemesi Arduino 5V'undan; kartın 5V jumper'ını çıkar).",
   "Kontrol kabloları: D5 → e7 (ENA), D7 → e8 (IN1), D8 → e9 (IN2), D9 → e10 (IN3), D10 → e11 (IN4), D6 → e12 (ENB).",
   "Enkoderli motorlar (breadboard dışında, takılı değil): sol motor için e13 → M1, e14 → M2 (OUT1, OUT2); sağ motor için e15 → M1, e16 → M2 (OUT3, OUT4). Motorların VCC uçlarını artı rayına, GND uçlarını eksi rayına bağla. Enkoder sinyalleri: sol A → D2, sol B → D4; sağ A → D3, sağ B → D11 (A çıkışları kesme pini D2 ve D3'e gitmeli).",
-  "MPU6050'yi a20 (VCC), a21 (GND), a22 (SCL), a23 (SDA) deliklerine tak, AD0'ı boş bırak. e20 → artı rayı, e21 → eksi rayı, A5 → e22, A4 → e23.",
+  "MPU6050 (GY-521) breadboard dışında durur (takılı değil; a26–a27 LiDAR'a ayrılmış). Gerçek kartın 8 pini soldan sağa VCC, GND, SCL, SDA, XDA, XCL, AD0, INT'tir; yalnızca ilk dördünü dişi-erkek kabloyla a20 (VCC), a21 (GND), a22 (SCL), a23 (SDA) deliklerine bağla, diğerleri boş kalır. e20 → artı rayı, e21 → eksi rayı, A5 → e22, A4 → e23.",
   "TFmini LiDAR'ı a26 (VCC), a27 (GND), a28 (TX), a29 (RX) deliklerine tak. e26 → artı rayı, e27 → eksi rayı, D12 → e28 (LiDAR TX), D13 → e29 (LiDAR RX). TFmini-S 5 V ile beslenir ve gerçek modül 115200 baud ile gelir; Uno'nun SoftwareSerial'i bu hızda güvenilmez, bu yüzden modülü bir kez 9600 baud'a ayarlamak gerekir (üreticinin komutuyla); simülatörde LiDAR 9600 baud'a ayarlıdır.",
   "Gerçek robotta LiDAR'ı önde, yatay düzlemde, engel yüksekliğinde sabitle; MPU6050'yi şasiye sağlam monte et.",
   "Kodu yükle (simülatörde çalıştır): robot 1 saniye sonra ilerler. LiDAR mesafesini 35 cm'ye çekince robot durur ve engeli haritaya yazar; jiroskop Z hızını 90 °/s yaparak sola dönüşü gerçekleştir, sonra mesafeyi tekrar uzağa çek."

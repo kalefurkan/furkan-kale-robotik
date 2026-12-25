@@ -37,7 +37,7 @@
   "Devreyi enerjisiz kur: USB kablosu takılı olmasın.",
   "Arduino 5V pinini alttaki artı (+) rayına, GND2 pinini alttaki eksi (−) rayına kablola.",
   "LED'i c4 (anot, uzun bacak) ve c5 (katot) deliklerine tak. 220 Ω direnci d5 ile d9 arasına tak. D8 pinini e4'e, e9'u eksi rayına kablola.",
-  "HC-05'i a14 (VCC), a15 (GND), a16 (TXD), a17 (RXD) deliklerine tak. e14 → artı rayı, e15 → eksi rayı.",
+  "HC-05'i a13 (EN, boş), a14 (VCC), a15 (GND), a16 (TXD), a17 (RXD), a18 (STATE, boş) deliklerine tak. e14 → artı rayı, e15 → eksi rayı.",
   "HC-05'in TXD ucu Arduino'nun D10 (RX) pinine gider: e16 → D10.",
   "HC-05'in RXD ucu 3,3 V mantıklıdır, Arduino TX'i ise 5 V verir. Bu yüzden gerilim bölücü kur: 1 kΩ direnci d17 ile d21 arasına, 2 kΩ direnci dikey olarak e17 ile h17 arasına tak. D11 pinini e21'e, j17'yi eksi rayına kablola. Bölücü çıkışı (RXD) 5 V × 2 / 3 ≈ 3,3 V olur.",
   "Kodu yükle (simülatörde çalıştır): HC-05 modülünü seç, kutuya 1 yaz ve \"Telefondan gönder\"e bas: LED yanar. 0 gönderince söner."

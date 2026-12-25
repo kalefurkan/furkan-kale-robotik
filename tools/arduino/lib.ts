@@ -9,6 +9,14 @@ export const RED = "#ff4d4d", BLK = "#3d3d3d", BLU = "#4da3ff", YEL = "#ffd23f",
 export interface PlugSpec { id: string; type: string; pin: string; props?: Record<string, any>; rotation?: 0 | 90 | 180 | 270 }
 
 /** Referans biçimi: "uno.D13", "bb.a10", "led1.A" */
+/** Gerçek pin sırasına geçilen modüllerin ESKİ (simülatörün önceki) pin sırası. */
+const OLD_ORDER: Record<string, string[]> = {
+  rc522: ["3V3", "RST", "GND", "MISO", "MOSI", "SCK", "SDA"], ds3231: ["VCC", "GND", "SCL", "SDA"], neo6m: ["VCC", "GND", "TX", "RX"],
+  hc05: ["VCC", "GND", "TXD", "RXD"], hmc5883l: ["VCC", "GND", "SCL", "SDA"], mpu6050: ["VCC", "GND", "SCL", "SDA", "AD0"],
+  hx711: ["VCC", "GND", "DT", "SCK"], mq2: ["VCC", "GND", "AO", "DO"], mq135: ["VCC", "GND", "AO", "DO"], rainsensor: ["VCC", "GND", "AO", "DO"],
+  flame: ["VCC", "GND", "AO", "DO"], pn532: ["VCC", "GND", "SDA", "SCL", "IRQ", "RST"], as608: ["VCC", "GND", "TX", "RX"],
+};
+
 export class Builder {
   comps: any[] = [];
   wires: any[] = [];
@@ -26,8 +34,39 @@ export class Builder {
   free(id: string, type: string, x: number, y: number, props: any = {}, rotation = 0) {
     this.comps.push(this.raw(id, type, x, y, props, rotation));
   }
+  /** 2×4 başlıklı modül (nRF24L01, ESP-01) breadboard'a takılamaz: kartı deliklerin üstünde serbest bırakır ve eski
+   *  tek sıra yerleşimdeki her pini kendi deliğine (a satırı) dişi-erkek kabloyla bağlar. */
+  offboard(hole: string, c: PlugSpec, oldOrder: string[], dy = -78, color = WHT) {
+    const hm = /^([a-j])(\d+)$/.exec(hole)!; const h0 = +hm[2];
+    const h = pinWorld(this.bbc, hole)!;
+    const d = pinDef(c.type as any, c.pin)!;
+    this.comps.push({ id: c.id, type: c.type, x: h[0] - d.dx, y: h[1] + dy - d.dy, rotation: 0, props: { ...(CATALOG as any)[c.type].defaultProps, ...c.props } });
+    oldOrder.forEach((pin, k) => this.wire(`${c.id}.${pin}`, `bb.${hm[1]}${h0 + k - oldOrder.indexOf(c.pin)}`, color));
+  }
   /** Bileşenin `pin` ucunu breadboard deliğine (örn. "c10") oturtur. */
+  /** Gerçek modül pin sırasına geçişte eski proje delik numaralarını yeni pin yerlerine taşır (sütun eşlemesi). */
+  remaps: { id: string; type: string; half: string; map: Record<number, number> }[] = [];
+  private remapHole(ref: string) {
+    const m = /^bb\.([a-j])(\d+)$/.exec(ref);
+    if (!m) return ref;
+    const half = m[1] <= "e" ? "top" : "bot";
+    let col = +m[2];
+    for (const r of this.remaps) if (r.half === half && r.map[col] !== undefined) { col = r.map[col]; break; }
+    return `bb.${m[1]}${col}`;
+  }
   plug(hole: string, c: PlugSpec) {
+    const old = OLD_ORDER[c.type];
+    if (old) {
+      if (c.rotation) throw new Error(`döndürülmüş ${c.type} eşlenemez`);
+      const hm = /^([a-j])(\d+)$/.exec(hole)!; const h0 = +hm[2];
+      const ni = (id: string) => pinDef(c.type as any, id)!.dx / 12;
+      const map: Record<number, number> = {};
+      for (const id of old) { const oc = h0 + old.indexOf(id) - old.indexOf(c.pin), nc = h0 + ni(id) - ni(c.pin); if (oc !== nc) map[oc] = nc; }
+      const r = { id: c.id, type: c.type, half: hm[1] <= "e" ? "top" : "bot", map };
+      this.remaps.push(r);
+      // önceden çekilmiş kabloları da taşı
+      for (const w of this.wires) for (const end of [w.from, w.to]) if (end.componentId === "bb") { const n = this.remapOne(r, end.pinId); end.pinId = n; }
+    }
     const h = pinWorld(this.bbc, hole);
     if (!h) throw new Error(`delik yok: ${hole}`);
     const rotation = c.rotation ?? 0;
@@ -36,7 +75,13 @@ export class Builder {
     const [rx, ry] = rotatePoint(d.dx, d.dy, rotation);
     this.comps.push({ id: c.id, type: c.type, x: h[0] - rx, y: h[1] - ry, rotation, props: { ...(CATALOG as any)[c.type].defaultProps, ...c.props } });
   }
+  private remapOne(r: { half: string; map: Record<number, number> }, pinId: string) {
+    const m = /^([a-j])(\d+)$/.exec(pinId);
+    if (!m || (m[1] <= "e" ? "top" : "bot") !== r.half || r.map[+m[2]] === undefined) return pinId;
+    return `${m[1]}${r.map[+m[2]]}`;
+  }
   wire(a: string, b: string, color = YEL) {
+    a = this.remapHole(a); b = this.remapHole(b);
     const r = (s: string) => { const i = s.indexOf("."); return { componentId: s.slice(0, i), pinId: s.slice(i + 1) }; };
     this.wires.push({ id: `w${++this.wn}`, from: r(a), to: r(b), color });
   }
@@ -87,23 +132,26 @@ export interface Project {
  * 5V -> B+1, GND2 -> B-1 rayları; VSS/V0/RW/K -> GND, VDD/direnç ucu -> 5V; RS/E/D4..D7 Arduino'ya.
  * Uno'nun 5V ve GND2 pinleri bu blokla kullanılmış olur (14 kablo).
  */
-export function lcdBlock(b: Builder, pins: { rs: string; e: string; d: [string, string, string, string] } = { rs: "D12", e: "D11", d: ["D5", "D4", "D3", "D2"] }, id = "lcd1") {
-  b.plug("a2", { id, type: "lcd16x2", pin: "VSS" });
-  b.plug("d12", { id: "rlcd", type: "resistor", pin: "A", props: { ohms: 220 } });
+export function lcdBlock(b: Builder, pins: { rs: string; e: string; d: [string, string, string, string] } = { rs: "D12", e: "D11", d: ["D5", "D4", "D3", "D2"] }, id = "lcd1", at: [number, number] = [72, 300]) {
+  // Gerçek 1602 LCD (80×36 mm) breadboard'a sığmaz: kart Uno'nun altında serbest durur, 16 pinlik başlığına dişi-erkek kablo takılır.
+  // Pin sırası: 1 VSS, 2 VDD, 3 V0, 4 RS, 5 RW, 6 E, 7-10 D0-D3 (4 bit modda boş), 11-14 D4-D7, 15 A, 16 K
+  b.free(id, "lcd16x2", at[0], at[1]);
+  b.plug("h8", { id: "rlcd", type: "resistor", pin: "A", props: { ohms: 220 } }); // arka ışık direnci h8 -> h12
   b.wire("uno.5V", "bb.B+1", RED);
   b.wire("uno.GND2", "bb.B-1", BLK);
-  b.wire("bb.e2", "bb.B-2", BLK);    // VSS -> GND
-  b.wire("bb.e3", "bb.B+3", RED);    // VDD -> 5V
-  b.wire("bb.e4", "bb.B-4", BLK);    // V0 -> GND
-  b.wire("bb.e6", "bb.B-6", BLK);    // RW -> GND
-  b.wire("bb.e13", "bb.B-13", BLK);  // K -> GND
-  b.wire("bb.e16", "bb.B+16", RED);  // direnç ucu -> 5V
-  b.wire(`uno.${pins.rs}`, "bb.e5", YEL);
-  b.wire(`uno.${pins.e}`, "bb.e7", GRN);
-  b.wire(`uno.${pins.d[0]}`, "bb.e8", BLU);
-  b.wire(`uno.${pins.d[1]}`, "bb.e9", ORG);
-  b.wire(`uno.${pins.d[2]}`, "bb.e10", WHT);
-  b.wire(`uno.${pins.d[3]}`, "bb.e11", YEL);
+  b.wire(`${id}.VSS`, "bb.B-2", BLK);  // 1 VSS -> GND
+  b.wire(`${id}.VDD`, "bb.B+3", RED);  // 2 VDD -> 5V
+  b.wire(`${id}.V0`, "bb.B-4", BLK);   // 3 V0 -> GND (tam kontrast)
+  b.wire(`${id}.RW`, "bb.B-6", BLK);   // 5 RW -> GND
+  b.wire(`${id}.K`, "bb.B-13", BLK);   // 16 K -> GND
+  b.wire(`${id}.A`, "bb.j8", RED);     // 15 A -> direnç
+  b.wire("bb.j12", "bb.B+14", RED);    // direnç -> 5V
+  b.wire(`uno.${pins.rs}`, `${id}.RS`, YEL);
+  b.wire(`uno.${pins.e}`, `${id}.E`, GRN);
+  b.wire(`uno.${pins.d[0]}`, `${id}.D4`, BLU);
+  b.wire(`uno.${pins.d[1]}`, `${id}.D5`, ORG);
+  b.wire(`uno.${pins.d[2]}`, `${id}.D6`, WHT);
+  b.wire(`uno.${pins.d[3]}`, `${id}.D7`, YEL);
 }
 
 /** Tuş takımına zamanlı tuş basışları: her tuş `hold` ms basılı kalır, aralarında `gap` ms olur. */

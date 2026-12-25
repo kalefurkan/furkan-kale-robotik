@@ -54,7 +54,7 @@
   "Devreyi enerjisiz kur: USB kablosu takılı olmasın. ESP32-CAM'e en az 500 mA verebilen bir 5 V kaynak gerekir; Uno burada yalnızca bu 5 V kaynağını temsil eder.",
   "Arduino 5V pinini alttaki artı (+) rayına, GND2 pinini alttaki eksi (−) rayına kablola.",
   "ESP32-CAM breadboard dışındadır ve takılı değildir: 5V ucu → alttaki artı rayı, GND ucu → eksi rayı, 3V3 ucu → üstteki artı rayı (3,3 V).",
-  "RC522'yi a4 (3V3), a5 (RST), a6 (GND), a7 (MISO), a8 (MOSI), a9 (SCK), a10 (SDA) deliklerine tak. e4 → üstteki artı rayı (3,3 V), e6 → eksi rayı. ESP32-CAM IO2 → e5 (RST), IO12 → e7 (MISO), IO13 → e8 (MOSI), IO14 → e9 (SCK), IO15 → e10 (SDA).",
+  "RC522'yi a4 (3.3V), a5 (RST), a6 (GND), a7 (IRQ, boş), a8 (MISO), a9 (MOSI), a10 (SCK), a11 (SDA) deliklerine tak. e4 → üstteki artı rayı (3,3 V), e6 → eksi rayı. ESP32-CAM IO2 → e5 (RST), IO12 → e8 (MISO), IO13 → e9 (MOSI), IO14 → e10 (SCK), IO15 → e11 (SDA).",
   "PIR'ı a16 (VCC), a17 (OUT), a18 (GND) deliklerine tak. e16 → alttaki artı rayı (5 V), e18 → eksi rayı. Çıkış bölücüsü: 10 kΩ direnci d13 ile d17 arasına (d17, OUT ile aynı sütun), 20 kΩ direnci dikey olarak e13 ile h13 arasına tak, j13 → eksi rayı; bölücünün orta noktası (a13) → ESP32-CAM IO16.",
   "Kod yükleme: IO2, IO12, IO15 ve IO16 açılış/yükleme pinleridir; yüklerken RC522 ve PIR kablolarını çıkar, FTDI adaptörüyle IO0 → GND yaparak yükle, sonra IO0'ı ayır ve kabloları geri tak.",
   "Gerçek sistemde kamerayı ve PIR'ı korunacak alana, RFID okuyucuyu kapı yanına yerleştir. Gizlilik: yalnızca kendi mülkünü izle, çekilen fotoğrafları güvenli bir sunucuda sakla ve başkalarının mahremiyetini ihlal etme.",

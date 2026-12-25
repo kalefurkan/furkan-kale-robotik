@@ -1,5 +1,5 @@
 import { Builder, Project, lcdBlock, RED, BLK, GRN, BLU } from "../lib";
-// 50 - GPS Konum Takip Sistemi: LCD bloğu (a2..a13) + NEO-6M a21(VCC) a22(GND) a23(TX -> D8) a24(RX <- D9)
+// 50 - GPS Konum Takip Sistemi: LCD bloğu (Uno altında serbest, 16 pin) + NEO-6M a21(VCC) a22(GND) a23(TX -> D8) a24(RX <- D9)
 const p: Project = {
   id: "gps-konum-takip-sistemi",
   sketch: "gps_takip",

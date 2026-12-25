@@ -1,82 +1,85 @@
 {
- "sketch": "enerji_olcer",
- "d": "ACS712 akım sensörünün çıkış gerilimi okunur, akım (A), güç (W) ve harcanan enerji (Wh) hesaplanıp LCD'de gösterilir. Hall etkili akım sensörünün çalışmasını, sıfır akım kalibrasyonunu, ortalama almayı ve güç ile enerji formüllerini öğrenirsin. Simülatörde akım modülün kaydırıcısından verilir. Yalnızca düşük gerilimli devrelerde kullanılır.",
- "parts": [
-  "Arduino Uno ve USB kablosu",
-  "Breadboard",
-  "1 × ACS712 akım sensörü modülü (5 A)",
-  "1 × 16x2 LCD ekran (HD44780)",
-  "1 × 220 Ω direnç (LCD arka ışığı)",
-  "Jumper kablolar (17 adet)"
- ],
- "wiring": [
-  [
-   "5V",
-   "Alttaki artı (+) rayı: LCD VDD ve arka ışık direncinin ucu"
+  "sketch": "enerji_olcer",
+  "d": "ACS712 akım sensörünün çıkış gerilimi okunur, akım (A), güç (W) ve harcanan enerji (Wh) hesaplanıp LCD'de gösterilir. Hall etkili akım sensörünün çalışmasını, sıfır akım kalibrasyonunu, ortalama almayı ve güç ile enerji formüllerini öğrenirsin. Simülatörde akım modülün kaydırıcısından verilir. Yalnızca düşük gerilimli devrelerde kullanılır.",
+  "parts": [
+    "Arduino Uno ve USB kablosu",
+    "Breadboard",
+    "1 × ACS712 akım sensörü modülü (5 A)",
+    "1 × 16x2 LCD ekran (HD44780, 16 pinli başlık; 12 pinine dişi-erkek kablo takılır)",
+    "1 × 220 Ω direnç (LCD arka ışığı)",
+    "Jumper kablolar (18 adet)"
   ],
-  [
-   "GND (GND2)",
-   "Alttaki eksi (−) rayı: LCD VSS, V0, RW ve K"
+  "wiring": [
+    [
+      "5V",
+      "Alttaki artı (+) rayı: LCD VDD ve arka ışık direncinin ucu"
+    ],
+    [
+      "GND (GND2)",
+      "Alttaki eksi (−) rayı: LCD VSS, V0, RW ve K"
+    ],
+    [
+      "D12",
+      "LCD RS"
+    ],
+    [
+      "D11",
+      "LCD E"
+    ],
+    [
+      "D5",
+      "LCD D4"
+    ],
+    [
+      "D4",
+      "LCD D5"
+    ],
+    [
+      "D3",
+      "LCD D6"
+    ],
+    [
+      "D2",
+      "LCD D7"
+    ],
+    [
+      "A0",
+      "ACS712 OUT (analog çıkış)"
+    ]
   ],
-  [
-   "D12",
-   "LCD RS"
+  "steps": [
+    "Devreyi enerjisiz kur: USB kablosu takılı olmasın ve ölçülecek yük bağlı olmasın (başlangıçta sıfır akım kalibrasyonu yapılır).",
+    "LCD breadboard dışında durur (takılı değil): kartı Uno'nun altına koy. Gerçek 16x2 LCD kartı 80×36 mm'dir ve yarım breadboard'u neredeyse tamamen kaplar. 16 pinlik başlık kartın üst kenarının solundadır; pinler soldan sağa 1–16: VSS, VDD, V0, RS, RW, E, D0, D1, D2, D3, D4, D5, D6, D7, A, K. Kullanılan pinlere dişi-erkek jumper kablo tak; D0–D3 (7–10. pinler) 4 bit modda boş kalır.",
+    "Arduino 5V pinini alttaki artı (+) rayına, GND2 pinini alttaki eksi (−) rayına kablola.",
+    "LCD güç kabloları: VSS (1) → eksi rayı, VDD (2) → artı rayı, V0 (3) → eksi rayı, RW (5) → eksi rayı, K (16) → eksi rayı. V0'ı GND'ye bağlamak en yüksek kontrastı verir; gerçek ekranda yazı yerine dolu kareler görürsen V0'ı 10 kΩ potun orta ucuna bağlayıp ayarla. Arka ışık için 220 Ω direnci h8 ile h12 deliklerine tak: A (15) → j8, j12 → artı rayı.",
+    "LCD veri kabloları: D12 → RS (4), D11 → E (6), D5 → D4 (11), D4 → D5 (12), D3 → D6 (13), D2 → D7 (14).",
+    "ACS712'yi a21 (VCC), a22 (OUT), a23 (GND) deliklerine tak. e21 → artı rayı, e23 → eksi rayı, A0 → e22 (OUT).",
+    "Gerçek devrede ölçülecek yük, modülün IP+ ve IP− vidalı uçlarına seri bağlanır; bu uçlar simülatörde modellenmez, akım modülün kaydırıcısından verilir. Yalnızca 5 V gibi düşük gerilimli devreleri ölç.",
+    "Kodu yükle (simülatörde çalıştır): yük bağlı değilken (0 A) kalibrasyon yapılır. ACS712'yi seçip akım kaydırıcısını 1,5 A'e getir: LCD'de yaklaşık \"Akim: 1.48 A\", \"7.4W\" ve artan bir enerji (Wh) değeri görünür."
   ],
-  [
-   "D11",
-   "LCD E"
+  "notes": [
+    [
+      "Nasıl çalışıyor?",
+      "ACS712'de akım yolu üzerinden geçen akımın oluşturduğu manyetik alanı ölçen bir Hall sensörü vardır. 5 A'lik modelde çıkış gerilimi akım yokken 2,5 V'tur ve her amper için 185 mV değişir (DUYARLILIK = 0,185). Kod önce yük yokken çıkışı ölçüp ofsetV'ye kaydeder (kalibrasyon). Sonra akim = (v − ofsetV) / 0,185 ile amperi, guc = |akim| × GERILIM ile watt'ı hesaplar. Enerji, gücün zamanla toplamıdır: toplamWh += guc × (geçen süre) / 3 600 000. Gürültüyü azaltmak için her ölçüm 20 okumanın ortalamasıdır ve ±0,05 A'den küçük değerler sıfır sayılır. GERILIM sabit 5 V kabul edildi; gerçek devrede yük geriliminin de ölçülmesi gerekir."
+    ],
+    [
+      "Simülatörde gözlenen",
+      "Açılışta Seri Monitör'e \"Sifir akim cikisi (V): 2.500\" yazıldı. Akım kaydırıcısı 0,5 A iken \"Akim=0.48 A, Guc=2.4 W\", 1,5 A iken \"1.48 A, 7.4 W\", 3 A iken \"2.98 A, 14.9 W\" ve −1 A iken \"-1.00 A, 5.0 W\" okundu (10 bitlik ADC adımı yaklaşık 0,026 A olduğu için sonuçlar 0,02 A kadar sapar). Enerji sayacı 18 saniyede yaklaşık 0,031 Wh'e ulaştı; LCD'de örneğin \"Akim: 1.48 A\" ve \"7.4W E:0.008Wh\" göründü. Gerçek kartta denenmedi."
+    ],
+    [
+      "Simülatör sınırı",
+      "Simülatörde ACS712'nin IP+/IP− akım yolu modellenmez: devredeki gerçek akım okunmaz, akım kaydırıcıdan verilir; ofset kayması, gürültü ve bant genişliği de yoktur. Gerçek ACS712 gürültülüdür, ofseti 2,5 V'tan sapabilir ve küçük akımlarda (0,1 A altı) güvenilmezdir. UYARI: Bu proje yalnızca düşük gerilimli (örneğin 5 V) devreleri ölçmek içindir; ŞEBEKE GERİLİMİNE (220 V) BAĞLAMAK ÖLÜMCÜL OLABİLİR, öğretmen/yetişkin gözetimi ve uygun yalıtım olmadan denenmez. Gerçek derleme servisi yalnızca Arduino.h, Servo.h, Wire.h, SPI.h, EEPROM.h ve SoftwareSerial.h başlıklarını kabul eder; bu sketch'teki LiquidCrystal.h onların dışındadır, sitedeki gerçek derleme bu sketch'te hata verir. Gerçek kart için Arduino IDE'ye ilgili kütüphaneyi kurmak gerekir."
+    ],
+    [
+      "Sık yapılan hatalar",
+      "Sıfır akım kalibrasyonunu yük bağlıyken yapmak (ofset yanlış olur); sensörü 3,3 V ile beslemek (5 V ister); IP+/IP−'yi yüke paralel bağlamak (sensör bozulur, akım yoluna seri girmeli); 5 A'lik modeli 5 A üstünde kullanmak; gerilimi sabit sanıp güç hesabını yanlış yapmak."
+    ],
+    [
+      "Dene",
+      "Enerji sayacını bir düğmeyle sıfırla ya da enerjiye elektrik birim fiyatı (örneğin kWh başına TL) çarparak maliyeti LCD'de göster."
+    ]
   ],
-  [
-   "D5",
-   "LCD D4"
-  ],
-  [
-   "D4",
-   "LCD D5"
-  ],
-  [
-   "D3",
-   "LCD D6"
-  ],
-  [
-   "D2",
-   "LCD D7"
-  ],
-  [
-   "A0",
-   "ACS712 OUT (analog çıkış)"
+  "free": [
+    "lcd1"
   ]
- ],
- "steps": [
-  "Devreyi enerjisiz kur: USB kablosu takılı olmasın ve ölçülecek yük bağlı olmasın (başlangıçta sıfır akım kalibrasyonu yapılır).",
-  "LCD'yi breadboard'un en üst sırasına (a satırı) tak: 12 pini sırayla 2–13. sütunlara gelsin (VSS, VDD, V0, RS, RW, E, D4, D5, D6, D7, A, K). Gerçek 16x2 LCD'nin 16 pini vardır; D0–D3 pinleri 4 bit modda boş kalır, simülatördeki ekran yalnızca kullanılan 12 pini gösterir.",
-  "Arduino 5V pinini alttaki artı (+) rayına, GND2 pinini alttaki eksi (−) rayına kablola.",
-  "LCD güç kabloları: e2 → eksi rayı (VSS), e3 → artı rayı (VDD), e4 → eksi rayı (V0), e6 → eksi rayı (RW), e13 → eksi rayı (K). Arka ışık için 220 Ω direnci d12 ile d16 arasına tak (A bacağı üzerinden) ve e16 → artı rayı.",
-  "LCD veri kabloları: D12 → e5 (RS), D11 → e7 (E), D5 → e8 (D4), D4 → e9 (D5), D3 → e10 (D6), D2 → e11 (D7).",
-  "ACS712'yi a21 (VCC), a22 (OUT), a23 (GND) deliklerine tak. e21 → artı rayı, e23 → eksi rayı, A0 → e22 (OUT).",
-  "Gerçek devrede ölçülecek yük, modülün IP+ ve IP− vidalı uçlarına seri bağlanır; bu uçlar simülatörde modellenmez, akım modülün kaydırıcısından verilir. Yalnızca 5 V gibi düşük gerilimli devreleri ölç.",
-  "Kodu yükle (simülatörde çalıştır): yük bağlı değilken (0 A) kalibrasyon yapılır. ACS712'yi seçip akım kaydırıcısını 1,5 A'e getir: LCD'de yaklaşık \"Akim: 1.48 A\", \"7.4W\" ve artan bir enerji (Wh) değeri görünür."
- ],
- "notes": [
-  [
-   "Nasıl çalışıyor?",
-   "ACS712'de akım yolu üzerinden geçen akımın oluşturduğu manyetik alanı ölçen bir Hall sensörü vardır. 5 A'lik modelde çıkış gerilimi akım yokken 2,5 V'tur ve her amper için 185 mV değişir (DUYARLILIK = 0,185). Kod önce yük yokken çıkışı ölçüp ofsetV'ye kaydeder (kalibrasyon). Sonra akim = (v − ofsetV) / 0,185 ile amperi, guc = |akim| × GERILIM ile watt'ı hesaplar. Enerji, gücün zamanla toplamıdır: toplamWh += guc × (geçen süre) / 3 600 000. Gürültüyü azaltmak için her ölçüm 20 okumanın ortalamasıdır ve ±0,05 A'den küçük değerler sıfır sayılır. GERILIM sabit 5 V kabul edildi; gerçek devrede yük geriliminin de ölçülmesi gerekir."
-  ],
-  [
-   "Simülatörde gözlenen",
-   "Açılışta Seri Monitör'e \"Sifir akim cikisi (V): 2.500\" yazıldı. Akım kaydırıcısı 0,5 A iken \"Akim=0.48 A, Guc=2.4 W\", 1,5 A iken \"1.48 A, 7.4 W\", 3 A iken \"2.98 A, 14.9 W\" ve −1 A iken \"-1.00 A, 5.0 W\" okundu (10 bitlik ADC adımı yaklaşık 0,026 A olduğu için sonuçlar 0,02 A kadar sapar). Enerji sayacı 18 saniyede yaklaşık 0,031 Wh'e ulaştı; LCD'de örneğin \"Akim: 1.48 A\" ve \"7.4W E:0.008Wh\" göründü. Gerçek kartta denenmedi."
-  ],
-  [
-   "Simülatör sınırı",
-   "Simülatörde ACS712'nin IP+/IP− akım yolu modellenmez: devredeki gerçek akım okunmaz, akım kaydırıcıdan verilir; ofset kayması, gürültü ve bant genişliği de yoktur. Gerçek ACS712 gürültülüdür, ofseti 2,5 V'tan sapabilir ve küçük akımlarda (0,1 A altı) güvenilmezdir. UYARI: Bu proje yalnızca düşük gerilimli (örneğin 5 V) devreleri ölçmek içindir; ŞEBEKE GERİLİMİNE (220 V) BAĞLAMAK ÖLÜMCÜL OLABİLİR, öğretmen/yetişkin gözetimi ve uygun yalıtım olmadan denenmez. Gerçek derleme servisi yalnızca Arduino.h, Servo.h, Wire.h, SPI.h, EEPROM.h ve SoftwareSerial.h başlıklarını kabul eder; bu sketch'teki LiquidCrystal.h onların dışındadır, sitedeki gerçek derleme bu sketch'te hata verir. Gerçek kart için Arduino IDE'ye ilgili kütüphaneyi kurmak gerekir."
-  ],
-  [
-   "Sık yapılan hatalar",
-   "Sıfır akım kalibrasyonunu yük bağlıyken yapmak (ofset yanlış olur); sensörü 3,3 V ile beslemek (5 V ister); IP+/IP−'yi yüke paralel bağlamak (sensör bozulur, akım yoluna seri girmeli); 5 A'lik modeli 5 A üstünde kullanmak; gerilimi sabit sanıp güç hesabını yanlış yapmak."
-  ],
-  [
-   "Dene",
-   "Enerji sayacını bir düğmeyle sıfırla ya da enerjiye elektrik birim fiyatı (örneğin kWh başına TL) çarparak maliyeti LCD'de göster."
-  ]
- ]
 }

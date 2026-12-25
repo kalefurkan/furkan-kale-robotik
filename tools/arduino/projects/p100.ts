@@ -12,7 +12,7 @@ const p: Project = {
     b.wire("esp1.GND", "bb.B-1", BLK);
     b.wire("esp1.VIN", "bb.B+1", RED);
     b.wire("esp1.3V3", "bb.T+1", ORG);
-    b.plug("a4", { id: "mpu1", type: "mpu6050", pin: "VCC", props: { roll: 0 } });
+    b.offboard("a4", { id: "mpu1", type: "mpu6050", pin: "VCC", props: { roll: 0 } }, ["VCC", "GND", "SCL", "SDA"]);
     b.wire("bb.e4", "bb.T+4", ORG);
     b.wire("bb.e5", "bb.B-5", BLK);
     b.wire("esp1.IO22", "bb.e6", BLU);

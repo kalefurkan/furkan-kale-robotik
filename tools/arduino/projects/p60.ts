@@ -1,5 +1,5 @@
 import { Builder, Project, lcdBlock, RED, BLK, BLU } from "../lib";
-// 60 - Enerji Tüketim Ölçer: LCD bloğu (a2..a13) + ACS712 a21(VCC) a22(OUT -> A0) a23(GND)
+// 60 - Enerji Tüketim Ölçer: LCD bloğu (Uno altında serbest, 16 pin) + ACS712 a21(VCC) a22(OUT -> A0) a23(GND)
 const p: Project = {
   id: "enerji-tuketim-olcer",
   sketch: "enerji_olcer",

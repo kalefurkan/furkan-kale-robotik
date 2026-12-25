@@ -1,5 +1,5 @@
 import { Builder, Project, lcdBlock, typeKeys, RED, BLK, BLU, GRN, YEL, ORG, WHT } from "../lib";
-// 26 - Şifreli Kapı Kilidi: LCD bloğu (a2..a13) + keypad a19..a26 (R1..R4 -> D10 D9 D8 D7, C1..C4 -> A0..A3) + servo d28 (SIG) d29 (VCC) d30 (GND)
+// 26 - Şifreli Kapı Kilidi: LCD bloğu (Uno altında serbest, 16 pin) + keypad a19..a26 (R1..R4 -> D10 D9 D8 D7, C1..C4 -> A0..A3) + servo d28 (SIG) d29 (VCC) d30 (GND)
 const p: Project = {
   id: "sifreli-kapi-kilidi",
   sketch: "kapi_kilidi",

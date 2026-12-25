@@ -33,8 +33,8 @@
  "steps": [
   "Devreyi enerjisiz kur: USB kablosu takılı olmasın.",
   "Arduino 5V pinini alttaki artı (+) rayına, GND2 pinini alttaki eksi (−) rayına kablola.",
-  "AS608'i a4 (VCC), a5 (GND), a6 (TX), a7 (RX) deliklerine tak. e4 → artı rayı, e5 → eksi rayı.",
-  "AS608'in TX ucu Arduino'nun RX'ine, RX ucu TX'ine gider (çapraz): D2 → e6, D3 → e7. D0/D1 USB için ayrıldığından SoftwareSerial sensorSerial(2, 3) ile ikinci bir seri hat kuruldu.",
+  "AS608'i a4 (VCC), a5 (TX), a6 (RX), a7 (GND) deliklerine tak. e4 → artı rayı, e7 → eksi rayı.",
+  "AS608'in TX ucu Arduino'nun RX'ine, RX ucu TX'ine gider (çapraz): D2 → e5, D3 → e6. D0/D1 USB için ayrıldığından SoftwareSerial sensorSerial(2, 3) ile ikinci bir seri hat kuruldu.",
   "Servoyu d12 (SIG), d13 (VCC), d14 (GND) deliklerine tak. Sinyal: b12 → D9. Güç: b13 → artı rayı, b14 → eksi rayı.",
   "Kodu yükle (simülatörde çalıştır): AS608'i seç; \"parmak sensörde\" seçeneğini aç ve kimliği 1 ya da 2 yap (kayıtlı): servo kapıyı 90°'ye açar. Kimliği 9 yaparsan parmak tanımlı olmaz."
  ],

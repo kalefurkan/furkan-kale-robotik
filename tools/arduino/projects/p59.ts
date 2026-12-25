@@ -1,5 +1,5 @@
 import { Builder, Project, lcdBlock, RED, BLK, YEL, GRN } from "../lib";
-// 59 - Deprem Algılama ve Uyarı: LCD bloğu (a2..a13) + SW-420 a21(VCC) a22(GND) a23(DO -> D6) + aktif buzzer c27(+) c28(-) (D8)
+// 59 - Deprem Algılama ve Uyarı: LCD bloğu (Uno altında serbest, 16 pin) + SW-420 a21(VCC) a22(GND) a23(DO -> D6) + aktif buzzer c27(+) c28(-) (D8)
 const p: Project = {
   id: "deprem-algilama-ve-uyari",
   sketch: "deprem",

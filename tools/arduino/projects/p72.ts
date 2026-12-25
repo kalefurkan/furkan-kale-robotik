@@ -6,7 +6,7 @@ const p: Project = {
   build(b: Builder) {
     b.wire("uno.5V", "bb.B+1", RED);
     b.wire("uno.GND2", "bb.B-1", BLK);
-    b.plug("a2", { id: "esp1", type: "esp8266", pin: "VCC", props: { wifiUp: true, wifiSsid: "MakersHub" } });
+    b.offboard("a2", { id: "esp1", type: "esp8266", pin: "VCC", props: { wifiUp: true, wifiSsid: "MakersHub" } }, ["VCC", "GND", "TX", "RX", "CH_PD"]);
     b.free("psu1", "psu", 330, 330, { volts: 3.3 });
     b.wire("bb.e2", "psu1.P", ORG);
     b.wire("psu1.N", "bb.B-2", BLK);

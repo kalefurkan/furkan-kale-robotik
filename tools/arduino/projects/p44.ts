@@ -1,5 +1,5 @@
 import { Builder, Project, lcdBlock, RED, BLK, BLU, YEL, GRN } from "../lib";
-// 44 - Kablosuz Sıcaklık İstasyonu: LCD bloğu (a2..a13) + HC-05 a21(VCC) a22(GND) a23(TXD -> D10) a24(RXD) + bölücü (1 kΩ d24->d20 [180°], 2 kΩ dikey e24->h24; D9 -> e20) + DHT11 c27(VCC) c28(DATA -> D8) c29(GND)
+// 44 - Kablosuz Sıcaklık İstasyonu: LCD bloğu (Uno altında serbest, 16 pin) + HC-05 a21(VCC) a22(GND) a23(TXD -> D10) a24(RXD) + bölücü (1 kΩ d24->d20 [180°], 2 kΩ dikey e24->h24; D9 -> e20) + DHT11 c27(VCC) c28(DATA -> D8) c29(GND)
 const p: Project = {
   id: "kablosuz-sicaklik-istasyonu",
   sketch: "kablosuz_istasyon",

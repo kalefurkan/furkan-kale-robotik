@@ -1,5 +1,5 @@
 import { Builder, Project, lcdBlock, RED, BLK, BLU, GRN } from "../lib";
-// 48 - Gerçek Zamanlı Saat: LCD bloğu (a2..a13) + DS3231 a21(VCC) a22(GND) a23(SCL -> A5) a24(SDA -> A4)
+// 48 - Gerçek Zamanlı Saat: LCD bloğu (Uno altında serbest, 16 pin) + DS3231 a21(VCC) a22(GND) a23(SCL -> A5) a24(SDA -> A4)
 const p: Project = {
   id: "gercek-zamanli-saat",
   sketch: "saat_ds3231",

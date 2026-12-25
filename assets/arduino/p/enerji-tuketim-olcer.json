@@ -3,9 +3,9 @@
   "Arduino Uno ve USB kablosu",
   "Breadboard",
   "1 × ACS712 akım sensörü modülü (5 A)",
-  "1 × 16x2 LCD ekran (HD44780)",
+  "1 × 16x2 LCD ekran (HD44780, 16 pinli başlık; 12 pinine dişi-erkek kablo takılır)",
   "1 × 220 Ω direnç (LCD arka ışığı)",
-  "Jumper kablolar (17 adet)"
+  "Jumper kablolar (18 adet)"
  ],
  "wiring": [
   [
@@ -48,10 +48,10 @@
  "img": "assets/devre/enerji-tuketim-olcer.png",
  "steps": [
   "Devreyi enerjisiz kur: USB kablosu takılı olmasın ve ölçülecek yük bağlı olmasın (başlangıçta sıfır akım kalibrasyonu yapılır).",
-  "LCD'yi breadboard'un en üst sırasına (a satırı) tak: 12 pini sırayla 2–13. sütunlara gelsin (VSS, VDD, V0, RS, RW, E, D4, D5, D6, D7, A, K). Gerçek 16x2 LCD'nin 16 pini vardır; D0–D3 pinleri 4 bit modda boş kalır, simülatördeki ekran yalnızca kullanılan 12 pini gösterir.",
+  "LCD breadboard dışında durur (takılı değil): kartı Uno'nun altına koy. Gerçek 16x2 LCD kartı 80×36 mm'dir ve yarım breadboard'u neredeyse tamamen kaplar. 16 pinlik başlık kartın üst kenarının solundadır; pinler soldan sağa 1–16: VSS, VDD, V0, RS, RW, E, D0, D1, D2, D3, D4, D5, D6, D7, A, K. Kullanılan pinlere dişi-erkek jumper kablo tak; D0–D3 (7–10. pinler) 4 bit modda boş kalır.",
   "Arduino 5V pinini alttaki artı (+) rayına, GND2 pinini alttaki eksi (−) rayına kablola.",
-  "LCD güç kabloları: e2 → eksi rayı (VSS), e3 → artı rayı (VDD), e4 → eksi rayı (V0), e6 → eksi rayı (RW), e13 → eksi rayı (K). Arka ışık için 220 Ω direnci d12 ile d16 arasına tak (A bacağı üzerinden) ve e16 → artı rayı.",
-  "LCD veri kabloları: D12 → e5 (RS), D11 → e7 (E), D5 → e8 (D4), D4 → e9 (D5), D3 → e10 (D6), D2 → e11 (D7).",
+  "LCD güç kabloları: VSS (1) → eksi rayı, VDD (2) → artı rayı, V0 (3) → eksi rayı, RW (5) → eksi rayı, K (16) → eksi rayı. V0'ı GND'ye bağlamak en yüksek kontrastı verir; gerçek ekranda yazı yerine dolu kareler görürsen V0'ı 10 kΩ potun orta ucuna bağlayıp ayarla. Arka ışık için 220 Ω direnci h8 ile h12 deliklerine tak: A (15) → j8, j12 → artı rayı.",
+  "LCD veri kabloları: D12 → RS (4), D11 → E (6), D5 → D4 (11), D4 → D5 (12), D3 → D6 (13), D2 → D7 (14).",
   "ACS712'yi a21 (VCC), a22 (OUT), a23 (GND) deliklerine tak. e21 → artı rayı, e23 → eksi rayı, A0 → e22 (OUT).",
   "Gerçek devrede ölçülecek yük, modülün IP+ ve IP− vidalı uçlarına seri bağlanır; bu uçlar simülatörde modellenmez, akım modülün kaydırıcısından verilir. Yalnızca 5 V gibi düşük gerilimli devreleri ölç.",
   "Kodu yükle (simülatörde çalıştır): yük bağlı değilken (0 A) kalibrasyon yapılır. ACS712'yi seçip akım kaydırıcısını 1,5 A'e getir: LCD'de yaklaşık \"Akim: 1.48 A\", \"7.4W\" ve artan bir enerji (Wh) değeri görünür."

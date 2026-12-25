@@ -4,9 +4,9 @@
  "parts": [
   "Arduino Uno ve USB kablosu",
   "Breadboard",
-  "2 × NRF24L01 radyo modülü (3,3 V)",
+  "2 × NRF24L01 radyo modülü (3,3 V) (2×4 başlık; dişi-erkek kabloyla bağlanır)",
   "1 × DHT11 sıcaklık ve nem sensörü (3 pinli modül)",
-  "Jumper kablolar (19 adet)"
+  "Jumper kablolar (33 adet)"
  ],
  "wiring": [
   [
@@ -57,7 +57,7 @@
  "steps": [
   "Devreyi enerjisiz kur: USB kablosu takılı olmasın.",
   "Arduino 5V pinini alttaki artı (+) rayına, GND2 pinini alttaki eksi (−) rayına kablola.",
-  "Birinci NRF24L01'i (sensör düğümü) a2 (GND), a3 (3.3V), a4 (CE), a5 (CSN), a6 (SCK), a7 (MOSI), a8 (MISO) deliklerine tak. İkincisini (merkez) a12–a18 deliklerine aynı sırayla tak.",
+  "NRF24L01'in 2×4 pinli başlığı breadboard'a takılamaz (iki sıra kısa devre olur); modül breadboard dışında durur (takılı değil). Başlık dizilişi (anten yukarıda, pinler altta): alt sıra GND, CE, SCK, MISO; üst sıra 3.3V, CSN, MOSI, IRQ (IRQ boş kalır). Birinci modülün (sensör düğümü) pinlerini dişi-erkek kabloyla a2 (GND), a3 (3.3V), a4 (CE), a5 (CSN), a6 (SCK), a7 (MOSI), a8 (MISO) deliklerine bağla; ikincisini (merkez) aynı sırayla a12–a18 deliklerine bağla.",
   "DİKKAT: NRF24L01 yalnızca 3,3 V ile beslenir, 5 V verirsen bozulur. Sensör düğümü kabloları: e2 → eksi rayı, Arduino 3V3 → e3, D7 → e4 (CE), D8 → e5 (CSN), D13 → e6 (SCK), D11 → e7 (MOSI), D12 → e8 (MISO).",
   "Merkez modülü kabloları: e12 → eksi rayı, d3 → d13 (3,3 V), D9 → e14 (CE), D10 → e15 (CSN). SPI hatları iki modülde ortaktır: d6 → d16 (SCK), d7 → d17 (MOSI), d8 → d18 (MISO).",
   "DHT11'i c21 (VCC), c22 (DATA), c23 (GND) deliklerine tak. e21 → artı rayı, e23 → eksi rayı, D2 pinini e22'ye kablola.",
@@ -84,5 +84,9 @@
    "Dene",
    "Paketin içine ışık (LDR) değerini de ekle ya da düğüm numarasını değiştirerek (ör. 2) merkezin hangi düğümden geldiğini ayırt etmesini sağla."
   ]
+ ],
+ "free": [
+  "nrf1",
+  "nrf2"
  ]
 }

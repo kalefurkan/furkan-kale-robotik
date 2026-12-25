@@ -13,20 +13,23 @@ const DOCS = path.join(__dirname, 'out/docs'), SHOOT = path.join(__dirname, 'out
 const shoot = fs.existsSync(SHOOT) ? JSON.parse(fs.readFileSync(SHOOT, 'utf8')) : {};
 (async () => {
   const ids = process.argv[2] ? process.argv[2].split(',') : fs.readdirSync(DOCS).map(f => f.replace(/\.json$/, ''));
-  const browser = await chromium.launch();
+  const browser = await chromium.launch(process.env.PW_CHANNEL ? { channel: process.env.PW_CHANNEL } : {});
   const ctx = await browser.newContext({ viewport: { width: 1600, height: 1000 }, deviceScaleFactor: 3, locale: 'tr-TR' });
   const email = `ekran-${Date.now()}@example.test`, pw = crypto.randomUUID() + 'Aa1';
   let r = await ctx.request.post(BASE + '/api/auth/register', { data: { email, password: pw, fullName: 'Test Kullanici' } });
   if (r.status() !== 201) throw new Error('register ' + r.status());
+  await ctx.addInitScript(() => { try { localStorage.setItem('mh-theme', 'dark'); } catch {} });
   const page = await ctx.newPage();
   const errs = []; page.on('pageerror', e => errs.push(e.message));
-  for (const k of ids) {
+  for (const k of ids) { for (let attempt = 0; attempt < 3; attempt++) { try {
     const doc = JSON.parse(fs.readFileSync(path.join(DOCS, k + '.json'), 'utf8'));
     r = await ctx.request.post(BASE + '/api/projects', { data: { title: k, kind: 'arduino', document: doc } });
     const id = (await r.json()).id;
-    await page.goto(`${BASE}/arduino/desktop.html?project=${id}`);
+    await page.goto(`${BASE}/arduino/desktop.html?project=${id}&flat=1`);
     await page.waitForSelector('svg', { timeout: 15000 });
     await page.waitForTimeout(800);
+    const top = page.getByText('Üst görünüm', { exact: true });
+    if (await top.count()) { await top.first().click(); await page.waitForTimeout(600); }
     await page.getByTitle('Sığdır').click();
     await page.getByText('Simülasyonu Başlat').first().click();
     const sc = shoot[k] || {};
@@ -74,7 +77,7 @@ const shoot = fs.existsSync(SHOOT) ? JSON.parse(fs.readFileSync(SHOOT, 'utf8')) 
     // Seri Monitör metni (varsa) ve arayüzdeki uyarılar
     const info = await page.evaluate(() => ({ status: document.body.innerText.match(/(Çalışıyor|Durdu|Bitti)[^\n]*/)?.[0], issues: (document.body.innerText.match(/(uyarı|Uyarı|hata|Hata)[^\n]{0,100}/g) || []).slice(0, 4) }));
     console.log(k, JSON.stringify(info));
-  }
+    break; } catch (e) { console.log('HATA', k, attempt, String(e.message).split('\n')[0]); } } }
   console.log('pageerrors:', errs);
   await browser.close();
 })();

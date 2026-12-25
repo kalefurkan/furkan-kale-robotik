@@ -1,5 +1,5 @@
 import { Builder, Project, lcdBlock, RED, BLK, BLU, YEL, GRN, ORG, WHT } from "../lib";
-// 84 - Çok Katlı Akıllı Otopark: LCD bloğu (a2..a13; RS D12, E D11, D4..D7 -> D5 D4 D3 D2) + 3 × HC-SR04 a17.. (VCC TRIG ECHO GND): kat1 D6/D7, kat2 D8/D10, kat3 A1/A0;
+// 84 - Çok Katlı Akıllı Otopark: LCD bloğu (Uno altında serbest, 16 pin; RS D12, E D11, D4..D7 -> D5 D4 D3 D2) + 3 × HC-SR04 a17.. (VCC TRIG ECHO GND): kat1 D6/D7, kat2 D8/D10, kat3 A1/A0;
 // buton g26 .. g28 (D13); servo bariyer (serbest, breadboard dışında) SIG D9
 const p: Project = {
   id: "cok-katli-akilli-otopark",

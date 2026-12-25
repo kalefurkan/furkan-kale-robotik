@@ -5,7 +5,7 @@ const p: Project = {
   sketch: "bt_akilli_robot",
   build(b: Builder) {
     l298Block(b);
-    b.plug("a17", { id: "bt1", type: "hc05", pin: "VCC", props: { btText: "F" } });
+    b.offboard("a17", { id: "bt1", type: "hc05", pin: "VCC", props: { btText: "F" } }, ["VCC", "GND", "TXD", "RXD"]);
     b.wire("bb.e17", "bb.B+16", RED);
     b.wire("bb.e18", "bb.B-17", BLK);
     b.wire("bb.e19", "uno.D2", BLU);

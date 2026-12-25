@@ -1,5 +1,5 @@
 import { Builder, Project, lcdBlock, RED, BLK, YEL, GRN, BLU, ORG } from "../lib";
-// 76 - NFC Kontrollü Erişim Sistemi: LCD bloğu (a2..a13) + PN532 a20(VCC) a21(GND) a22(SDA -> A4) a23(SCL -> A5) a24(IRQ -> D6) a25(RST -> D7)
+// 76 - NFC Kontrollü Erişim Sistemi: LCD bloğu (Uno altında serbest, 16 pin) + PN532 a20(VCC) a21(GND) a22(SDA -> A4) a23(SCL -> A5) a24(IRQ -> D6) a25(RST -> D7)
 const p: Project = {
   id: "nfc-kontrollu-erisim-sistemi",
   sketch: "nfc_erisim",

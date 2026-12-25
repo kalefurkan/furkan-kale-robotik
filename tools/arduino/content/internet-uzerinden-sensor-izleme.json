@@ -4,12 +4,12 @@
  "parts": [
   "Arduino Uno ve USB kablosu",
   "Breadboard",
-  "1 × ESP8266 (ESP-01) Wi-Fi modülü",
+  "1 × ESP8266 (ESP-01) Wi-Fi modülü (2×4 başlık; dişi-erkek kabloyla bağlanır)",
   "1 × DHT22 sıcaklık ve nem sensörü",
   "1 × 1 kΩ direnç (gerilim bölücü)",
   "1 × 2 kΩ direnç (gerilim bölücü)",
   "1 × ayarlanabilir güç kaynağı (3,3 V'a ayarlı; gerçekte en az 300 mA veren 3,3 V regülatör, örneğin AMS1117-3.3)",
-  "Jumper kablolar (12 adet)"
+  "Jumper kablolar (17 adet)"
  ],
  "wiring": [
   [
@@ -40,7 +40,7 @@
  "steps": [
   "Devreyi enerjisiz kur: USB kablosu takılı olmasın.",
   "Arduino 5V pinini alttaki artı (+) rayına, GND2 pinini alttaki eksi (−) rayına kablola.",
-  "ESP-01'i a2 (VCC), a3 (GND), a4 (TX), a5 (RX), a6 (CH_PD) deliklerine tak. 3,3 V güç kaynağı (breadboard dışında, takılı değil): + ucunu e2'ye, − ucunu eksi rayına kablola; e3 → eksi rayı. ESP-01'i Arduino'nun 3,3 V pininden besleme (yeterli akım vermez); 3V3 pinini yalnızca CH_PD için kullan: 3V3 → e6.",
+  "ESP-01'in 2×4 pinli başlığı breadboard'a takılamaz (iki sıra kısa devre olur); modül breadboard dışında durur (takılı değil). Başlık dizilişi (anten yukarıda): üst sıra GND, IO2, IO0, RX; alt sıra TX, EN (CH_PD), RST, 3V3 (IO0, IO2 ve RST boş kalır). Pinlerini dişi-erkek kabloyla a2 (VCC/3V3), a3 (GND), a4 (TX), a5 (RX), a6 (CH_PD) deliklerine bağla. 3,3 V güç kaynağı (breadboard dışında, takılı değil): + ucunu e2'ye, − ucunu eksi rayına kablola; e3 → eksi rayı. ESP-01'i Arduino'nun 3,3 V pininden besleme (yeterli akım vermez); 3V3 pinini yalnızca CH_PD için kullan: 3V3 → e6.",
   "ESP-01 sinyalleri: D2 → e4 (TX). Gerilim bölücü: 1 kΩ direnci d5 ile d9 arasına, 2 kΩ direnci dikey olarak e5 ile h5 arasına tak; D3 → e9, j5 → eksi rayı.",
   "DHT22'yi a12 (VCC), a13 (DATA), a14 (GND) deliklerine tak. e12 → artı rayı, D4 → e13, e14 → eksi rayı.",
   "Kodu yükle (simülatörde çalıştır): ESP-01 \"MakersHub\" ağına katılır, sonra her 6 saniyede bir ölçüm yapılır. DHT22'yi seçip sıcaklık ve nem kaydırıcılarını değiştir; Seri Monitör'de yeni değerler görünür. Gönderme simülatörde başarısız olur (beklenen)."
@@ -72,6 +72,7 @@
   ]
  ],
  "free": [
+  "esp1",
   "psu1"
  ]
 }

@@ -1,5 +1,5 @@
 import { Builder, Project, lcdBlock, RED, BLK, BLU, YEL, GRN, ORG, WHT } from "../lib";
-// 53 - Akıllı Ev Kontrol Paneli: LCD bloğu (a2..a13) + SEÇ butonu c24/c26 (D10) + AÇIK/KAPALI butonu c28/c30 (A0)
+// 53 - Akıllı Ev Kontrol Paneli: LCD bloğu (Uno altında serbest, 16 pin) + SEÇ butonu c24/c26 (D10) + AÇIK/KAPALI butonu c28/c30 (A0)
 // 4 kanallı röle modülü ve 4 ampul breadboard dışında: VCC -> artı ray, GND -> eksi ray, IN1..IN4 -> D6..D9, COM1..4 -> artı ray, NO_k -> ampul_k.A, ampul_k.B -> eksi ray
 const p: Project = {
   id: "akilli-ev-kontrol-paneli",
@@ -12,8 +12,8 @@ const p: Project = {
     b.plug("c28", { id: "btn2", type: "button", pin: "A" });
     b.wire("uno.A0", "bb.e28", GRN);
     b.wire("bb.e30", "bb.B-25", BLK);
-    b.free("rl1", "relay4", 400, 470);
-    [0, 1, 2, 3].forEach((k) => b.free(`bulb${k + 1}`, "bulb", 440 + k * 90, 330));
+    b.free("rl1", "relay4", 470, 500);
+    [0, 1, 2, 3].forEach((k) => b.free(`bulb${k + 1}`, "bulb", 470 + k * 80, 340));
     b.wire("rl1.VCC", "bb.B+5", RED);
     b.wire("rl1.GND", "bb.B-8", BLK);
     b.wire("uno.D6", "rl1.IN1", BLU);

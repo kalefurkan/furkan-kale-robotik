@@ -1,5 +1,5 @@
 import { Builder, Project, lcdBlock, RED, BLK, BLU } from "../lib";
-// 21 - Dijital Termometre: LCD bloğu (a2..a13) + DHT11 c20(VCC) c21(DATA) c22(GND); DATA -> D8
+// 21 - Dijital Termometre: LCD bloğu (Uno altında serbest, 16 pin) + DHT11 c20(VCC) c21(DATA) c22(GND); DATA -> D8
 const p: Project = {
   id: "dijital-termometre",
   sketch: "termometre",

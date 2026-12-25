@@ -1,5 +1,5 @@
 import { Builder, Project, lcdBlock, RED, BLK, BLU, YEL, GRN, ORG, WHT } from "../lib";
-// 46 - RFID Personel Giriş Sistemi: LCD bloğu (a2..a13; RS D2, E D3, D4..D7 -> D4..D7) + RC522 a20(3V3) a21(RST) a22(GND) a23(MISO) a24(MOSI) a25(SCK) a26(SDA) + aktif buzzer c28(+) c29(-)
+// 46 - RFID Personel Giriş Sistemi: LCD bloğu (Uno altında serbest, 16 pin; RS D2, E D3, D4..D7 -> D4..D7) + RC522 a20(3V3) a21(RST) a22(GND) a23(MISO) a24(MOSI) a25(SCK) a26(SDA) + aktif buzzer c28(+) c29(-)
 const p: Project = {
   id: "rfid-personel-giris-sistemi",
   sketch: "rfid_personel",

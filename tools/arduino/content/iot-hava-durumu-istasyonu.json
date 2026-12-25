@@ -4,12 +4,12 @@
  "parts": [
   "Arduino Uno ve USB kablosu",
   "Breadboard",
-  "1 × ESP8266 (ESP-01) Wi-Fi modülü",
+  "1 × ESP8266 (ESP-01) Wi-Fi modülü (2×4 başlık; dişi-erkek kabloyla bağlanır)",
   "1 × BME280 sıcaklık, nem ve basınç sensörü (I2C, adres 0x76)",
   "1 × 1 kΩ direnç (gerilim bölücü)",
   "1 × 2 kΩ direnç (gerilim bölücü)",
   "1 × ayarlanabilir güç kaynağı (3,3 V'a ayarlı; gerçekte en az 300 mA veren 3,3 V regülatör, örneğin AMS1117-3.3)",
-  "Jumper kablolar (13 adet)"
+  "Jumper kablolar (18 adet)"
  ],
  "wiring": [
   [
@@ -44,7 +44,7 @@
  "steps": [
   "Devreyi enerjisiz kur: USB kablosu takılı olmasın.",
   "Arduino 5V pinini alttaki artı (+) rayına, GND2 pinini alttaki eksi (−) rayına kablola.",
-  "ESP-01'i a2 (VCC), a3 (GND), a4 (TX), a5 (RX), a6 (CH_PD) deliklerine tak. 3,3 V güç kaynağı (breadboard dışında, takılı değil): + ucunu e2'ye, − ucunu eksi rayına kablola; e3 → eksi rayı; 3V3 → e6 (yalnızca CH_PD için).",
+  "ESP-01'in 2×4 pinli başlığı breadboard'a takılamaz (iki sıra kısa devre olur); modül breadboard dışında durur (takılı değil). Başlık dizilişi (anten yukarıda): üst sıra GND, IO2, IO0, RX; alt sıra TX, EN (CH_PD), RST, 3V3 (IO0, IO2 ve RST boş kalır). Pinlerini dişi-erkek kabloyla a2 (VCC/3V3), a3 (GND), a4 (TX), a5 (RX), a6 (CH_PD) deliklerine bağla. 3,3 V güç kaynağı (breadboard dışında, takılı değil): + ucunu e2'ye, − ucunu eksi rayına kablola; e3 → eksi rayı; 3V3 → e6 (yalnızca CH_PD için).",
   "ESP-01 sinyalleri: D2 → e4. Gerilim bölücü: 1 kΩ direnci d5 ile d9 arasına, 2 kΩ direnci dikey olarak e5 ile h5 arasına tak; D3 → e9, j5 → eksi rayı.",
   "BME280'i a12 (VCC), a13 (GND), a14 (SCL), a15 (SDA) deliklerine tak. e12 → artı rayı, e13 → eksi rayı, A5 → e14 (SCL), A4 → e15 (SDA). Çıplak BME280 çipi 3,3 V ister; bu devredeki gibi 5 V'a bağlanan kartlarda üzerinde regülatör olmalıdır, kartının özelliklerine bak.",
   "Kodu yükle (simülatörde çalıştır): ESP-01 Wi-Fi'ye katılır (yaklaşık 7. saniye), ilk ölçüm 15. saniyede yazılır. BME280'i seçip sıcaklık, nem ve basınç kaydırıcılarını değiştir; Seri Monitör'deki değerler değişir. Gönderme başarısız olur (beklenen)."
@@ -76,6 +76,7 @@
   ]
  ],
  "free": [
+  "esp1",
   "psu1"
  ]
 }

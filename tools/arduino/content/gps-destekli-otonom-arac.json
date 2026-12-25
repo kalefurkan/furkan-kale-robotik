@@ -69,8 +69,8 @@
   "Güç kaynağı (breadboard dışında, takılı değil): + ucunu e4'e (12V), − ucunu e5'e (GND) kablola. Motorların ve Arduino'nun GND'si ortak olmalı: d5 → eksi rayı. e6 → artı rayı: bu bağlantıyla L298N'in mantık devresi Arduino'nun 5V'unu kullanır; kartın üzerindeki 5V jumper'ını çıkar.",
   "Kontrol kabloları: D5 → e7 (ENA), D7 → e8 (IN1), D8 → e9 (IN2), D9 → e10 (IN3), D10 → e11 (IN4), D6 → e12 (ENB).",
   "Motorlar (breadboard dışında, takılı değil): sol motor için e13 → motor A, e14 → motor B (OUT1, OUT2); sağ motor için e15 → motor A, e16 → motor B (OUT3, OUT4).",
-  "NEO-6M'i a20 (VCC), a21 (GND), a22 (TX), a23 (RX) deliklerine tak. e20 → artı rayı, e21 → eksi rayı. GPS sinyalleri: D2 → e22 (GPS TX), D3 → e23 (GPS RX).",
-  "HMC5883L'yi a26 (VCC), a27 (GND), a28 (SCL), a29 (SDA) deliklerine tak. e26 → artı rayı, e27 → eksi rayı. I2C: A5 → e28 (SCL), A4 → e29 (SDA).",
+  "NEO-6M'i a20 (VCC), a21 (RX), a22 (TX), a23 (GND) deliklerine tak. e20 → artı rayı, e23 → eksi rayı. GPS sinyalleri: D2 → e22 (GPS TX), D3 → e21 (GPS RX).",
+  "HMC5883L'yi a26 (VCC), a27 (GND), a28 (SCL), a29 (SDA), a30 (DRDY, boş) deliklerine tak. e26 → artı rayı, e27 → eksi rayı. I2C: A5 → e28 (SCL), A4 → e29 (SDA).",
   "Gerçek araçta pusulayı motorlardan, motor kablolarından ve metal gövdeden en az 10 cm uzağa, düz bir yere monte et; GPS anteni gökyüzünü görmeli (iç mekanda konum bulunmaz).",
   "Kodu yükle (simülatörde çalıştır): ilk saniyede \"Konum yok\" yazılır, GPS konumu geldiğinde araç hedefe dönmeye başlar. HMC5883L'in yön kaydırıcısını hedef yönüne (yaklaşık 29°) getirince araç \"ileri\" gider; GPS konumunu hedefe yaklaştırınca durur."
  ],

@@ -60,7 +60,7 @@
   "Güç kaynağı (breadboard dışında, takılı değil): + ucunu e4'e (12V), − ucunu e5'e (GND) kablola. Motorların ve Arduino'nun GND'si ortak olmalı: d5 → eksi rayı. e6 → artı rayı: bu bağlantıyla L298N'in mantık devresi Arduino'nun 5V'unu kullanır; kartın üzerindeki 5V jumper'ını çıkar.",
   "Kontrol kabloları: D5 → e7 (ENA), D7 → e8 (IN1), D8 → e9 (IN2), D9 → e10 (IN3), D10 → e11 (IN4), D6 → e12 (ENB).",
   "Motorlar (breadboard dışında, takılı değil): sol motor için e13 → motor A, e14 → motor B (OUT1, OUT2); sağ motor için e15 → motor A, e16 → motor B (OUT3, OUT4).",
-  "HC-05'i a20 (VCC), a21 (GND), a22 (TXD), a23 (RXD) deliklerine tak. e20 → artı rayı, e21 → eksi rayı, e22 → D2.",
+  "HC-05'i a19 (EN, boş), a20 (VCC), a21 (GND), a22 (TXD), a23 (RXD), a24 (STATE, boş) deliklerine tak. e20 → artı rayı, e21 → eksi rayı, e22 → D2.",
   "Gerilim bölücü: 1 kΩ direnci d23 ile d27 arasına, 2 kΩ direnci dikey olarak e23 ile h23 arasına tak. D3 pinini e27'ye, j23'ü eksi rayına kablola.",
   "Kodu yükle (simülatörde çalıştır): HC-05'i seç, kutuya F yaz ve \"Telefondan gönder\"e bas: iki motor ileri döner. B, L, R, S ve 1–9 ile diğer komutları dene."
  ],

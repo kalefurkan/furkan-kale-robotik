@@ -40,10 +40,10 @@
  "steps": [
   "Devreyi enerjisiz kur: ESP32'nin USB kablosu takılı olmasın.",
   "ESP32 breadboard dışındadır ve takılı değildir; kart USB ile beslenir. ESP32 GND → alttaki eksi (−) rayı, ESP32 VIN → alttaki artı (+) rayı (5 V).",
-  "MQ-135'i a8 (VCC), a9 (GND), a10 (AO), a11 (DO) deliklerine tak. e8 → artı rayı, e9 → eksi rayı.",
-  "MQ-135 AO bölücüsü: 10 kΩ direnci d6 ile d10 arasına (d10, AO ile aynı sütun), 20 kΩ direnci dikey olarak e6 ile h6 arasına tak; j6 → eksi rayı; a6 → ESP32 IO34. MQ-135 DO bölücüsü: 10 kΩ direnci c7 ile c11 arasına, 20 kΩ direnci dikey e7 ile h7 arasına tak; j7 → eksi rayı; a7 → ESP32 IO32.",
-  "MQ-2'yi a22 (VCC), a23 (GND), a24 (AO), a25 (DO) deliklerine tak. e22 → artı rayı, e23 → eksi rayı.",
-  "MQ-2 AO bölücüsü: 10 kΩ direnci d20 ile d24 arasına, 20 kΩ direnci dikey e20 ile h20 arasına tak; j20 → eksi rayı; a20 → ESP32 IO35. MQ-2 DO bölücüsü: 10 kΩ direnci c21 ile c25 arasına, 20 kΩ direnci dikey e21 ile h21 arasına tak; j21 → eksi rayı; a21 → ESP32 IO33.",
+  "MQ-135'i a8 (VCC), a9 (GND), a10 (DO), a11 (AO) deliklerine tak. e8 → artı rayı, e9 → eksi rayı.",
+  "MQ-135 AO bölücüsü: 10 kΩ direnci d6 ile d11 arasına (d11, AO ile aynı sütun), 20 kΩ direnci dikey olarak e6 ile h6 arasına tak; j6 → eksi rayı; a6 → ESP32 IO34. MQ-135 DO bölücüsü: 10 kΩ direnci c7 ile c10 arasına, 20 kΩ direnci dikey e7 ile h7 arasına tak; j7 → eksi rayı; a7 → ESP32 IO32.",
+  "MQ-2'yi a22 (VCC), a23 (GND), a24 (DO), a25 (AO) deliklerine tak. e22 → artı rayı, e23 → eksi rayı.",
+  "MQ-2 AO bölücüsü: 10 kΩ direnci d20 ile d25 arasına, 20 kΩ direnci dikey e20 ile h20 arasına tak; j20 → eksi rayı; a20 → ESP32 IO35. MQ-2 DO bölücüsü: 10 kΩ direnci c21 ile c24 arasına, 20 kΩ direnci dikey e21 ile h21 arasına tak; j21 → eksi rayı; a21 → ESP32 IO33.",
   "Gerçek düğümde sensörleri hava akışı olan, kutunun dışına açılan bir yere koy; MQ sensörleri ilk çalıştırmada uzun süre ısınmalı (üretici 24 saat önerir).",
   "Kodu Arduino IDE'de \"ESP32 Dev Module\" seçerek yükle; Wi-Fi adı, parola ve sunucu adresini kendine göre değiştir. Simülatörde bu kod ÇALIŞTIRILAMAZ; yalnızca devre görüntüsü ve seviye denetimi yapılır."
  ],

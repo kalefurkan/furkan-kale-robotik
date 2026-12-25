@@ -36,8 +36,8 @@
  ],
  "steps": [
   "Devreyi enerjisiz kur: USB kablosu takılı olmasın.",
-  "Yağmur modülünü a2 (VCC), a3 (GND), a4 (AO), a5 (DO) deliklerine tak.",
-  "Kablolar: 5V → e2, GND2 → e3, A0 → e4 (AO), D2 → e5 (DO).",
+  "Yağmur modülünü a2 (VCC), a3 (GND), a4 (DO), a5 (AO) deliklerine tak.",
+  "Kablolar: 5V → e2, GND2 → e3, A0 → e5 (AO), D2 → e4 (DO).",
   "Aktif buzzer'ı a10 (+) ve a11 (−) deliklerine tak. D8 → e10, GND3 → e11.",
   "Kodu yükle (simülatörde çalıştır) ve Seri Monitör'ü aç. Sensörün ıslaklık kaydırıcısını artır: AO değeri düşer, hafif yağmurda yavaş bip, şiddetli yağmurda sürekli ses duyulur."
  ],

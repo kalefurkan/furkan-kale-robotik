@@ -33,7 +33,7 @@
  "steps": [
   "Devreyi enerjisiz kur: USB kablosu takılı olmasın.",
   "Arduino 5V pinini alttaki artı (+) rayına, GND2 pinini alttaki eksi (−) rayına kablola.",
-  "MQ-2'yi a4 (VCC), a5 (GND), a6 (AO), a7 (DO) deliklerine tak. e4 → artı rayı, e5 → eksi rayı, A0 → e6 (AO), D7 → e7 (DO).",
+  "MQ-2'yi a4 (VCC), a5 (GND), a6 (DO), a7 (AO) deliklerine tak. e4 → artı rayı, e5 → eksi rayı, A0 → e7 (AO), D7 → e6 (DO).",
   "Aktif buzzer'ı c12 (+) ve c13 (−) deliklerine tak. D8 pinini e12'ye, e13'ü eksi rayına kablola.",
   "Kodu yükle (simülatörde çalıştır): MQ-2'nin gaz kaydırıcısını yükselt. Değer eşiği aşınca Seri Monitör'e \"GAZ ALGILANDI!\" yazılır ve buzzer aralıklı öter."
  ],

@@ -12,7 +12,7 @@ const p: Project = {
       b.plug(`e${n + 1}`, { id: `r${i + 2}`, type: "resistor", pin: "A", props: { ohms: 220 }, rotation: 90 });
       b.wire(`uno.${leds[i]}`, `bb.e${n}`, GRN);
       b.wire(`bb.j${n + 1}`, `bb.B-${n - 2}`, BLK);
-      const x = 380 + i * 110;
+      const x = 450 + i * 100;
       b.free(`ir${i + 1}`, "irsensor", x, 340, { detected: i === 1 });
       b.wire(`ir${i + 1}.VCC`, `bb.B+${8 + i * 2}`, RED);
       b.wire(`ir${i + 1}.GND`, `bb.B-${8 + i * 2}`, BLK);

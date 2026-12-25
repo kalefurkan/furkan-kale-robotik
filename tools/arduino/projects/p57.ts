@@ -1,5 +1,5 @@
 import { Builder, Project, lcdBlock, RED, BLK, BLU, YEL } from "../lib";
-// 57 - Hava Kalitesi Ölçer: LCD bloğu (a2..a13) + MQ-135 a21(VCC) a22(GND) a23(AO -> A0) a24(DO -> D7)
+// 57 - Hava Kalitesi Ölçer: LCD bloğu (Uno altında serbest, 16 pin) + MQ-135 a21(VCC) a22(GND) a23(AO -> A0) a24(DO -> D7)
 const p: Project = {
   id: "hava-kalitesi-olcer",
   sketch: "hava_kalitesi",

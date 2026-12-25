@@ -6,8 +6,8 @@ const p: Project = {
   build(b: Builder) {
     b.wire("uno.5V", "bb.B+1", RED);
     b.wire("uno.GND2", "bb.B-1", BLK);
-    b.plug("a2", { id: "nrf1", type: "nrf24", pin: "GND" });
-    b.plug("a12", { id: "nrf2", type: "nrf24", pin: "GND" });
+    b.offboard("a2", { id: "nrf1", type: "nrf24", pin: "GND" }, ["GND", "VCC", "CE", "CSN", "SCK", "MOSI", "MISO"]);
+    b.offboard("a12", { id: "nrf2", type: "nrf24", pin: "GND" }, ["GND", "VCC", "CE", "CSN", "SCK", "MOSI", "MISO"]);
     b.wire("bb.e2", "bb.B-2", BLK);
     b.wire("uno.3V3", "bb.e3", ORG);
     b.wire("uno.D7", "bb.e4", YEL);

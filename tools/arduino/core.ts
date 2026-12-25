@@ -157,6 +157,7 @@ for (const p of __PROJECTS__) {
   const lcd: Record<string, string[]> = {};
   last?.lcds.forEach((l: any, id: string) => (lcd[id] = l.rows));
   const facts = {
+    remaps: (b as any).remaps,
     id: p.id, esp32: !!p.esp32, hasUno: circuit.components.some((x: any) => x.type === "uno"), counts, resistors, wires: circuit.wires.length, components: circuit.components.length,
     unoPins: [...unoPins].sort(), powerIssues, endpointDup, holeClash, unplugged, nets,
     validator: { errors: v.errors.map((i) => i.message), warnings: v.warnings.map((i) => i.message) },

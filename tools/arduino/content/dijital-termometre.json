@@ -1,85 +1,88 @@
 {
- "sketch": "termometre",
- "d": "DHT11 sensörünün ölçtüğü sıcaklık ve nem 16x2 LCD ekranda gösterilir. DHT ve LiquidCrystal kütüphanelerini birlikte kullanmayı, ondalık sayı yazmayı ve sensör hatasını yakalamayı öğrenirsin.",
- "parts": [
-  "Arduino Uno ve USB kablosu",
-  "Breadboard",
-  "1 × DHT11 sıcaklık ve nem sensörü (3 pinli modül)",
-  "1 × 16x2 LCD ekran (HD44780)",
-  "1 × 220 Ω direnç (LCD arka ışığı)",
-  "Jumper kablolar (17 adet)"
- ],
- "wiring": [
-  [
-   "5V",
-   "Alttaki artı (+) rayı: LCD VDD, arka ışık direnci ve DHT11 VCC"
+  "sketch": "termometre",
+  "d": "DHT11 sensörünün ölçtüğü sıcaklık ve nem 16x2 LCD ekranda gösterilir. DHT ve LiquidCrystal kütüphanelerini birlikte kullanmayı, ondalık sayı yazmayı ve sensör hatasını yakalamayı öğrenirsin.",
+  "parts": [
+    "Arduino Uno ve USB kablosu",
+    "Breadboard",
+    "1 × DHT11 sıcaklık ve nem sensörü (3 pinli modül)",
+    "1 × 16x2 LCD ekran (HD44780, 16 pinli başlık; 12 pinine dişi-erkek kablo takılır)",
+    "1 × 220 Ω direnç (LCD arka ışığı)",
+    "Jumper kablolar (18 adet)"
   ],
-  [
-   "GND (GND2)",
-   "Alttaki eksi (−) rayı: LCD VSS, V0, RW, K ve DHT11 GND"
+  "wiring": [
+    [
+      "5V",
+      "Alttaki artı (+) rayı: LCD VDD, arka ışık direnci ve DHT11 VCC"
+    ],
+    [
+      "GND (GND2)",
+      "Alttaki eksi (−) rayı: LCD VSS, V0, RW, K ve DHT11 GND"
+    ],
+    [
+      "D12",
+      "LCD RS"
+    ],
+    [
+      "D11",
+      "LCD E"
+    ],
+    [
+      "D5",
+      "LCD D4"
+    ],
+    [
+      "D4",
+      "LCD D5"
+    ],
+    [
+      "D3",
+      "LCD D6"
+    ],
+    [
+      "D2",
+      "LCD D7"
+    ],
+    [
+      "D8",
+      "DHT11 DATA"
+    ]
   ],
-  [
-   "D12",
-   "LCD RS"
+  "steps": [
+    "Devreyi enerjisiz kur: USB kablosu takılı olmasın.",
+    "LCD breadboard dışında durur (takılı değil): kartı Uno'nun altına koy. Gerçek 16x2 LCD kartı 80×36 mm'dir ve yarım breadboard'u neredeyse tamamen kaplar. 16 pinlik başlık kartın üst kenarının solundadır; pinler soldan sağa 1–16: VSS, VDD, V0, RS, RW, E, D0, D1, D2, D3, D4, D5, D6, D7, A, K. Kullanılan pinlere dişi-erkek jumper kablo tak; D0–D3 (7–10. pinler) 4 bit modda boş kalır.",
+    "Arduino 5V pinini alttaki artı (+) rayına, GND2 pinini alttaki eksi (−) rayına kablola.",
+    "LCD güç kabloları: VSS (1) → eksi rayı, VDD (2) → artı rayı, V0 (3) → eksi rayı, RW (5) → eksi rayı, K (16) → eksi rayı. V0'ı GND'ye bağlamak en yüksek kontrastı verir; gerçek ekranda yazı yerine dolu kareler görürsen V0'ı 10 kΩ potun orta ucuna bağlayıp ayarla. Arka ışık için 220 Ω direnci h8 ile h12 deliklerine tak: A (15) → j8, j12 → artı rayı.",
+    "LCD veri kabloları: D12 → RS (4), D11 → E (6), D5 → D4 (11), D4 → D5 (12), D3 → D6 (13), D2 → D7 (14).",
+    "DHT11'i c20 (VCC), c21 (DATA), c22 (GND) deliklerine tak. e20 → artı rayı, e22 → eksi rayı, D8 pinini e21'e kablola.",
+    "Kodu yükle (simülatörde çalıştır): ekranın ilk satırında \"Sicaklik: 27.0 C\", ikinci satırında \"Nem: %55\" görünür. Sensör kaydırıcısını değiştirince ekran iki saniye içinde güncellenir."
   ],
-  [
-   "D11",
-   "LCD E"
+  "notes": [
+    [
+      "Nasıl çalışıyor?",
+      "DHT11 tek veri hattıyla sıcaklık ve nemi sayısal gönderir; zamanlamayı DHT.h kütüphanesi halleder. dht.readTemperature() °C, dht.readHumidity() % bağıl nem verir. Sonuçlar lcd.print(sayı, basamak) ile yazılır: sıcaklık 1, nem 0 ondalık basamakla. LCD'de derece simgesi (°) yoktur; bu yüzden \"C\" ve \"%\" harfleri ASCII olarak yazıldı."
+    ],
+    [
+      "Ekranı silmeden güncelleme",
+      "lcd.clear() ekranı titretir. Bunun yerine her seferinde aynı konuma yazılır ve satırın sonuna boşluk eklenir; böylece \"%100\" den \"%9\" a inince eski rakam ekranda kalmaz."
+    ],
+    [
+      "Sensör sınırları",
+      "DHT11 yalnızca 0–50 °C ve %20–90 nem aralığında ölçer, hata payı yaklaşık ±2 °C ve ±%5'tir, en sık 1–2 saniyede bir okunur (kodda delay(2000))."
+    ],
+    [
+      "Simülatör notu",
+      "Simülatörde sensör kaydırıcıdan ayarlanır ve tam sayı döner: 27 °C ve %55 iken ekranda \"Sicaklik: 27.0 C\" / \"Nem: %55\", 31 °C ve %70'e getirince \"31.0 C\" / \"%70\", 18 °C ve %35'e getirince \"18.0 C\" / \"%35\" göründü. Gerçek derleme servisinin izinli başlıkları arasında DHT.h, LiquidCrystal.h ve Keypad.h yoktur; bu kütüphaneler yalnızca MakersHub simülatöründe çalışır, sitedeki gerçek derleme bu sketch'lerde hata verir. Gerçek kart için Arduino IDE'ye ilgili kütüphaneyi kurmak gerekir."
+    ],
+    [
+      "Sık yapılan hatalar",
+      "DHT kütüphanesini kurmamak; DATA pinini koddaki DHT_PIN ile aynı yapmamak (ekranda \"Sensor hatasi!\" görünür); LCD'nin RW ve V0 bacaklarını GND'ye bağlamamak (ekran boş kalır); lcd.print(\"°C\") yazmaya çalışmak (simgeler ekranda ? olur)."
+    ],
+    [
+      "Dene",
+      "Sıcaklık 30 °C'yi geçince ekrana \"SICAK!\" yazdır ya da en yüksek ve en düşük sıcaklığı değişkenlerde tutup ikinci satırda göster."
+    ]
   ],
-  [
-   "D5",
-   "LCD D4"
-  ],
-  [
-   "D4",
-   "LCD D5"
-  ],
-  [
-   "D3",
-   "LCD D6"
-  ],
-  [
-   "D2",
-   "LCD D7"
-  ],
-  [
-   "D8",
-   "DHT11 DATA"
+  "free": [
+    "lcd1"
   ]
- ],
- "steps": [
-  "Devreyi enerjisiz kur: USB kablosu takılı olmasın.",
-  "LCD'yi breadboard'un en üst sırasına (a satırı) tak: 12 pini sırayla 2–13. sütunlara gelsin (VSS, VDD, V0, RS, RW, E, D4, D5, D6, D7, A, K). Gerçek 16x2 LCD'nin 16 pini vardır; D0–D3 pinleri 4 bit modda boş kalır, simülatördeki ekran yalnızca kullanılan 12 pini gösterir.",
-  "Arduino 5V pinini alttaki artı (+) rayına, GND2 pinini alttaki eksi (−) rayına kablola.",
-  "LCD güç kabloları: e2 → eksi rayı (VSS), e3 → artı rayı (VDD), e4 → eksi rayı (V0), e6 → eksi rayı (RW), e13 → eksi rayı (K). Arka ışık için 220 Ω direnci d12 ile d16 arasına tak (A bacağı üzerinden) ve e16 → artı rayı.",
-  "LCD veri kabloları: D12 → e5 (RS), D11 → e7 (E), D5 → e8 (D4), D4 → e9 (D5), D3 → e10 (D6), D2 → e11 (D7).",
-  "DHT11'i c20 (VCC), c21 (DATA), c22 (GND) deliklerine tak. e20 → artı rayı, e22 → eksi rayı, D8 pinini e21'e kablola.",
-  "Kodu yükle (simülatörde çalıştır): ekranın ilk satırında \"Sicaklik: 27.0 C\", ikinci satırında \"Nem: %55\" görünür. Sensör kaydırıcısını değiştirince ekran iki saniye içinde güncellenir."
- ],
- "notes": [
-  [
-   "Nasıl çalışıyor?",
-   "DHT11 tek veri hattıyla sıcaklık ve nemi sayısal gönderir; zamanlamayı DHT.h kütüphanesi halleder. dht.readTemperature() °C, dht.readHumidity() % bağıl nem verir. Sonuçlar lcd.print(sayı, basamak) ile yazılır: sıcaklık 1, nem 0 ondalık basamakla. LCD'de derece simgesi (°) yoktur; bu yüzden \"C\" ve \"%\" harfleri ASCII olarak yazıldı."
-  ],
-  [
-   "Ekranı silmeden güncelleme",
-   "lcd.clear() ekranı titretir. Bunun yerine her seferinde aynı konuma yazılır ve satırın sonuna boşluk eklenir; böylece \"%100\" den \"%9\" a inince eski rakam ekranda kalmaz."
-  ],
-  [
-   "Sensör sınırları",
-   "DHT11 yalnızca 0–50 °C ve %20–90 nem aralığında ölçer, hata payı yaklaşık ±2 °C ve ±%5'tir, en sık 1–2 saniyede bir okunur (kodda delay(2000))."
-  ],
-  [
-   "Simülatör notu",
-   "Simülatörde sensör kaydırıcıdan ayarlanır ve tam sayı döner: 27 °C ve %55 iken ekranda \"Sicaklik: 27.0 C\" / \"Nem: %55\", 31 °C ve %70'e getirince \"31.0 C\" / \"%70\", 18 °C ve %35'e getirince \"18.0 C\" / \"%35\" göründü. Gerçek derleme servisinin izinli başlıkları arasında DHT.h, LiquidCrystal.h ve Keypad.h yoktur; bu kütüphaneler yalnızca MakersHub simülatöründe çalışır, sitedeki gerçek derleme bu sketch'lerde hata verir. Gerçek kart için Arduino IDE'ye ilgili kütüphaneyi kurmak gerekir."
-  ],
-  [
-   "Sık yapılan hatalar",
-   "DHT kütüphanesini kurmamak; DATA pinini koddaki DHT_PIN ile aynı yapmamak (ekranda \"Sensor hatasi!\" görünür); LCD'nin RW ve V0 bacaklarını GND'ye bağlamamak (ekran boş kalır); lcd.print(\"°C\") yazmaya çalışmak (simgeler ekranda ? olur)."
-  ],
-  [
-   "Dene",
-   "Sıcaklık 30 °C'yi geçince ekrana \"SICAK!\" yazdır ya da en yüksek ve en düşük sıcaklığı değişkenlerde tutup ikinci satırda göster."
-  ]
- ]
 }

@@ -2,14 +2,14 @@
  "parts": [
   "Arduino Uno ve USB kablosu",
   "Breadboard",
-  "1 × ESP8266 (ESP-01) Wi-Fi modülü",
+  "1 × ESP8266 (ESP-01) Wi-Fi modülü (2×4 başlık; dişi-erkek kabloyla bağlanır)",
   "1 × 4 kanallı röle modülü",
   "4 × ampul (5 V, rölelerle yakılan lambaları temsil eder)",
   "2 × buton (duvar anahtarı)",
   "1 × 1 kΩ direnç (gerilim bölücü)",
   "1 × 2 kΩ direnç (gerilim bölücü)",
   "1 × ayarlanabilir güç kaynağı (3,3 V'a ayarlı; gerçekte en az 300 mA veren 3,3 V regülatör, örneğin AMS1117-3.3)",
-  "Jumper kablolar (31 adet)"
+  "Jumper kablolar (36 adet)"
  ],
  "wiring": [
   [
@@ -61,7 +61,7 @@
  "steps": [
   "Devreyi enerjisiz kur: USB kablosu takılı olmasın. Röle uçlarına şebeke gerilimi (220 V) bağlama: bu projede yalnızca 5 V'luk ampuller vardır.",
   "Arduino 5V pinini alttaki artı (+) rayına, GND2 pinini alttaki eksi (−) rayına kablola.",
-  "ESP-01'i a2 (VCC), a3 (GND), a4 (TX), a5 (RX), a6 (CH_PD) deliklerine tak. 3,3 V güç kaynağı (breadboard dışında, takılı değil): + ucunu e2'ye, − ucunu eksi rayına kablola; e3 → eksi rayı. ESP-01'i Arduino'nun 3,3 V pininden besleme: yeterli akım vermez. CH_PD için 3V3 → e6 kablola.",
+  "ESP-01'in 2×4 pinli başlığı breadboard'a takılamaz (iki sıra kısa devre olur); modül breadboard dışında durur (takılı değil). Başlık dizilişi (anten yukarıda): üst sıra GND, IO2, IO0, RX; alt sıra TX, EN (CH_PD), RST, 3V3 (IO0, IO2 ve RST boş kalır). Pinlerini dişi-erkek kabloyla a2 (VCC/3V3), a3 (GND), a4 (TX), a5 (RX), a6 (CH_PD) deliklerine bağla. 3,3 V güç kaynağı (breadboard dışında, takılı değil): + ucunu e2'ye, − ucunu eksi rayına kablola; e3 → eksi rayı. ESP-01'i Arduino'nun 3,3 V pininden besleme: yeterli akım vermez. CH_PD için 3V3 → e6 kablola.",
   "ESP-01 sinyalleri: D2 → e4 (TX). Gerilim bölücü: 1 kΩ direnci d5 ile d9 arasına, 2 kΩ direnci dikey olarak e5 ile h5 arasına tak; D3 → e9, j5 → eksi rayı. RX girişi 3,3 V'luktur; Arduino'nun 5 V'luk çıkışı bölücüyle yaklaşık 3,3 V'a iner.",
   "Butonlar: birincisini c14 ve c16 deliklerine tak, D8 → e14, e16 → eksi rayı. İkincisini c20 ve c22 deliklerine tak, D9 → e20, e22 → eksi rayı.",
   "4 kanallı röle modülü ve 4 ampul breadboard dışında, takılı değil: modül VCC → artı rayı, GND → eksi rayı; IN1 → D6, IN2 → D7, IN3 → D4, IN4 → D5. Her kanalın COM ucu artı rayına, NO ucu ampulün bir ucuna, ampulün diğer ucu eksi rayına kablolanır.",

@@ -5,7 +5,7 @@ const p: Project = {
   sketch: "harita_robot",
   build(b: Builder) {
     l298Block(b, 8, "encmotor");
-    b.plug("a20", { id: "mpu1", type: "mpu6050", pin: "VCC", props: { roll: 0 } });
+    b.offboard("a20", { id: "mpu1", type: "mpu6050", pin: "VCC", props: { roll: 0 } }, ["VCC", "GND", "SCL", "SDA"]);
     b.wire("bb.e20", "bb.B+19", RED);
     b.wire("bb.e21", "bb.B-20", BLK);
     b.wire("uno.A5", "bb.e22", YEL);

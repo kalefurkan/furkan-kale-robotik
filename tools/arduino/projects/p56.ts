@@ -1,5 +1,5 @@
 import { Builder, Project, lcdBlock, RED, BLK, BLU, GRN } from "../lib";
-// 56 - Elektronik Terazi: LCD bloğu (a2..a13) + HX711 a21(VCC) a22(GND) a23(DT -> A1) a24(SCK -> A0)
+// 56 - Elektronik Terazi: LCD bloğu (Uno altında serbest, 16 pin) + HX711 a21(VCC) a22(GND) a23(DT -> A1) a24(SCK -> A0)
 const p: Project = {
   id: "elektronik-terazi",
   sketch: "terazi",

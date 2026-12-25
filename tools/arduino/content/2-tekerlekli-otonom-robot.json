@@ -77,7 +77,7 @@
   "Kontrol kabloları: D5 → e7 (ENA), D7 → e8 (IN1), D8 → e9 (IN2), D9 → e10 (IN3), D10 → e11 (IN4), D6 → e12 (ENB).",
   "Enkoderli motorlar (breadboard dışında, takılı değil): sol motor için e13 → M1, e14 → M2 (OUT1, OUT2); sağ motor için e15 → M1, e16 → M2 (OUT3, OUT4). Enkoder beslemesi: iki motorun VCC ucunu artı rayına, GND ucunu eksi rayına bağla.",
   "Enkoder sinyalleri: sol A → D2, sol B → D4; sağ A → D3, sağ B → D11. A çıkışları D2 ve D3'e bağlanmalı çünkü Uno'da yalnızca bu pinler harici kesme (attachInterrupt) destekler.",
-  "MPU6050'yi a20 (VCC), a21 (GND), a22 (SCL), a23 (SDA), a24 (AD0) deliklerine tak, AD0'ı boş bırak. e20 → artı rayı, e21 → eksi rayı, A5 → e22, A4 → e23.",
+  "MPU6050'yi a20 (VCC), a21 (GND), a22 (SCL), a23 (SDA), a24 (XDA, boş), a25 (XCL, boş), a26 (AD0), a27 (INT, boş) deliklerine tak, AD0'ı boş bırak. e20 → artı rayı, e21 → eksi rayı, A5 → e22, A4 → e23.",
   "Kodu yükle (simülatörde çalıştır): 2 saniye sonra motorlar ileri döner, enkoder tikleri sayılır ve yaklaşık 50 cm'de (538 tik) durur. Dönüş sırasında jiroskop kaydırıcısını 90 °/s yap; sketch açı 90°'ye ulaşınca durur."
  ],
  "notes": [
