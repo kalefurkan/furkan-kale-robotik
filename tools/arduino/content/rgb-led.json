@@ -1,0 +1,59 @@
+{
+ "sketch": "bas_rgb_led",
+ "d": "Tek bir LED içinde kırmızı, yeşil ve mavi çip bulunur. analogWrite ile üç kanalı karıştırıp yedi renk üretiriz.",
+ "parts": [
+  "Arduino Uno ve USB kablosu",
+  "Breadboard",
+  "1 × RGB LED (ortak katot)",
+  "3 × 220 Ω direnç",
+  "Jumper kablolar (4 adet)"
+ ],
+ "wiring": [
+  [
+   "D9 (~)",
+   "j10 → 220 Ω (h10–e10) → kırmızı (R) bacak, c10"
+  ],
+  [
+   "D10 (~)",
+   "j12 → 220 Ω (h12–e12) → yeşil (G) bacak, c12"
+  ],
+  [
+   "D11 (~)",
+   "j13 → 220 Ω (h13–e13) → mavi (B) bacak, c13"
+  ],
+  [
+   "GND (GND1)",
+   "a11 → ortak katot (en uzun bacak, c11)"
+  ]
+ ],
+ "steps": [
+  "Devreyi enerjisiz kur: USB kablosu takılı olmasın.",
+  "RGB LED'i c10 (R), c11 (ortak katot, en uzun bacak), c12 (G), c13 (B) deliklerine tak.",
+  "Üç 220 Ω direnci dikey olarak e10–h10, e12–h12 ve e13–h13 deliklerine tak; breadboard'un ortasındaki kanalın üstünden geçerler.",
+  "Renk kabloları: D9 → j10, D10 → j12, D11 → j13.",
+  "a11'i Arduino'nun üst sıradaki GND pinine (GND1) kablola.",
+  "Kodu yükle: LED sırayla kırmızı, yeşil, mavi, sarı, mor, turkuaz ve beyaz yanar."
+ ],
+ "notes": [
+  [
+   "Renk karışımı",
+   "Kırmızı + yeşil = sarı, kırmızı + mavi = mor, yeşil + mavi = turkuaz, üçü birden = beyaz. analogWrite değerini 0–255 arasında ayarlayarak aradaki tonları da elde edersin."
+  ],
+  [
+   "Ortak katot / ortak anot",
+   "Bu devrede üç rengin eksi bacağı ortaktır (ortak katot): HIGH yakar. Ortak anot LED alırsan ortak bacak 5V'a gider ve değerler ters çalışır (0 yakar, 255 söndürür)."
+  ],
+  [
+   "Neden üç direnç?",
+   "Her renk çipi ayrı bir LED'dir ve kendi akım sınırlayıcısına ihtiyaç duyar."
+  ],
+  [
+   "Dene",
+   "Üç potansiyometre ile renk karıştırıcı yap: her biri bir kanalı kontrol etsin."
+  ],
+  [
+   "Sık yapılan hatalar",
+   "Ortak anotlu RGB LED kullanırsan renkler ters çalışır (yanması gereken söner); ortak bacak GND yerine 5V'a gider ve kodda değerler 255'ten çıkarılır. Ortak bacağı (c11) direnç olmadan doğrudan GND'ye bağla; dirençler renk bacaklarında olmalı."
+  ]
+ ]
+}

@@ -14,7 +14,14 @@ const OLD_ORDER: Record<string, string[]> = {
   rc522: ["3V3", "RST", "GND", "MISO", "MOSI", "SCK", "SDA"], ds3231: ["VCC", "GND", "SCL", "SDA"], neo6m: ["VCC", "GND", "TX", "RX"],
   hc05: ["VCC", "GND", "TXD", "RXD"], hmc5883l: ["VCC", "GND", "SCL", "SDA"], mpu6050: ["VCC", "GND", "SCL", "SDA", "AD0"],
   hx711: ["VCC", "GND", "DT", "SCK"], mq2: ["VCC", "GND", "AO", "DO"], mq135: ["VCC", "GND", "AO", "DO"], rainsensor: ["VCC", "GND", "AO", "DO"],
-  flame: ["VCC", "GND", "AO", "DO"], pn532: ["VCC", "GND", "SDA", "SCL", "IRQ", "RST"], as608: ["VCC", "GND", "TX", "RX"],
+  flame: ["VCC", "GND", "AO", "DO"], servo: ["SIG", "VCC", "GND"], dht22: ["VCC", "DATA", "GND"], soundsensor: ["VCC", "GND", "AO", "DO"], pn532: ["VCC", "GND", "SDA", "SCL", "IRQ", "RST"], as608: ["VCC", "GND", "TX", "RX"],
+};
+
+const KEEP_LEFT = new Set(["dht22", "soundsensor"]);
+/** Kablosuyla breadboard üstüne kaldırılan parçalar: gövde kutusu (ilk pine göre sol/sağ), pin sırası, kablo renkleri. */
+const LIFT: Record<string, { l: number; r: number; pins: string[]; colors: string[] }> = {
+  servo: { l: -65, r: 88, pins: ["SIG", "VCC", "GND"], colors: [ORG, RED, BLK] },
+  hcsr04: { l: -91, r: 126, pins: ["VCC", "TRIG", "ECHO", "GND"], colors: [RED, YEL, GRN, BLK] },
 };
 
 export class Builder {
@@ -36,12 +43,25 @@ export class Builder {
   }
   /** 2×4 başlıklı modül (nRF24L01, ESP-01) breadboard'a takılamaz: kartı deliklerin üstünde serbest bırakır ve eski
    *  tek sıra yerleşimdeki her pini kendi deliğine (a satırı) dişi-erkek kabloyla bağlar. */
-  offboard(hole: string, c: PlugSpec, oldOrder: string[], dy = -78, color = WHT) {
+  /** Servo ve HC-SR04 gerçek boyda çizilir, breadboard'da komşularının üstüne biner: gövde breadboard'un üstünde durur,
+   *  kablolar eski deliklere gider (pin sırası korunur). Kaldırılan parçalar üst üste binmesin diye sağa kaydırılır. */
+  private lifted: [number, number][] = [];
+  liftCable(hole: string, c: PlugSpec) {
+    const L = LIFT[c.type];
+    const hx = pinWorld(this.bbc, hole)![0] - pinDef(c.type as any, c.pin)!.dx;
+    let x = hx;
+    for (let hit; (hit = this.lifted.find(([l, r]) => x + L.l < r + 14 && x + L.r + 14 > l)); ) x = hit[1] + 14 - L.l;
+    this.lifted.push([x + L.l, x + L.r]);
+    // yukarı satırdan (a) ölçülür: hangi satıra takılı olursa olsun gövde breadboard'un üstünde kalır
+    const dy = -150 - (pinWorld(this.bbc, hole)![1] - pinWorld(this.bbc, "a1")![1]);
+    this.offboard(hole, c, L.pins, dy, L.colors, x - hx);
+  }
+  offboard(hole: string, c: PlugSpec, oldOrder: string[], dy = -78, color: string | string[] = WHT, dx = 0) {
     const hm = /^([a-j])(\d+)$/.exec(hole)!; const h0 = +hm[2];
     const h = pinWorld(this.bbc, hole)!;
     const d = pinDef(c.type as any, c.pin)!;
-    this.comps.push({ id: c.id, type: c.type, x: h[0] - d.dx, y: h[1] + dy - d.dy, rotation: 0, props: { ...(CATALOG as any)[c.type].defaultProps, ...c.props } });
-    oldOrder.forEach((pin, k) => this.wire(`${c.id}.${pin}`, `bb.${hm[1]}${h0 + k - oldOrder.indexOf(c.pin)}`, color));
+    this.comps.push({ id: c.id, type: c.type, x: h[0] - d.dx + dx, y: h[1] + dy - d.dy, rotation: 0, props: { ...(CATALOG as any)[c.type].defaultProps, ...c.props } });
+    oldOrder.forEach((pin, k) => this.wire(`${c.id}.${pin}`, `bb.${hm[1]}${h0 + k - oldOrder.indexOf(c.pin)}`, Array.isArray(color) ? color[k] : color));
   }
   /** Bileşenin `pin` ucunu breadboard deliğine (örn. "c10") oturtur. */
   /** Gerçek modül pin sırasına geçişte eski proje delik numaralarını yeni pin yerlerine taşır (sütun eşlemesi). */
@@ -55,13 +75,17 @@ export class Builder {
     return `bb.${m[1]}${col}`;
   }
   plug(hole: string, c: PlugSpec) {
+    if (LIFT[c.type]) return this.liftCable(hole, c);
     const old = OLD_ORDER[c.type];
     if (old) {
       if (c.rotation) throw new Error(`döndürülmüş ${c.type} eşlenemez`);
       const hm = /^([a-j])(\d+)$/.exec(hole)!; const h0 = +hm[2];
       const ni = (id: string) => pinDef(c.type as any, id)!.dx / 12;
       const map: Record<number, number> = {};
-      for (const id of old) { const oc = h0 + old.indexOf(id) - old.indexOf(c.pin), nc = h0 + ni(id) - ni(c.pin); if (oc !== nc) map[oc] = nc; }
+      // Wokwi çizimine geçenler: kapladığı ilk sütun aynı kalır (komşu parçalarla çakışmasın), yalnızca sıra değişir.
+      const keep = KEEP_LEFT.has(c.type), left = h0 - old.indexOf(c.pin);
+      for (const id of old) { const oc = h0 + old.indexOf(id) - old.indexOf(c.pin), nc = keep ? left + ni(id) : h0 + ni(id) - ni(c.pin); if (oc !== nc) map[oc] = nc; }
+      if (keep) hole = `${hm[1]}${left + ni(c.pin)}`;
       const r = { id: c.id, type: c.type, half: hm[1] <= "e" ? "top" : "bot", map };
       this.remaps.push(r);
       // önceden çekilmiş kabloları da taşı

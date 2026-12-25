@@ -18,7 +18,7 @@ const p: Project = {
     b.plug("g26", { id: "btn1", type: "button", pin: "A", props: { pressed: true } });
     b.wire("uno.D13", "bb.j26", GRN);
     b.wire("bb.j28", "bb.B-24", BLK);
-    b.free("sv1", "servo", 700, 330);
+    b.free("sv1", "servo", 830, 420); // gerçek boy servo: breadboard'un sağında
     b.wire("sv1.VCC", "bb.B+23", RED);
     b.wire("sv1.GND", "bb.B-23", BLK);
     b.wire("uno.D9", "sv1.SIG", ORG);

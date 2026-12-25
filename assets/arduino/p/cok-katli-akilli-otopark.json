@@ -8,7 +8,7 @@
   "1 × servo motor (SG90, bariyer kolu; breadboard dışında)",
   "1 × buton (giriş / bilet butonu)",
   "Otopark maketi: 3 kat, park yerleri ve bariyer kolu (devre dışı mekanik parça: devre görüntüsünde yoktur)",
-  "Jumper kablolar (32 adet)"
+  "Jumper kablolar (44 adet)"
  ],
  "wiring": [
   [
@@ -83,9 +83,9 @@
   "Arduino 5V pinini alttaki artı (+) rayına, GND2 pinini alttaki eksi (−) rayına kablola.",
   "LCD güç kabloları: VSS (1) → eksi rayı, VDD (2) → artı rayı, V0 (3) → eksi rayı, RW (5) → eksi rayı, K (16) → eksi rayı. V0'ı GND'ye bağlamak en yüksek kontrastı verir; gerçek ekranda yazı yerine dolu kareler görürsen V0'ı 10 kΩ potun orta ucuna bağlayıp ayarla. Arka ışık için 220 Ω direnci h8 ile h12 deliklerine tak: A (15) → j8, j12 → artı rayı.",
   "LCD veri kabloları: D12 → RS (4), D11 → E (6), D5 → D4 (11), D4 → D5 (12), D3 → D6 (13), D2 → D7 (14).",
-  "Kat 1 sensörünü a17 (VCC), a18 (TRIG), a19 (ECHO), a20 (GND) deliklerine tak: e17 → artı rayı, e20 → eksi rayı, D6 → e18, D7 → e19.",
-  "Kat 2 sensörünü a21 (VCC), a22 (TRIG), a23 (ECHO), a24 (GND) deliklerine tak: e21 → artı rayı, e24 → eksi rayı, D8 → e22, D10 → e23.",
-  "Kat 3 sensörünü a25 (VCC), a26 (TRIG), a27 (ECHO), a28 (GND) deliklerine tak: e25 → artı rayı, e28 → eksi rayı, A1 → e26, A0 → e27.",
+  "Kat 1 sensörü (HC-SR04) breadboard dışında durur (takılı değil); pinlerini dişi-erkek kabloyla a17 (VCC), a18 (TRIG), a19 (ECHO), a20 (GND) deliklerine bağla. Sonra: e17 → artı rayı, e20 → eksi rayı, D6 → e18, D7 → e19.",
+  "Kat 2 sensörü (HC-SR04) breadboard dışında durur (takılı değil); pinlerini dişi-erkek kabloyla a21 (VCC), a22 (TRIG), a23 (ECHO), a24 (GND) deliklerine bağla. Sonra: e21 → artı rayı, e24 → eksi rayı, D8 → e22, D10 → e23.",
+  "Kat 3 sensörü (HC-SR04) breadboard dışında durur (takılı değil); pinlerini dişi-erkek kabloyla a25 (VCC), a26 (TRIG), a27 (ECHO), a28 (GND) deliklerine bağla. Sonra: e25 → artı rayı, e28 → eksi rayı, A1 → e26, A0 → e27.",
   "Butonu g26 ve g28 deliklerine tak (breadboard'un alt yarısı): D13 → j26, j28 → eksi rayı.",
   "Servo breadboard dışında, takılı değil: VCC → artı rayı, GND → eksi rayı, sinyal → D9. Servo kolunu bariyer olarak monte et.",
   "Kodu yükle (simülatörde çalıştır): LCD'de \"K1:B K2:D K3:B\" ve \"Bos kat: 2\" görünür. Butona basınca servo 90°'ye döner. İki sensörü daha yakın ayarlayıp (15 cm'nin altı) tüm katları doldurunca \"OTOPARK DOLU\" yazar ve buton bariyeri açmaz."

@@ -1,0 +1,60 @@
+{
+ "sketch": "bas_karasimsek",
+ "d": "Altı LED üzerinde ışık gidip gelir. Dizi (array) ve for döngüsü ile çok sayıda pini tek kod bloğunda yönetmeyi öğretir.",
+ "parts": [
+  "Arduino Uno ve USB kablosu",
+  "Breadboard",
+  "6 × LED (kırmızı)",
+  "1 × 220 Ω direnç",
+  "Jumper kablolar (14 adet)"
+ ],
+ "wiring": [
+  [
+   "D8, D9, D10, D11, D12, D13",
+   "a2, a5, a8, a11, a14, a17 → 1.–6. LED'in anotları"
+  ],
+  [
+   "6 LED'in katodu",
+   "e3, e6, e9, e12, e15, e18 → eksi rayı"
+  ],
+  [
+   "Eksi rayı",
+   "e24 → 220 Ω direnç (d24–d28)"
+  ],
+  [
+   "GND (GND2)",
+   "e28 (direncin diğer ucu)"
+  ]
+ ],
+ "steps": [
+  "Devreyi enerjisiz kur: USB kablosu takılı olmasın.",
+  "Altı LED'i c2–c3, c5–c6, c8–c9, c11–c12, c14–c15, c17–c18 deliklerine aynı yönde tak (uzun bacak solda).",
+  "Anot kabloları: D8 → a2, D9 → a5, D10 → a8, D11 → a11, D12 → a14, D13 → a17.",
+  "Her LED'in katot sütunundan eksi rayına kablo çek: e3, e6, e9, e12, e15, e18 → eksi rayı.",
+  "220 Ω direnci d24–d28 deliklerine tak. Eksi rayını e24'e, e28'i Arduino GND2 pinine kablola.",
+  "Kodu yükle: ışık soldan sağa, sonra sağdan sola gidip gelir.",
+  "BEKLEME değerini küçültüp büyüterek hızı değiştir."
+ ],
+ "notes": [
+  [
+   "Dizi ve döngü",
+   "LEDLER[] dizisi pin numaralarını tutar. for döngüsü her pini sırayla yakıp söndürür; altı ayrı satır yazmak gerekmez."
+  ],
+  [
+   "Neden tek direnç?",
+   "Aynı anda yalnızca bir LED yandığı için akımın tamamı tek dirençten geçer. Birden fazla LED aynı anda yanacaksa her LED'e ayrı direnç gerekir."
+  ],
+  [
+   "Geri dönüş",
+   "Geri sayımda 4'ten 1'e inilir; böylece uçlardaki LED'ler iki kez üst üste yanmaz ve hareket akıcı görünür."
+  ],
+  [
+   "Dene",
+   "Hızı bir potansiyometreyle (4. proje) ayarla."
+  ],
+  [
+   "Sık yapılan hatalar",
+   "Eksi rayını doğrudan GND'ye bağlarsan LED'ler dirençsiz kalır ve bozulabilir; ray mutlaka 220 Ω direnç üzerinden GND'ye gitmeli. LED ters takılırsa yanmaz: uzun bacak (anot) Arduino pinine giden tarafta olmalı."
+  ]
+ ]
+}

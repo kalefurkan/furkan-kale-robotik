@@ -1,46 +1,47 @@
 {
  "parts": [
   "Arduino Uno ve USB kablosu",
-  "1 × küçük servo (SG90 türü)",
-  "1 × 10 kΩ potansiyometre",
   "Breadboard",
-  "Jumper kablolar"
+  "1 × servo motor (SG90)",
+  "1 × 10 kΩ potansiyometre",
+  "Jumper kablolar (7 adet)"
  ],
  "wiring": [
   [
    "5V",
-   "Breadboard + (artı) rayı"
+   "Alttaki artı (+) rayı"
   ],
   [
-   "+ rayı",
-   "Potansiyometre bir dış bacak ve servo kırmızı kablo (VCC)"
-  ],
-  [
-   "GND",
-   "Potansiyometre diğer dış bacak"
-  ],
-  [
-   "GND (ikinci GND pini)",
-   "Servo kahverengi ya da siyah kablo"
+   "Artı rayı",
+   "a20 → potansiyometre bir dış bacak (c20); servo kırmızı kablo (VCC)"
   ],
   [
    "A0",
-   "Potansiyometre orta bacak"
+   "a21 → potansiyometre orta bacak (c21)"
+  ],
+  [
+   "GND (GND1)",
+   "a22 → potansiyometre diğer dış bacak (c22)"
+  ],
+  [
+   "GND (GND2)",
+   "Servo kahverengi kablo (GND)"
   ],
   [
    "D9",
-   "Servo sinyal (turuncu ya da sarı)"
+   "Servo turuncu kablo (sinyal)"
   ]
  ],
  "img": "assets/devre/servo-pot.png",
  "steps": [
-  "Devreyi enerjisiz kur. Potansiyometreyi breadboard'a tak; üç bacağı ayrı sütunlarda olsun.",
-  "Arduino'nun 5V pinini breadboard'un + rayına bağla. Potansiyometrenin bir dış bacağını bu raya, diğer dış bacağını GND'ye bağla. Orta bacağı A0'a bağla.",
-  "Servonun kablolarını renklerine göre bağla: kırmızı + rayına, kahverengi ya da siyah GND'ye, turuncu ya da sarı D9'a.",
-  "Kodu yükle. Servo kütüphanesi Arduino IDE ile birlikte gelir, ayrıca kurmana gerek yok.",
-  "Potansiyometreyi yavaşça çevir: servo kolu 0°–180° arasında hareket eder."
+  "Devreyi enerjisiz kur: USB kablosu takılı olmasın.",
+  "Arduino 5V pinini alttaki artı (+) rayına kablola.",
+  "Potansiyometreyi c20, c21, c22 deliklerine tak. Artı rayı → a20, A0 → a21, üst sıradaki GND pini (GND1) → a22.",
+  "Servo breadboard dışında durur (takılı değil). Kablolarını renklerine göre erkek-erkek jumper ile bağla: kırmızı → artı rayı, kahverengi → GND2, turuncu → D9.",
+  "Kodu yükle ve Seri Monitör'ü aç (9600 baud). Servo kütüphanesi Arduino IDE ile birlikte gelir, ayrıca kurmana gerek yok.",
+  "Potansiyometreyi yavaşça çevir: servo kolu 0°–180° arasında hareket eder, Seri Monitör'de açı yazılır."
  ],
- "code": "// Potansiyometre ile servo kontrolü\n#include <Servo.h>\n\nconst int POT = A0;\nconst int SERVO_PIN = 9;\n\nServo servo;\n\nvoid setup() {\n  servo.attach(SERVO_PIN);\n}\n\nvoid loop() {\n  int deger = analogRead(POT);            // 0 ... 1023\n  int aci = map(deger, 0, 1023, 0, 180);  // 0 ... 180 derece\n  servo.write(aci);\n  delay(15);                              // servonun hedefe gitmesi için süre\n}\n",
+ "code": "// Potansiyometre ile servo kontrolü\n#include <Servo.h>\n\nconst int POT = A0;\nconst int SERVO_PIN = 9;\n\nServo servo;\n\nvoid setup() {\n  servo.attach(SERVO_PIN);\n  Serial.begin(9600);\n}\n\nvoid loop() {\n  int deger = analogRead(POT);            // 0 ... 1023\n  int aci = map(deger, 0, 1023, 0, 180);  // 0 ... 180 derece\n  servo.write(aci);\n  Serial.println(aci);                    // Seri Monitör'de açıyı izle\n  delay(15);                              // servonun hedefe gitmesi için süre\n}\n",
  "notes": [
   [
    "map() ne yapar?",
@@ -61,6 +62,10 @@
   [
    "Dene",
    "Potansiyometre yerine LDR (önceki proje) ile servoyu ışığa göre hareket ettir."
+  ],
+  [
+   "Sık yapılan hatalar",
+   "Servo titriyor ya da kart resetleniyorsa USB'nin akımı yetmiyordur; başka USB portu ya da ayrı 5V kaynak dene. Servo kablolarının sırası markaya göre değişebilir: renklere bak, sıraya değil."
   ]
  ],
  "title": "17. Servo Motor Kontrolü"

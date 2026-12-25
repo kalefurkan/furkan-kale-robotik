@@ -42,7 +42,14 @@ const shoot = fs.existsSync(SHOOT) ? JSON.parse(fs.readFileSync(SHOOT, 'utf8')) 
       else if (a.press) await press(page, a.press, a.hold || 150);
       else if (a.keys) for (const k of a.keys.seq) { await pressKey(page, a.keys.id, k, a.keys.hold || 90); await page.waitForTimeout(a.keys.gap || 180); }
       else if (a.slider) await page.evaluate(({ v, i }) => { const el = document.querySelectorAll('input[type=range]')[i || 0]; const set = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set; set.call(el, String(v)); el.dispatchEvent(new Event('input', { bubbles: true })); el.dispatchEvent(new Event('change', { bubbles: true })); }, { v: a.slider.value, i: a.slider.index });
-      else if (a.select) await page.locator(`g[data-id="${a.select}"]`).first().click();
+      else if (a.select) {
+        const el = page.locator(`g[data-id="${a.select}"]`).first();
+        // Üstünü kablo örtüyorsa tıklama bekleyip zaman aşımına düşer: olayı doğrudan öğeye gönder.
+        try { await el.click({ timeout: 5000 }); } catch {
+          const b = await el.boundingBox(); const o = { bubbles: true, pointerId: 1, isPrimary: true, button: 0, clientX: b.x + b.width / 2, clientY: b.y + b.height / 2 };
+          await el.dispatchEvent("pointerdown", o); await el.dispatchEvent("pointerup", o); await el.dispatchEvent("click", o);
+        }
+      }
       else if (a.fill) await page.getByPlaceholder(a.fill.placeholder).first().fill(a.fill.text);
       else if (a.clickText) await page.getByRole('button', { name: a.clickText }).first().click();
       else if (a.clickCss) await page.locator(a.clickCss).first().click();

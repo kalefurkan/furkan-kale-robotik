@@ -6,7 +6,7 @@
   "Breadboard",
   "1 × analog joystick modülü (VRx, VRy, SW)",
   "1 × servo motor (SG90)",
-  "Jumper kablolar (10 adet)"
+  "Jumper kablolar (13 adet)"
  ],
  "wiring": [
   [
@@ -39,7 +39,7 @@
   "Arduino 5V pinini alttaki artı (+) rayına, GND2 pinini alttaki eksi (−) rayına kablola.",
   "Joystick'i a4 (GND), a5 (+5V), a6 (VRx), a7 (VRy), a8 (SW) deliklerine tak.",
   "Joystick kabloları: e4 → eksi rayı, e5 → artı rayı, e6 → A0, e7 → A1, e8 → D2.",
-  "Servoyu d12 (SIG), d13 (VCC), d14 (GND) deliklerine tak. Servo sinyal kablosu: b12 → D9. Servo güç kabloları: b13 → artı rayı, b14 → eksi rayı.",
+  "Servo gerçek boyda çizildiği için breadboard dışında durur (takılı değil); üç telli kablosunu erkek-erkek jumper ile d12 (SIG, turuncu), d13 (VCC, kırmızı), d14 (GND, kahverengi) deliklerine bağla. Servo sinyal kablosu: b12 → D9. Servo güç kabloları: b13 → artı rayı, b14 → eksi rayı.",
   "Kodu yükle (simülatörde çalıştır): joystick'in X kaydırıcısını değiştir; servo kolu 0–180° arasında onu izler. Düğmeye basınca servo 90°'ye döner."
  ],
  "notes": [
@@ -63,5 +63,8 @@
    "Dene",
    "Y eksenini ikinci bir servoya bağla (pan-tilt kamera düzeneği) ya da servoyu açıya değil dönüş hızına göre kontrol et."
   ]
+ ],
+ "free": [
+  "sv1"
  ]
 }

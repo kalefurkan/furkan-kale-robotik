@@ -1,0 +1,64 @@
+{
+ "sketch": "bas_buton_led",
+ "d": "Arduino'nun ilk giriş-çıkış devresi: butona her basışta LED açılır ya da kapanır. INPUT_PULLUP ve buton titreşimi (debounce) bu projede öğreniliyor.",
+ "parts": [
+  "Arduino Uno ve USB kablosu",
+  "Breadboard",
+  "1 × LED (5 mm, kırmızı)",
+  "1 × 220 Ω direnç",
+  "1 × buton",
+  "Jumper kablolar (5 adet)"
+ ],
+ "wiring": [
+  [
+   "D8",
+   "a10 → LED anot (uzun bacak, c10)"
+  ],
+  [
+   "LED katot (c11)",
+   "220 Ω direnç (d11–d15), e15 → eksi rayı"
+  ],
+  [
+   "D2",
+   "a20 → butonun bir bacağı (c20)"
+  ],
+  [
+   "Butonun karşı bacağı (c22)",
+   "e22 → eksi rayı"
+  ],
+  [
+   "GND (GND2)",
+   "Alttaki eksi (−) rayı"
+  ]
+ ],
+ "steps": [
+  "Devreyi enerjisiz kur: USB kablosu takılı olmasın.",
+  "Arduino GND2 pinini alttaki eksi (−) rayına kablola.",
+  "LED'i c10 (anot) ve c11 (katot) deliklerine, 220 Ω direnci d11 ve d15 deliklerine tak. D8 → a10, e15 → eksi rayı.",
+  "Butonu c20 ve c22 deliklerine tak. D2 → a20, e22 → eksi rayı.",
+  "Arduino IDE'de kartı \"Arduino Uno\" seç, kodu yükle.",
+  "Butona bas: her basışta LED'in durumu değişir (yanıyorsa söner, sönükse yanar)."
+ ],
+ "notes": [
+  [
+   "Direnç neden 220 Ω?",
+   "LED'e giden akımı sınırlar: R = (5 V − 2 V) / 0,015 A = 200 Ω. En yakın standart değer 220 Ω'dur. Dirençsiz bağlanan LED (ve pin) zarar görebilir. Direnç LED'in önünde ya da arkasında olabilir; seri devrede akım her yerde aynıdır."
+  ],
+  [
+   "INPUT_PULLUP ne yapar?",
+   "Arduino'nun iç direnci pini HIGH'ta tutar. Buton pini GND'ye çektiği için basılınca LOW okunur. Dışarıdan ayrı bir direnç gerekmez."
+  ],
+  [
+   "Neden \"geçişi\" yakalıyoruz?",
+   "Kod yalnızca HIGH → LOW geçişinde LED'i değiştirir. Aksi hâlde buton basılı kaldığı sürece LED hızla açılıp kapanırdı. delay(30) butonun mekanik titreşimini atlar."
+  ],
+  [
+   "Dene",
+   "İkinci bir LED ve ikinci bir buton ekle; biri LED'i açsın, diğeri kapatsın."
+  ],
+  [
+   "Sık yapılan hatalar",
+   "LED ters takılırsa yanmaz: uzun bacak (anot) Arduino pinine giden tarafta olmalı. Butonun iki bacağı aynı sütuna takılırsa hep basılı gibi davranır; bacaklar ayrı sütunlarda (20 ve 22) olmalı."
+  ]
+ ]
+}

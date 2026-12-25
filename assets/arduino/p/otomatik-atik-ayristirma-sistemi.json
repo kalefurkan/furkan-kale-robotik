@@ -6,7 +6,7 @@
   "1 × IR engel algılama sensörü (atığın geldiğini algılar)",
   "1 × servo motor (SG90, yönlendirici)",
   "Atık haznesi, kayma rampası, 4 atık kutusu ve servo kolu (devre dışı mekanik parça: devre görüntüsünde yoktur)",
-  "Jumper kablolar (16 adet)"
+  "Jumper kablolar (19 adet)"
  ],
  "wiring": [
   [
@@ -53,7 +53,7 @@
   "TCS3200'ü a2 (VCC), a3 (GND), a4 (S0), a5 (S1), a6 (S2), a7 (S3), a8 (OUT), a9 (OE) deliklerine tak. e2 → artı rayı, e3 → eksi rayı, e9 (OE) → eksi rayı (çıkış etkin).",
   "Renk sensörü sinyalleri: D4 → e4 (S0), D5 → e5 (S1), D6 → e6 (S2), D7 → e7 (S3), D8 → e8 (OUT).",
   "IR engel sensörünü a14 (VCC), a15 (GND), a16 (OUT) deliklerine tak. e14 → artı rayı, e15 → eksi rayı, D2 → e16.",
-  "Servoyu a20 (SIG), a21 (VCC), a22 (GND) deliklerine tak. D9 → e20, e21 → artı rayı, e22 → eksi rayı.",
+  "Servo gerçek boyda çizildiği için breadboard dışında durur (takılı değil); üç telli kablosunu erkek-erkek jumper ile a20 (SIG, turuncu), a21 (VCC, kırmızı), a22 (GND, kahverengi) deliklerine bağla. D9 → e20, e21 → artı rayı, e22 → eksi rayı.",
   "Gerçek sistemde renk sensörünü atığın durduğu yere yakın (1–2 cm) ve ortam ışığından korunmuş bir yere, IR sensörü atığın düştüğü yere, servo kolunu çıkış rampasının önüne monte et.",
   "Kodu yükle (simülatörde çalıştır): TCS3200'ü seçip rengi mavi yap (R 30, G 40, B 220), IR sensörün engel düğmesini aç: servo plastik kutusuna döner. Rengi yeşil ve kırmızı yapıp tekrar dene."
  ],

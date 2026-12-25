@@ -6,7 +6,7 @@
   "Breadboard",
   "1 × RC522 RFID okuyucu modülü (kart ve anahtarlık ile)",
   "1 × servo motor (SG90)",
-  "Jumper kablolar (12 adet)"
+  "Jumper kablolar (15 adet)"
  ],
  "wiring": [
   [
@@ -52,7 +52,7 @@
   "RC522'yi a4 (3.3V), a5 (RST), a6 (GND), a7 (IRQ, boş), a8 (MISO), a9 (MOSI), a10 (SCK), a11 (SDA) deliklerine tak.",
   "DİKKAT: RC522 yalnızca 3,3 V ile beslenir, 5 V verirsen bozulur. Arduino 3V3 pinini e4'e kablola.",
   "RC522 kabloları: e6 → eksi rayı (GND), D9 → e5 (RST), D12 → e8 (MISO), D11 → e9 (MOSI), D13 → e10 (SCK), D10 → e11 (SDA).",
-  "Servoyu d14 (SIG), d15 (VCC), d16 (GND) deliklerine tak. b14 → D6, b15 → artı rayı, b16 → eksi rayı.",
+  "Servo gerçek boyda çizildiği için breadboard dışında durur (takılı değil); üç telli kablosunu erkek-erkek jumper ile d14 (SIG, turuncu), d15 (VCC, kırmızı), d16 (GND, kahverengi) deliklerine bağla. b14 → D6, b15 → artı rayı, b16 → eksi rayı.",
   "Kodu yükle (simülatörde çalıştır): RC522'yi seç, \"kart yakın\" seçeneğini aç. Kart UID'si A1B2C3D4 ise servo 90°'ye döner; başka bir UID girersen servo kıpırdamaz."
  ],
  "notes": [
@@ -80,5 +80,8 @@
    "Dene",
    "İkinci bir kayıtlı kart UID'si ekle ya da kabul edilen kartta yeşil, reddedilen kartta kırmızı LED yak."
   ]
+ ],
+ "free": [
+  "sv1"
  ]
 }

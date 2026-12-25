@@ -6,7 +6,7 @@
   "Breadboard",
   "1 × HC-SR04 ultrasonik mesafe sensörü",
   "1 × servo motor (SG90)",
-  "Jumper kablolar (9 adet)"
+  "Jumper kablolar (16 adet)"
  ],
  "wiring": [
   [
@@ -33,8 +33,8 @@
  "steps": [
   "Devreyi enerjisiz kur: USB kablosu takılı olmasın.",
   "Arduino 5V pinini alttaki artı (+) rayına, GND2 pinini alttaki eksi (−) rayına kablola.",
-  "HC-SR04'ü c2 (VCC), c3 (TRIG), c4 (ECHO), c5 (GND) deliklerine tak. a2 → artı rayı, a5 → eksi rayı, D9 → a3, D10 → a4.",
-  "Servoyu c10 (SIG), c11 (VCC), c12 (GND) deliklerine tak. D6 → a10, a11 → artı rayı, a12 → eksi rayı.",
+  "HC-SR04 breadboard dışında durur (takılı değil); dört pinini dişi-erkek kabloyla c2 (VCC), c3 (TRIG), c4 (ECHO), c5 (GND) deliklerine bağla. a2 → artı rayı, a5 → eksi rayı, D9 → a3, D10 → a4.",
+  "Servo gerçek boyda çizildiği için breadboard dışında durur (takılı değil); üç telli kablosunu erkek-erkek jumper ile c10 (SIG, turuncu), c11 (VCC, kırmızı), c12 (GND, kahverengi) deliklerine bağla. D6 → a10, a11 → artı rayı, a12 → eksi rayı.",
   "Kodu yükle (simülatörde çalıştır): mesafe kaydırıcısı 20 cm'nin altındayken servo kolu 0°'den 90°'ye döner (kapı açılır); kişi uzaklaşınca 2 saniye sonra geri döner."
  ],
  "notes": [
@@ -58,5 +58,9 @@
    "Dene",
    "Açık kalma süresini 5 saniyeye çıkar, ya da kapı açılırken bir buzzer ile kısa bip ver."
   ]
+ ],
+ "free": [
+  "sv1",
+  "us1"
  ]
 }

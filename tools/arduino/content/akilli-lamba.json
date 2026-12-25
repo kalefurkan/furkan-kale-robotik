@@ -1,0 +1,71 @@
+{
+ "sketch": "bas_akilli_lamba",
+ "d": "LDR ile ortamın ışığını ölçüp karanlıkta LED'i yakan sistem. Analog okuma ve gerilim bölücü mantığını gösterir.",
+ "parts": [
+  "Arduino Uno ve USB kablosu",
+  "Breadboard",
+  "1 × LDR (foto direnç)",
+  "1 × 10 kΩ direnç",
+  "1 × LED (kırmızı)",
+  "1 × 220 Ω direnç",
+  "Jumper kablolar (6 adet)"
+ ],
+ "wiring": [
+  [
+   "5V",
+   "a20 → LDR'nin bir ucu (c20)"
+  ],
+  [
+   "A0",
+   "e21 → LDR ile 10 kΩ direncin birleştiği sütun"
+  ],
+  [
+   "10 kΩ direncin diğer ucu (d25)",
+   "e25 → eksi rayı"
+  ],
+  [
+   "D9",
+   "a10 → LED anot (c10)"
+  ],
+  [
+   "LED katot (c11)",
+   "220 Ω direnç (d11–d15), e15 → eksi rayı"
+  ],
+  [
+   "GND (GND2)",
+   "Alttaki eksi (−) rayı"
+  ]
+ ],
+ "steps": [
+  "Devreyi enerjisiz kur: USB kablosu takılı olmasın.",
+  "Arduino GND2 pinini alttaki eksi (−) rayına kablola.",
+  "LDR'yi c20–c21, 10 kΩ direnci d21–d25 deliklerine tak; ikisi 21. sütunda birleşir (gerilim bölücü).",
+  "5V → a20, A0 → e21, e25 → eksi rayı.",
+  "LED'i c10 (anot) ve c11 (katot), 220 Ω direnci d11 ve d15 deliklerine tak. D9 → a10, e15 → eksi rayı.",
+  "Kodu yükle ve Arduino IDE'de Seri Çizici'yi aç (9600 baud).",
+  "LDR'nin önünü elinle kapat ve aç. Okunan değerin nasıl değiştiğini izle.",
+  "Karanlıkta okuduğun değerle aydınlıkta okuduğun değerin arasında bir sayı seç ve koddaki ESIK'e yaz."
+ ],
+ "notes": [
+  [
+   "Gerilim bölücü",
+   "A0'daki gerilim: V = 5 V × 10 kΩ / (R_LDR + 10 kΩ). Aydınlıkta LDR'nin direnci düşer, A0 yükselir; karanlıkta direnç artar, A0 düşer. Bu yüzden \"eşiğin altı = karanlık\"."
+  ],
+  [
+   "Eşik değeri neden ayarlanıyor?",
+   "LDR'lerin direnç değerleri modele ve ortama göre değişir. Sabit bir doğru sayı yoktur; kendi ortamında Seri Çizici'den ölç."
+  ],
+  [
+   "Dene",
+   "LED'i açıp kapamak yerine kademeli parlaklık ver: analogWrite(LED, map(isik, 0, 1023, 255, 0)); (D9 bir PWM pinidir, üzerinde ~ işareti vardır)."
+  ],
+  [
+   "Eşikte titriyorsa",
+   "Işık eşiğe çok yakınsa LED hızla yanıp sönebilir. İki farklı eşik kullan: biri yakmak, diğeri söndürmek için (histerezis)."
+  ],
+  [
+   "Sık yapılan hatalar",
+   "LDR ile direncin yeri değişirse karanlıkta değer artar ve lamba aydınlıkta yanar; ya parçaların yerini düzelt ya da koddaki karşılaştırmayı ters çevir. LED ters takılırsa yanmaz: uzun bacak (anot) Arduino pinine giden tarafta olmalı."
+  ]
+ ]
+}

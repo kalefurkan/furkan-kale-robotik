@@ -3,37 +3,42 @@
   "Arduino Uno ve USB kablosu",
   "Breadboard",
   "1 × 10 kΩ potansiyometre",
-  "1 × LED",
+  "1 × LED (kırmızı)",
   "1 × 220 Ω direnç",
-  "Jumper kablolar"
+  "Jumper kablolar (6 adet)"
  ],
  "wiring": [
   [
    "5V",
-   "Potansiyometre bir dış bacak"
-  ],
-  [
-   "GND",
-   "Potansiyometre diğer dış bacak"
+   "a20 → potansiyometre bir dış bacak (c20)"
   ],
   [
    "A0",
-   "Potansiyometre orta bacak"
+   "a21 → potansiyometre orta bacak (c21)"
+  ],
+  [
+   "Potansiyometre diğer dış bacak (c22)",
+   "a22 → eksi rayı"
   ],
   [
    "D9 (~)",
-   "LED anot (uzun bacak)"
+   "a10 → LED anot (c10)"
   ],
   [
-   "LED katot (kısa bacak)",
-   "220 Ω direnç, direncin diğer ucu GND"
+   "LED katot (c11)",
+   "220 Ω direnç (d11–d15), e15 → eksi rayı"
+  ],
+  [
+   "GND (GND2)",
+   "Alttaki eksi (−) rayı"
   ]
  ],
  "img": "assets/devre/pot-led.png",
  "steps": [
-  "Devreyi enerjisiz kur. LED'i ve 220 Ω direnci breadboard'a tak: D9 → LED anot, LED katot → 220 Ω → GND.",
-  "Potansiyometreyi breadboard'a tak; üç bacağı ayrı sütunlarda olsun.",
-  "Bir dış bacağın sütunundan 5V'a, diğer dış bacağın sütunundan GND'ye, orta bacağın sütunundan A0'a kablo çek.",
+  "Devreyi enerjisiz kur: USB kablosu takılı olmasın.",
+  "Arduino GND2 pinini alttaki eksi (−) rayına kablola.",
+  "Potansiyometreyi c20, c21, c22 deliklerine tak. 5V → a20, A0 → a21, a22 → eksi rayı.",
+  "LED'i c10 (anot) ve c11 (katot), 220 Ω direnci d11 ve d15 deliklerine tak. D9 → a10, e15 → eksi rayı.",
   "Kodu yükle ve Seri Çizici'yi aç (9600 baud).",
   "Potansiyometreyi yavaşça çevir: LED'in parlaklığı ve Seri Çizici'deki 0–255 arası değer birlikte değişir."
  ],
@@ -54,6 +59,10 @@
   [
    "Dene",
    "Parlaklığı ters çevir: map(deger, 0, 1023, 255, 0)."
+  ],
+  [
+   "Sık yapılan hatalar",
+   "LED parlaklığı değişmiyor, yalnızca yanıp sönüyorsa LED PWM olmayan bir pine bağlıdır; D9 gibi yanında ~ işareti olan pin kullan. Potansiyometrenin orta bacağı A0'a gitmezse değer hep 0 ya da 1023 kalır."
   ]
  ],
  "title": "5. Potansiyometre ile LED Parlaklığı"

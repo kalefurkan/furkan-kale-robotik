@@ -3,7 +3,7 @@
   "Arduino Uno ve USB kablosu",
   "Breadboard",
   "1 × HC-SR04 ultrasonik mesafe sensörü",
-  "Jumper kablolar (4 adet)"
+  "Jumper kablolar (8 adet)"
  ],
  "wiring": [
   [
@@ -26,7 +26,7 @@
  "img": "assets/devre/ultrasonik-mesafe-olcer.png",
  "steps": [
   "Devreyi enerjisiz kur: USB kablosu takılı olmasın.",
-  "HC-SR04'ü breadboard'a tak: dört bacağı (VCC, TRIG, ECHO, GND) c10, c11, c12 ve c13 deliklerine gelsin. Sensörün gövdesi alt satırları kapatır, bu yüzden kabloları a satırına bağlayacağız.",
+  "HC-SR04 breadboard dışında durur (takılı değil): dört pinini (VCC, TRIG, ECHO, GND) dişi-erkek kabloyla c10, c11, c12 ve c13 deliklerine bağla. Arduino kablolarını aynı sütunların a satırına takacağız.",
   "5V pinini a10'a, D9 pinini a11'e (TRIG), D10 pinini a12'ye (ECHO) kablola.",
   "a13'ü Arduino GND pinine kablola.",
   "Kodu yükle ve Seri Monitör'ü aç (9600 baud).",

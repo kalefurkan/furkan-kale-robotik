@@ -1,0 +1,64 @@
+{
+ "sketch": "bas_trafik_lambasi",
+ "d": "Kırmızı, sarı ve yeşil LED ile gerçek bir kavşak sırası: kırmızı, kırmızı+sarı, yeşil, sarı. Birden fazla çıkışı ve zamanlamayı birlikte kullanır.",
+ "parts": [
+  "Arduino Uno ve USB kablosu",
+  "Breadboard",
+  "3 × LED (1 kırmızı, 1 sarı, 1 yeşil)",
+  "3 × 220 Ω direnç",
+  "Jumper kablolar (7 adet)"
+ ],
+ "wiring": [
+  [
+   "D8",
+   "a5 → kırmızı LED anot (c5)"
+  ],
+  [
+   "D9",
+   "a12 → sarı LED anot (c12)"
+  ],
+  [
+   "D10",
+   "a19 → yeşil LED anot (c19)"
+  ],
+  [
+   "Her LED'in katodu",
+   "220 Ω direnç; e10, e17, e24 → eksi rayı"
+  ],
+  [
+   "GND (GND2)",
+   "Alttaki eksi (−) rayı"
+  ]
+ ],
+ "steps": [
+  "Devreyi enerjisiz kur: USB kablosu takılı olmasın.",
+  "Arduino GND2 pinini alttaki eksi (−) rayına kablola.",
+  "Kırmızı LED'i c5–c6, sarıyı c12–c13, yeşili c19–c20 deliklerine tak (uzun bacaklar soldaki deliklerde).",
+  "220 Ω dirençleri d6–d10, d13–d17 ve d20–d24 deliklerine tak.",
+  "Anot kabloları: D8 → a5, D9 → a12, D10 → a19.",
+  "Dirençlerin uçlarını eksi rayına bağla: e10, e17 ve e24 → eksi rayı.",
+  "Kodu yükle: kırmızı 5 sn, kırmızı+sarı 1,5 sn, yeşil 5 sn, sarı 2 sn yanar ve döngü başa döner."
+ ],
+ "notes": [
+  [
+   "Sıra neden böyle?",
+   "Kırmızı + sarı birlikte \"hazırlan\" anlamına gelir. Yeşilden sonra sarı \"yavaşla\" der, sonra kırmızıya dönülür."
+  ],
+  [
+   "Ortak GND rayı",
+   "Her LED için ayrı GND kablosu çekmek yerine katotları breadboard rayında birleştirip tek kabloyla Arduino'ya bağlarız."
+  ],
+  [
+   "Zamanlama",
+   "delay() süresince Arduino başka iş yapmaz. Butonlu yaya geçidi gibi eklemeler için ilerde millis() ile zamanlama öğrenilir."
+  ],
+  [
+   "Dene",
+   "3. projedeki butonu ekle: butona basılınca kırmızı yanıp yaya geçişi için süre uzasın."
+  ],
+  [
+   "Sık yapılan hatalar",
+   "LED ters takılırsa yanmaz: uzun bacak (anot) Arduino pinine giden tarafta olmalı. Bir LED hiç yanmıyorsa önce o LED'in pin kablosunu, sonra direncin eksi rayına gidip gitmediğini kontrol et."
+  ]
+ ]
+}

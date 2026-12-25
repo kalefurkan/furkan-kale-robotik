@@ -5,7 +5,7 @@
   "1 × HC-SR04 ultrasonik mesafe sensörü",
   "2 × servo motor (SG90): biri taban, biri kavrama",
   "Robot kol gövdesi, kıskaç ve sensör tutucu (devre dışı mekanik parça: devre görüntüsünde yoktur)",
-  "Jumper kablolar (12 adet)"
+  "Jumper kablolar (22 adet)"
  ],
  "wiring": [
   [
@@ -37,9 +37,9 @@
  "steps": [
   "Devreyi enerjisiz kur: USB kablosu takılı olmasın.",
   "Arduino 5V pinini alttaki artı (+) rayına, GND2 pinini alttaki eksi (−) rayına kablola.",
-  "HC-SR04'ü a4 (VCC), a5 (TRIG), a6 (ECHO), a7 (GND) deliklerine tak. e4 → artı rayı, e7 → eksi rayı, D2 → e5, D3 → e6.",
-  "Taban servosunu a10 (SIG), a11 (VCC), a12 (GND) deliklerine tak. D9 → e10, e11 → artı rayı, e12 → eksi rayı.",
-  "Kavrama servosunu a14 (SIG), a15 (VCC), a16 (GND) deliklerine tak. D10 → e14, e15 → artı rayı, e16 → eksi rayı.",
+  "HC-SR04 breadboard dışında durur (takılı değil); dört pinini dişi-erkek kabloyla a4 (VCC), a5 (TRIG), a6 (ECHO), a7 (GND) deliklerine bağla. e4 → artı rayı, e7 → eksi rayı, D2 → e5, D3 → e6.",
+  "Taban servosu gerçek boyda çizildiği için breadboard dışında durur (takılı değil); üç telli kablosunu erkek-erkek jumper ile a10 (SIG, turuncu), a11 (VCC, kırmızı), a12 (GND, kahverengi) deliklerine bağla. D9 → e10, e11 → artı rayı, e12 → eksi rayı.",
+  "Kavrama servosu gerçek boyda çizildiği için breadboard dışında durur (takılı değil); üç telli kablosunu erkek-erkek jumper ile a14 (SIG, turuncu), a15 (VCC, kırmızı), a16 (GND, kahverengi) deliklerine bağla. D10 → e14, e15 → artı rayı, e16 → eksi rayı.",
   "Gerçek kolda HC-SR04'ü taban servosunun döndürdüğü kola, kıskacın bakış yönünde monte et.",
   "Kodu yükle (simülatörde çalıştır): taban servosu 3° adımlarla döner. Tarama sürerken HC-SR04 kaydırıcısını 15 cm'ye indirip bırak: kavrama kapanır, 1,5 saniye sonra açılır."
  ],

@@ -1,9 +1,22 @@
 diff --git a/arduino/src/circuit/catalog.ts b/arduino/src/circuit/catalog.ts
-index 48a1a8c..2907fa6 100644
+index 48a1a8c..c755472 100644
 --- a/arduino/src/circuit/catalog.ts
 +++ b/arduino/src/circuit/catalog.ts
-@@ -52,7 +52,7 @@ export const CATALOG: Record<ComponentType, CatalogEntry> = {
-   passivebuzzer: { type: "passivebuzzer", label: "Pasif buzzer", description: "Pasif buzzer (+/−): kendi osilatörü yok, tone() ile sürülür", simulated: "tone(pin, frekans) ile çalar ve frekansı gösterilir (ses çıkmaz); digitalWrite(HIGH) ile öttürülmez. + ucu sürücü pine (doğrudan ya da seri dirençle), − ucu GND'ye bağlı olmalı; DC'de yüksek empedans (piezo gibi) kabul edilir, akım çekmez", defaultProps: {}, width: 12, height: 24 },
+@@ -14,7 +14,7 @@ export interface CatalogEntry {
+ }
+ 
+ export const CATALOG: Record<ComponentType, CatalogEntry> = {
+-  uno: { type: "uno", label: "Arduino Uno R3", description: "ATmega328P kart (D0–D13, A0–A5, 5V, 3V3, GND)", simulated: "pinMode/digitalWrite/digitalRead/analogRead/analogWrite", defaultProps: {}, width: 288, height: 200 },
++  uno: { type: "uno", label: "Arduino Uno R3", description: "ATmega328P kart (D0–D13, A0–A5, 5V, 3V3, GND)", simulated: "pinMode/digitalWrite/digitalRead/analogRead/analogWrite", defaultProps: {}, width: 324, height: 252 },
+   breadboard: { type: "breadboard", label: "Breadboard (yarım)", description: "30 sütun, 2×5 delik şeritleri, 4 güç rayı", simulated: "Şerit ve ray bağlantıları", defaultProps: {}, width: 372, height: 228 },
+   led: { type: "led", label: "LED", description: "5 mm LED (anot/katot)", simulated: "Akıma göre yanma, ters bağlantı ve aşırı akım uyarısı", defaultProps: { color: "red" }, width: 12, height: 36 },
+   resistor: { type: "resistor", label: "Direnç", description: "Karbon film direnç", simulated: "Doğrusal direnç", defaultProps: { ohms: 220 }, width: 48, height: 12 },
+@@ -49,10 +49,10 @@ export const CATALOG: Record<ComponentType, CatalogEntry> = {
+   npn: { type: "npn", label: "NPN transistör", description: "BJT (C, B, E) β≈100", simulated: "Be diyodu 0,7 V + β=100 akım kazancı, doyum 0,2 V (parçalı doğrusal model)", defaultProps: {}, width: 36, height: 40 },
+   pnp: { type: "pnp", label: "PNP transistör", description: "BJT (E, B, C) β≈100", simulated: "Eb diyodu 0,7 V + β=100 akım kazancı, doyum 0,2 V (parçalı doğrusal model)", defaultProps: {}, width: 36, height: 40 },
+   nmos: { type: "nmos", label: "N-MOSFET", description: "Güç MOSFET (G, D, S)", simulated: "Anahtar modeli: Vgs ≥ 3 V iken D–S 0,2 Ω (≤ 2,5 V'ta açık); doğrusal bölge yok", defaultProps: {}, width: 40, height: 62 },
+-  passivebuzzer: { type: "passivebuzzer", label: "Pasif buzzer", description: "Pasif buzzer (+/−): kendi osilatörü yok, tone() ile sürülür", simulated: "tone(pin, frekans) ile çalar ve frekansı gösterilir (ses çıkmaz); digitalWrite(HIGH) ile öttürülmez. + ucu sürücü pine (doğrudan ya da seri dirençle), − ucu GND'ye bağlı olmalı; DC'de yüksek empedans (piezo gibi) kabul edilir, akım çekmez", defaultProps: {}, width: 12, height: 24 },
++  passivebuzzer: { type: "passivebuzzer", label: "Pasif buzzer", description: "Pasif buzzer (+/−): kendi osilatörü yok, tone() ile sürülür", simulated: "tone(pin, frekans) ile çalar: frekansı gösterilir ve hoparlörden o frekansta ses çıkar; digitalWrite(HIGH) ile öttürülmez. + ucu sürücü pine (doğrudan ya da seri dirençle), − ucu GND'ye bağlı olmalı; DC'de yüksek empedans (piezo gibi) kabul edilir, akım çekmez", defaultProps: {}, width: 12, height: 24 },
    dht11: { type: "dht11", label: "DHT11 sıcaklık/nem sensörü", description: "VCC / DATA / GND (3,3–5 V)", simulated: "DHT.h ile readTemperature()/readHumidity(); değerler kaydırıcıdan (0–50 °C, %20–90), tam sayıdır. VCC ≥ 3 V ve GND bağlı, DATA sketch'teki pine bağlı değilse NaN. 1 Wire zamanlaması, 2 sn okuma aralığı, ±2 °C/±%5 hata ve çekme direnci modellenmez", defaultProps: { tempC: 25, humidity: 50 }, width: 40, height: 62 },
    ttp223: { type: "ttp223", label: "TTP223 dokunmatik sensör", description: "Kapasitif dokunma modülü (VCC, OUT, GND)", simulated: "Dokunuluyorken OUT = VCC (HIGH), değilken 0 V; VCC ≥ 2,5 V ve doğrudan 5V/3V3'e, GND doğrudan GND'ye bağlıyken çalışır. Modülün varsayılan (kilitlemesiz, aktif-HIGH) modu; kapasitif algılamanın kendisi modellenmez, dokunma düğmeyle verilir", defaultProps: { touched: false }, width: 36, height: 36 },
 -  lcd16x2: { type: "lcd16x2", label: "16×2 LCD (HD44780)", description: "Paralel 4 bit: VSS, VDD, V0, RS, RW, E, D4–D7, A, K", simulated: "LiquidCrystal.h ile 16×2 metin. Yalnızca VDD=5V, VSS=GND, V0 bir yere bağlı (kontrast; gerilim değeri/ayar etkisi modellenmez), RW=GND ve RS/E/D4–D7 sketch'teki Arduino pinlerine bağlıyken, lcd.begin() çağrıldıktan sonra metin görünür. A/K arka ışığı LED gibi çözülür (direnç gerekir). D0–D3, 8 bit mod, özel karakter, kaydırma, imleç ve I2C arka paketi yoktur; ekran ROM'unda Türkçe harf yoktur", defaultProps: {}, width: 212, height: 108 },
@@ -11,7 +24,65 @@ index 48a1a8c..2907fa6 100644
    keypad4x4: { type: "keypad4x4", label: "4×4 tuş takımı", description: "Matris tuş takımı (R1–R4 satır, C1–C4 sütun)", simulated: "Keypad.h ile getKey()/waitForKey(): basılan tuşun satır ve sütun ucu sketch'teki rowPins/colPins pinlerine bağlıysa o tuşa karşılık gelen keys[satır][sütun] karakteri döner (bağlantı eksik ya da yanlışsa tuş algılanmaz; satır/sütun yeri değişse bile bağlantı varsa algılanır, ama harita kaymış olur). Bir basış getKey()'e bir kez döner, kısa tıklamalar kaçmaz. Tuşlara tuvalden ya da denetçiden basılır. Sıçrama (debounce), basılı tutma (HOLD) ve çoklu tuş basışı modellenmez; basılı tuş, satır ile sütunu 0,05 Ω ile bağlayan anahtar gibi çözülür", defaultProps: { key: "" }, width: 100, height: 112 },
    waterlevel: { type: "waterlevel", label: "Su seviye sensörü", description: "Analog izli sensör (S sinyal, + besleme, − GND)", simulated: "S = VCC × 0,68 × seviye: 5 V beslemede analogRead ≈ 0 (kuru) … ≈ 696 (tamamen batık); gerçek modüller 0–700 arasında okur ama doğrusal değildir, iletkenliğe ve suya göre değişir. + doğrudan 5V/3V3 (≥ 3 V), − doğrudan GND'ye bağlı değilse okuma 0. Suyun iletkenliği, paslanma ve sıcaklık modellenmez", defaultProps: { level: 0 }, width: 36, height: 100 },
    rainsensor: { type: "rainsensor", label: "Yağmur sensörü modülü", description: "Plaka + LM393 kartı (VCC, GND, AO, DO)", simulated: "AO = VCC × (1 − 0,8 × ıslaklık): kuruyken ≈ VCC (analogRead ≈ 1023), ıslandıkça düşer (tam ıslakta ≈ 205). DO, ıslaklık > %50 (AO < 0,6 × VCC) iken LOW, değilken HIGH (modül ıslakken LOW verir); eşik sabittir, karttaki ayar potu ve histerezis modellenmez. VCC doğrudan 5V/3V3 (≥ 3 V), GND doğrudan GND'ye bağlı olmalı; değilse çıkışlar yüzer (okuma 0)", defaultProps: { wetness: 0 }, width: 60, height: 100 },
-@@ -196,38 +196,38 @@ export function pinDefinitions(type: ComponentType): PinDefinition[] {
+@@ -144,21 +144,48 @@ export function breadboardStrip(pinId: string): string {
+   return `col:${m[2]}:${"abcde".includes(m[1]) ? "AE" : "FJ"}`;
+ }
+ 
+-const UNO_TOP = ["GND", "D13", "D12", "D11", "D10", "D9", "D8", null, "D7", "D6", "D5", "D4", "D3", "D2", "D1", "D0"] as const;
++/** Gerçek Uno R3 başlık konumları (wokwi-elements pinInfo, mm → px; 2,54 mm = 12 px). */
+ function unoPins(): PinDefinition[] {
+   const pins: PinDefinition[] = [];
+-  UNO_TOP.forEach((id, i) => {
+-    if (!id) return;
+-    const pid = id === "GND" ? "GND1" : id;
+-    pins.push(p(pid, id === "GND" ? "GND" : id, 30 + i * PITCH + (i > 7 ? 6 : 0), 6, id === "GND" ? "gnd" : "digital"));
+-  });
+-  const bottomLeft = [["3V3", "power"], ["5V", "power"], ["GND2", "gnd"], ["GND3", "gnd"], ["VIN", "power"]] as const;
+-  bottomLeft.forEach(([id, kind], i) => pins.push(p(id, id.startsWith("GND") ? "GND" : id, 90 + i * PITCH, 194, kind)));
+-  for (let i = 0; i < 6; i++) pins.push(p(`A${i}`, `A${i}`, 180 + i * PITCH, 194, "analog"));
++  pins.push(p("GND1", "GND", 125.48, 11.25, "gnd"));
++  pins.push(p("D13", "D13", 137.35, 11.25, "digital"));
++  pins.push(p("D12", "D12", 149.23, 11.25, "digital"));
++  pins.push(p("D11", "D11", 161.1, 11.25, "digital"));
++  pins.push(p("D10", "D10", 172.98, 11.25, "digital"));
++  pins.push(p("D9", "D9", 184.85, 11.25, "digital"));
++  pins.push(p("D8", "D8", 197.35, 11.25, "digital"));
++  pins.push(p("D7", "D7", 217.35, 11.25, "digital"));
++  pins.push(p("D6", "D6", 229.23, 11.25, "digital"));
++  pins.push(p("D5", "D5", 241.1, 11.25, "digital"));
++  pins.push(p("D4", "D4", 252.98, 11.25, "digital"));
++  pins.push(p("D3", "D3", 264.85, 11.25, "digital"));
++  pins.push(p("D2", "D2", 276.73, 11.25, "digital"));
++  pins.push(p("D1", "D1", 288.6, 11.25, "digital"));
++  pins.push(p("D0", "D0", 300.48, 11.25, "digital"));
++  pins.push(p("3V3", "3V3", 168.6, 239.37, "power"));
++  pins.push(p("5V", "5V", 181.1, 239.37, "power"));
++  pins.push(p("GND2", "GND", 192.98, 239.37, "gnd"));
++  pins.push(p("GND3", "GND", 204.85, 239.37, "gnd"));
++  pins.push(p("VIN", "VIN", 216.73, 239.37, "power"));
++  pins.push(p("A0", "A0", 241.1, 239.37, "analog"));
++  pins.push(p("A1", "A1", 252.98, 239.37, "analog"));
++  pins.push(p("A2", "A2", 264.85, 239.37, "analog"));
++  pins.push(p("A3", "A3", 276.73, 239.37, "analog"));
++  pins.push(p("A4", "A4", 288.6, 239.37, "analog"));
++  pins.push(p("A5", "A5", 300.48, 239.37, "analog"));
+   return pins;
+ }
+ 
++const WK_PINS = {"servo": [["GND", 0], ["VCC", 12], ["SIG", 24]], "buzzer": [["P", 0], ["N", 12]], "passivebuzzer": [["P", 0], ["N", 12]], "hcsr04": [["VCC", 0], ["TRIG", 12], ["ECHO", 24], ["GND", 36]], "dht22": [["VCC", 0], ["DATA", 12], ["NC", 24], ["GND", 36]], "led": [["A", 0], ["K", 12]], "pot": [["A", 0], ["W", 12], ["B", 24]], "pir": [["VCC", 0], ["OUT", 12], ["GND", 24]], "mpu6050": [["VCC", 0], ["GND", 12], ["SCL", 24], ["SDA", 36], ["XDA", 48], ["XCL", 60], ["AD0", 72], ["INT", 84]], "hx711": [["GND", 0], ["DT", 12], ["SCK", 24], ["VCC", 36]], "flame": [["AO", 0], ["DO", 12], ["GND", 24], ["VCC", 36]], "mq2": [["VCC", 0], ["GND", 12], ["DO", 24], ["AO", 36]], "mq135": [["VCC", 0], ["GND", 12], ["DO", 24], ["AO", 36]], "soundsensor": [["AO", 0], ["GND", 12], ["VCC", 24], ["DO", 36]]};
++/** Wokwi çizimi kullanan parçalar: pin sırası/aralığı çizimden gelir (ui/wokwiParts.ts ile aynı). */
++const WOKWI_PINS: Partial<Record<ComponentType, [string, number][]>> = WK_PINS as Partial<Record<ComponentType, [string, number][]>>;
+ export function pinDefinitions(type: ComponentType): PinDefinition[] {
++  const base = pinDefinitionsBase(type), wk = WOKWI_PINS[type];
++  if (!wk) return base;
++  return wk.map(([id, dx]) => { const b = base.find((q) => q.id === id); return b ? { ...b, dx, dy: 0 } : p(id, id, dx, 0, "passive"); });
++}
++
++function pinDefinitionsBase(type: ComponentType): PinDefinition[] {
+   switch (type) {
+     case "uno": return unoPins();
+     case "breadboard": return breadboardPins();
+@@ -196,38 +223,38 @@ export function pinDefinitions(type: ComponentType): PinDefinition[] {
      case "passivebuzzer": return [p("P", "+", 0, 0), p("N", "−", PITCH, 0)];
      case "dht11": return [p("VCC", "VCC", 0, 0, "power"), p("DATA", "DATA", PITCH, 0, "digital"), p("GND", "GND", 2 * PITCH, 0, "gnd")];
      case "ttp223": return [p("VCC", "VCC", 0, 0, "power"), p("OUT", "OUT", PITCH, 0, "digital"), p("GND", "GND", 2 * PITCH, 0, "gnd")];
@@ -67,7 +138,7 @@ index 48a1a8c..2907fa6 100644
      case "tcs3200": return [p("VCC", "VCC", 0, 0, "power"), p("GND", "GND", PITCH, 0, "gnd"), p("S0", "S0", 2 * PITCH, 0, "digital"), p("S1", "S1", 3 * PITCH, 0, "digital"), p("S2", "S2", 4 * PITCH, 0, "digital"), p("S3", "S3", 5 * PITCH, 0, "digital"), p("OUT", "OUT", 6 * PITCH, 0, "digital"), p("OE", "OE", 7 * PITCH, 0, "digital")];
      case "ds18b20": return [p("GND", "GND", 0, 0, "gnd"), p("DQ", "DQ", PITCH, 0, "digital"), p("VDD", "VDD", 2 * PITCH, 0, "power")];
      case "solarpanel": return [p("P", "+", 0, 0), p("N", "−", 2 * PITCH, 0)];
-@@ -235,7 +235,7 @@ export function pinDefinitions(type: ComponentType): PinDefinition[] {
+@@ -235,7 +262,7 @@ export function pinDefinitions(type: ComponentType): PinDefinition[] {
        ...(["EN", "MS1", "MS2", "MS3", "RST", "SLP", "STEP", "DIR"] as const).map((id, i) => p(id, id, i * PITCH, -A4988_ROW, "digital"))];
      case "stepper": return [p("A1", "A+", 0, 0), p("A2", "A−", PITCH, 0), p("B1", "B+", 2 * PITCH, 0), p("B2", "B−", 3 * PITCH, 0)];
      case "laser": return [p("S", "S", 0, 0, "digital"), p("VCC", "VCC", PITCH, 0, "power"), p("GND", "GND", 2 * PITCH, 0, "gnd")];
@@ -77,7 +148,7 @@ index 48a1a8c..2907fa6 100644
      case "ov7670": return [
        p("GND", "GND", 0, 0, "gnd"), p("SDA", "SDA", PITCH, 0, "digital"), p("HS", "HREF", 2 * PITCH, 0, "digital"), p("XCLK", "XCLK", 3 * PITCH, 0, "digital"), p("D6", "D6", 4 * PITCH, 0, "digital"), p("D4", "D4", 5 * PITCH, 0, "digital"), p("D2", "D2", 6 * PITCH, 0, "digital"), p("D0", "D0", 7 * PITCH, 0, "digital"), p("PWDN", "PWDN", 8 * PITCH, 0, "digital"),
 diff --git a/arduino/src/circuit/validator.ts b/arduino/src/circuit/validator.ts
-index 65e37d2..db21d7f 100644
+index 65e37d2..9e0b769 100644
 --- a/arduino/src/circuit/validator.ts
 +++ b/arduino/src/circuit/validator.ts
 @@ -13,7 +13,7 @@ const SPI_PINS: [string, string][] = [["MOSI", "D11"], ["MISO", "D12"], ["SCK",
@@ -85,15 +156,83 @@ index 65e37d2..db21d7f 100644
  const INDUCTIVE: Record<string, [string, string]> = { dcmotor: ["A", "B"], encmotor: ["M1", "M2"], relay: ["C1", "C2"] };
  /** Boş bırakılabilen (isteğe bağlı) uçlar: bağlı değilse uyarı verilmez. */
 -const OPTIONAL_PINS: Record<string, string[]> = { pn532: ["IRQ", "RST"], tcs3200: ["OE"], mpu6050: ["AD0"], laser: ["VCC"], a4988: ["MS1", "MS2", "MS3", "EN", "SLP"], ov7670: ["SCL", "SDA", "VS", "HS", "PCLK", "XCLK", "D0", "D1", "D2", "D3", "D4", "D5", "D6", "D7", "RST", "PWDN"] };
-+const OPTIONAL_PINS: Record<string, string[]> = { lcd16x2: ["D0", "D1", "D2", "D3"], rc522: ["IRQ"], hc05: ["EN", "STATE"], hmc5883l: ["DRDY"], nrf24: ["IRQ"], esp8266: ["IO0", "IO2", "RST"], pn532: ["IRQ", "RST"], tcs3200: ["OE"], mpu6050: ["AD0", "XDA", "XCL", "INT"], laser: ["VCC"], a4988: ["MS1", "MS2", "MS3", "EN", "SLP"], ov7670: ["SCL", "SDA", "VS", "HS", "PCLK", "XCLK", "D0", "D1", "D2", "D3", "D4", "D5", "D6", "D7", "RST", "PWDN"] };
++const OPTIONAL_PINS: Record<string, string[]> = { lcd16x2: ["D0", "D1", "D2", "D3"], rc522: ["IRQ"], dht22: ["NC"], hc05: ["EN", "STATE"], hmc5883l: ["DRDY"], nrf24: ["IRQ"], esp8266: ["IO0", "IO2", "RST"], pn532: ["IRQ", "RST"], tcs3200: ["OE"], mpu6050: ["AD0", "XDA", "XCL", "INT"], laser: ["VCC"], a4988: ["MS1", "MS2", "MS3", "EN", "SLP"], ov7670: ["SCL", "SDA", "VS", "HS", "PCLK", "XCLK", "D0", "D1", "D2", "D3", "D4", "D5", "D6", "D7", "RST", "PWDN"] };
  
  /**
   * Statik devre denetimi (çalıştırmadan). Çalışma zamanındaki gerçek akımlar çözücüden gelir;
+diff --git a/arduino/src/lang/builtins.ts b/arduino/src/lang/builtins.ts
+index 0e76395..1322850 100644
+--- a/arduino/src/lang/builtins.ts
++++ b/arduino/src/lang/builtins.ts
+@@ -131,7 +131,7 @@ export const SUPPORTED_SUMMARY = [
+   "pinMode, digitalWrite, digitalRead, analogWrite (PWM), analogRead",
+   "delay, delayMicroseconds, millis, micros, pulseIn",
+   "map, constrain, min, max, abs, pow, sqrt, sq, sin, cos, tan, floor, ceil, round, random, randomSeed",
+-  "tone / noTone (etkin buzzer: pin %50 görevle sürülür, frekans simüle edilmez; pasif buzzer: çalan frekans gösterilir; ses çıkmaz)",
++  "tone / noTone (etkin buzzer: pin %50 görevle sürülür, frekans simüle edilmez; pasif buzzer: çalan frekans gösterilir ve o frekansta ses çıkar; aktif buzzer ≈2,3 kHz öter)",
+   "F(\"metin\") (yalnızca Serial.print/println içinde; AVR'de flash makrosudur)",
+   "Serial.begin / print / println",
+   "Servo (Servo.h): attach, write, read, detach, attached",
+diff --git a/arduino/src/ui/LICENSE.wokwi-elements b/arduino/src/ui/LICENSE.wokwi-elements
+new file mode 100644
+index 0000000..184ed45
+--- /dev/null
++++ b/arduino/src/ui/LICENSE.wokwi-elements
+@@ -0,0 +1,21 @@
++The MIT License (MIT)
++
++Copyright (c) 2020 Uri Shaked
++
++Permission is hereby granted, free of charge, to any person obtaining a copy
++of this software and associated documentation files (the "Software"), to deal
++in the Software without restriction, including without limitation the rights
++to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
++copies of the Software, and to permit persons to whom the Software is
++furnished to do so, subject to the following conditions:
++
++The above copyright notice and this permission notice shall be included in
++all copies or substantial portions of the Software.
++
++THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
++IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
++FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
++AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
++LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
++OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
++THE SOFTWARE.
+diff --git a/arduino/src/ui/canvas.ts b/arduino/src/ui/canvas.ts
+index 05c65ee..9c40fcc 100644
+--- a/arduino/src/ui/canvas.ts
++++ b/arduino/src/ui/canvas.ts
+@@ -399,7 +399,7 @@ export class CircuitCanvas {
+         this.applyModule(c, g, f);
+       } else if (c.type === "uno") {
+         const l = f?.pins.D13;
+-        dyn("led-L")?.setAttribute("fill", l && l.mode === "output" && l.level >= 0.5 ? "#ffd23f" : "#337");
++        dyn("led-L")?.setAttribute("opacity", l && l.mode === "output" && l.level >= 0.5 ? "1" : "0");
+       }
+     }
+     // Uno pin renkleri: çıkış HIGH turuncu, çıkış LOW mavi, giriş altın
 diff --git a/arduino/src/ui/draw.ts b/arduino/src/ui/draw.ts
-index 5bf5829..b18c00d 100644
+index 5bf5829..0bc150e 100644
 --- a/arduino/src/ui/draw.ts
 +++ b/arduino/src/ui/draw.ts
-@@ -61,13 +61,13 @@ export const BODY_BOX: Record<ComponentType, { x: number; y: number; w: number;
+@@ -1,3 +1,5 @@
++import { WOKWI_PARTS } from "./wokwiParts";
++import { UNO_BOARD_SVG } from "./unoBoard";
+ import { KEYPAD_LAYOUT, LED_COLORS, pinsOf } from "../circuit/catalog";
+ import type { ComponentInstance, ComponentType } from "../circuit/types";
+ import { MODULE_BOXES, drawModule } from "./drawModules";
+@@ -22,7 +24,7 @@ export function colorBands(ohms: number): string[] {
+ }
+ 
+ export const BODY_BOX: Record<ComponentType, { x: number; y: number; w: number; h: number }> = {
+-  uno: { x: -18, y: 0, w: 290, h: 200 },
++  uno: { x: -19, y: 0, w: 344, h: 252 },
+   breadboard: { x: 0, y: 0, w: 372, h: 228 },
+   led: { x: -8, y: -44, w: 28, h: 46 },
+   resistor: { x: -2, y: -8, w: 52, h: 16 },
+@@ -61,23 +63,25 @@ export const BODY_BOX: Record<ComponentType, { x: number; y: number; w: number;
    passivebuzzer: { x: -24, y: -56, w: 62, h: 58 },
    dht11: { x: -10, y: -64, w: 44, h: 78 },
    ttp223: { x: -10, y: -40, w: 44, h: 54 },
@@ -109,7 +248,11 @@ index 5bf5829..b18c00d 100644
    ...MODULE_BOXES,
    ...(NEW3_BOXES as Record<"a4988" | "stepper" | "laser" | "flame" | "voicerec" | "tfmini" | "ov7670" | "esp32" | "esp32cam", { x: number; y: number; w: number; h: number }>),
    ...(NEW_BOXES as Record<"irarray" | "irreceiver" | "mpu6050" | "encmotor" | "esp8266" | "dht22" | "bme280" | "pn532" | "tcs3200" | "ds18b20" | "solarpanel", { x: number; y: number; w: number; h: number }>),
-@@ -77,7 +77,7 @@ export const BODY_BOX: Record<ComponentType, { x: number; y: number; w: number;
+ };
++for (const [t, p] of Object.entries(WOKWI_PARTS)) (BODY_BOX as Record<string, { x: number; y: number; w: number; h: number }>)[t] = p.box;
++
+ 
+ /** 4×4 tuş takımı: tuş (satır r, sütun c) dikdörtgeni yerel koordinatta (x0 + c·cw, y0 + r·ch, w × h). Tıklama testi canvas'ta kullanılır. */
  export const KEYPAD_GEOM = { x0: -1, y0: -104, cw: 22, ch: 22, w: 20, h: 18 };
  
  /** LCD cam penceresi ve karakter hücreleri (yerel koordinat) — canvas.ts canlı güncelleme için de kullanır. */
@@ -118,7 +261,31 @@ index 5bf5829..b18c00d 100644
  export const LCD_COLORS = { off: "#566350", dim: "#8a9b72", on: "#c6ea4f", ink: "#1b2a0b", cell: "#1b2a0b" };
  
  /** Potansiyometre milinin dönme merkezi (yerel koordinat; canlı önizleme de kullanır). */
-@@ -355,19 +355,24 @@ ${label(0, 9, "VCC", "#ff8a80")}${label(12, 9, "OUT")}${label(24, 9, "GND")}`;
+@@ -105,22 +109,7 @@ ${cols}${rows}${holes}`;
+ }
+ 
+ function uno(): string {
+-  const top = pinsOf("uno").filter((p) => p.dy < 20), bottom = pinsOf("uno").filter((p) => p.dy > 150);
+-  const label = (p: { dx: number; dy: number; label: string }, above: boolean) => `<text x="${p.dx}" y="${above ? p.dy - 9 : p.dy + 13}" font-size="6" text-anchor="middle" fill="#e6ffff">${p.label}</text>`;
+-  const ticks = (x: number, y: number, n: number) => Array.from({ length: n }, (_, i) => `<rect x="${x + 2 + i * 6}" y="${y}" width="2.4" height="3" fill="#b9bdc2"/>`).join("");
+-  return `<path d="M0 8 Q0 0 8 0 H262 Q270 0 270 8 V192 Q270 200 262 200 H8 Q0 200 0 192 Z" fill="#1b6da8" stroke="#0f4c7a" stroke-width="1.5"/>
+-<rect x="-16" y="26" width="44" height="38" rx="2" fill="#c8ccd2" stroke="#8d9299"/><rect x="-12" y="31" width="30" height="28" rx="1" fill="#aab0b8"/><rect x="-5" y="38" width="16" height="14" fill="#6f757d"/>
+-<rect x="-14" y="132" width="40" height="38" rx="3" fill="#1c1d20" stroke="#000"/><circle cx="6" cy="151" r="5" fill="#34363b"/>
+-<circle cx="52" cy="30" r="8" fill="#b8bcc2" stroke="#7d8289"/><circle cx="52" cy="30" r="5" fill="#c43434"/>
+-<rect x="62" y="74" width="16" height="16" rx="1" fill="#1a1b1e"/><rect x="86" y="94" width="20" height="7" rx="3.5" fill="#d3d6db" stroke="#9a9ea5" stroke-width=".6"/>
+-<circle cx="52" cy="128" r="9" fill="#202225" stroke="#8d9299" stroke-width="1.4"/><circle cx="52" cy="128" r="4" fill="#3c3f44"/>
+-<rect x="116" y="118" width="94" height="24" rx="2" fill="#17191c" stroke="#000"/><circle cx="121" cy="130" r="2.4" fill="#0a0b0c"/>
+-<g>${ticks(120, 115, 14)}${ticks(120, 142, 14)}</g><text x="166" y="133" font-size="6" text-anchor="middle" fill="#9aa">ATMEGA328P-PU</text>
+-<rect x="234" y="86" width="22" height="14" fill="#1c1d20"/><g fill="#d4af37">${[0, 1, 2].map((i) => `<circle cx="${240 + i * 7}" cy="90" r="1.5"/><circle cx="${240 + i * 7}" cy="96" r="1.5"/>`).join("")}</g>
+-<text x="96" y="62" font-size="15" font-weight="700" fill="#f3ffff" letter-spacing="1">ARDUINO</text><text x="98" y="74" font-size="8" fill="#cff">UNO  R3</text>
+-<g font-size="5.5" fill="#dff"><circle cx="232" cy="34" r="2.6" fill="#337" data-dyn="led-L"/><text x="238" y="36">L</text><circle cx="232" cy="44" r="2.6" fill="#553"/><text x="238" y="46">TX</text><circle cx="232" cy="54" r="2.6" fill="#553"/><text x="238" y="56">RX</text><circle cx="232" cy="64" r="2.6" fill="#3ddc84"/><text x="238" y="66">ON</text></g>
+-<rect x="24" y="0" width="200" height="12" rx="1" fill="#1c1c1c"/><rect x="84" y="188" width="72" height="12" rx="1" fill="#1c1c1c"/><rect x="174" y="188" width="72" height="12" rx="1" fill="#1c1c1c"/>
+-${top.map((p) => label(p, false)).join("")}${bottom.map((p) => label(p, true)).join("")}`;
++  return `<g transform="scale(${(12 / 2.54).toFixed(5)})" font-size="2" font-family="monospace">${UNO_BOARD_SVG}</g>`;
+ }
+ 
+ function led(c: ComponentInstance): string {
+@@ -355,19 +344,24 @@ ${label(0, 9, "VCC", "#ff8a80")}${label(12, 9, "OUT")}${label(24, 9, "GND")}`;
  }
  
  function lcd16x2(): string {
@@ -151,7 +318,7 @@ index 5bf5829..b18c00d 100644
  }
  
  function keypad4x4(): string {
-@@ -407,7 +412,7 @@ function rainsensor(c: ComponentInstance): string {
+@@ -407,7 +401,7 @@ function rainsensor(c: ComponentInstance): string {
  <rect x="30" y="-35" width="14" height="12" rx="1" fill="#2c6fd1" stroke="#1b4a99"/><circle cx="37" cy="-29" r="3.4" fill="#e6e8eb" stroke="#8a8f96"/><line x1="35.4" y1="-30.6" x2="38.6" y2="-27.4" stroke="#555" stroke-width=".8"/>
  <circle cx="12" cy="-30" r="2" fill="#2a4a2a" data-dyn="pw"/><circle cx="20" cy="-30" r="2" fill="#4a2a2a" data-dyn="do"/><text x="12" y="-24" font-size="3" text-anchor="middle" fill="#cfe">PWR</text><text x="20" y="-24" font-size="3" text-anchor="middle" fill="#cfe">DO</text>
  <text x="2" y="-13" font-size="4.4" fill="#d6ffd9">YAĞMUR</text>
@@ -160,7 +327,7 @@ index 5bf5829..b18c00d 100644
  }
  
  function irsensor(c: ComponentInstance): string {
-@@ -438,14 +443,14 @@ ${label(0, 9, "VCC", "#ff8a80", 4.4)}${label(12, 9, "GND", "#bbb", 4.4)}${label(
+@@ -438,17 +432,39 @@ ${label(0, 9, "VCC", "#ff8a80", 4.4)}${label(12, 9, "GND", "#bbb", 4.4)}${label(
  function hmc5883l(c: ComponentInstance): string {
    const h = Math.round(c.props.heading ?? 0);
    const ticks = [0, 90, 180, 270].map((a) => `<line x1="18" y1="-44" x2="18" y2="-41" stroke="#e8def8" stroke-width="1" transform="rotate(${a} 18 -30)"/>`).join("");
@@ -175,9 +342,34 @@ index 5bf5829..b18c00d 100644
  <text x="44" y="-10.8" font-size="5" text-anchor="end" fill="#e8def8" font-weight="700" data-dyn="hd">${h}°</text><text x="-1" y="-10.8" font-size="3.6" fill="#d6c8ff">GY-271</text>
 -${label(0, 9, "VCC", "#ff8a80", 4.2)}${label(12, 9, "GND", "#bbb", 4.2)}${label(24, 9, "SCL", "#bbb", 4.2)}${label(36, 9, "SDA", "#bbb", 4.2)}`;
 +${label(0, 9, "VCC", "#ff8a80", 4.2)}${label(12, 9, "GND", "#bbb", 4.2)}${label(24, 9, "SCL", "#bbb", 4.2)}${label(36, 9, "SDA", "#bbb", 4.2)}${label(48, 9, "DRDY", "#bbb", 3.6)}`;
++}
++
++/** Wokwi gövdesi + eski çizimin canlı katmanları (ışık, ses dalgası, durum yazısı). */
++function wokwiBody(c: ComponentInstance, old: string): string {
++  const wk = WOKWI_PARTS[c.type];
++  let svg = wk.svg;
++  if (c.type === "led") {
++    const col = (LED_COLORS[c.props.color ?? "red"] ?? LED_COLORS.red).css;
++    // ışıma Wokwi kubbesinin içinde (çizim birimiyle) durur
++    svg = svg.replace("__COL__", col).replace(/<\/g>$/, `<circle cx="7.09" cy="9" r="9" fill="${col}" filter="url(#wkled-light2)" opacity="0" data-dyn="glow" pointer-events="none"></circle></g>`);
++  }
++  const keep = c.type === "servo" || c.type === "led" ? [] : ["glow", "waves", "status", "tonebox", "hz"];
++  const parts: string[] = [];
++  for (const m of old.matchAll(/<(g|text)\b[^>]*data-dyn="([\w-]+)"[^>]*>[\s\S]*?<\/\1>|<(\w+)\b[^>]*data-dyn="([\w-]+)"[^>]*\/>/g)) {
++    if (keep.includes(m[2] ?? m[4])) parts.push(m[0]);
++  }
++  return svg + parts.join("");
  }
  
  export function drawBody(c: ComponentInstance): string {
++  const old = drawBodyOld(c);
++  return WOKWI_PARTS[c.type] ? wokwiBody(c, old) : old;
++}
++
++function drawBodyOld(c: ComponentInstance): string {
+   switch (c.type) {
+     case "uno": return uno();
+     case "breadboard": return breadboard(c);
 diff --git a/arduino/src/ui/drawModules.ts b/arduino/src/ui/drawModules.ts
 index fdd3674..db5b50a 100644
 --- a/arduino/src/ui/drawModules.ts
@@ -389,11 +581,121 @@ index eb04589..cf4017b 100644
  }
  
  function voicerec(c: ComponentInstance): string {
+diff --git a/arduino/src/ui/liveControls.ts b/arduino/src/ui/liveControls.ts
+new file mode 100644
+index 0000000..edbb460
+--- /dev/null
++++ b/arduino/src/ui/liveControls.ts
+@@ -0,0 +1,69 @@
++import type { ComponentInstance } from "../circuit/types";
++
++/** Simülasyon sırasında tuvalin köşesinde açılan canlı denetim paneli. HC-SR04 için Tinkercad'deki gibi bir algılama
++ *  konisi çizer; koni içindeki hedef sürüklenince engel mesafesi anında değişir (2–400 cm). */
++const NS = "http://www.w3.org/2000/svg";
++const W = 200, H = 150, OX = W / 2, OY = H - 22, R0 = 14, R1 = 118, HALF = 15 * Math.PI / 180, MIN = 2, MAX = 400;
++const el = (n: string, a: Record<string, string | number>) => { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, String(a[k])); return e; };
++const cmToR = (cm: number) => R0 + (Math.min(MAX, Math.max(MIN, cm)) - MIN) / (MAX - MIN) * (R1 - R0);
++const rToCm = (r: number) => Math.round(MIN + (Math.min(R1, Math.max(R0, r)) - R0) / (R1 - R0) * (MAX - MIN));
++
++export class LiveControls {
++  readonly panel = document.createElement("div");
++  private off = new Map<string, number>(); // hedefin koni eksenine göre açısı (yalnızca görsel)
++
++  constructor(host: HTMLElement, private hooks: { live(id: string, cm: number): void; commit(id: string, cm: number): void }) {
++    this.panel.className = "hidden absolute top-2 right-2 z-20 flex flex-col gap-2 rounded-xl bg-surface-container-lowest/95 shadow-lg border border-outline-variant p-2 font-label-md text-on-surface";
++    this.panel.setAttribute("aria-label", "Canlı sensör denetimi");
++    host.append(this.panel);
++  }
++
++  show(components: ComponentInstance[]) {
++    const us = components.filter((c) => c.type === "hcsr04");
++    this.panel.replaceChildren();
++    if (!us.length) return this.hide();
++    for (const c of us) this.panel.append(this.sensor(c));
++    this.panel.classList.remove("hidden");
++  }
++
++  hide() { this.panel.classList.add("hidden"); this.panel.replaceChildren(); }
++
++  private sensor(c: ComponentInstance) {
++    const box = document.createElement("div");
++    const title = document.createElement("div");
++    title.className = "text-xs text-on-surface-variant px-1";
++    title.textContent = `${c.id} · HC-SR04 — hedefi sürükle`;
++    const svg = el("svg", { width: W, height: H, viewBox: `0 0 ${W} ${H}`, style: "touch-action:none;cursor:grab;display:block" }) as SVGSVGElement;
++    const p = (r: number, a: number) => `${OX + r * Math.sin(a)} ${OY - r * Math.cos(a)}`;
++    svg.append(el("path", { d: `M${OX} ${OY} L${p(R1, -HALF)} A${R1} ${R1} 0 0 1 ${p(R1, HALF)} Z`, fill: "#10b981", "fill-opacity": 0.14, stroke: "#10b981", "stroke-opacity": 0.35 }));
++    for (const cm of [100, 200, 300]) svg.append(el("path", { d: `M${p(cmToR(cm), -HALF)} A${cmToR(cm)} ${cmToR(cm)} 0 0 1 ${p(cmToR(cm), HALF)}`, fill: "none", stroke: "#10b981", "stroke-opacity": 0.3, "stroke-dasharray": "2 3" }));
++    svg.append(el("rect", { x: OX - 26, y: OY + 2, width: 52, height: 16, rx: 3, fill: "#1f6fb2" }));
++    svg.append(el("circle", { cx: OX - 13, cy: OY + 10, r: 6, fill: "#c9ced6", stroke: "#555" }), el("circle", { cx: OX + 13, cy: OY + 10, r: 6, fill: "#c9ced6", stroke: "#555" }));
++    const beamL = el("line", { stroke: "#10b981", "stroke-dasharray": "3 3", "stroke-opacity": 0.7 }), beamR = el("line", { stroke: "#10b981", "stroke-dasharray": "3 3", "stroke-opacity": 0.7 });
++    const dot = el("circle", { r: 9, fill: "#0e9f9a", stroke: "#064e4b", "stroke-width": 2 });
++    const label = el("text", { x: OX, y: 14, "text-anchor": "middle", "font-size": 13, "font-weight": 700, fill: "currentColor" });
++    svg.append(beamL, beamR, dot, label);
++    let cm = Math.round(c.props.distanceCm ?? 50);
++    const draw = () => {
++      const r = cmToR(cm), a = this.off.get(c.id) ?? 0, x = OX + r * Math.sin(a), y = OY - r * Math.cos(a);
++      dot.setAttribute("cx", String(x)); dot.setAttribute("cy", String(y));
++      for (const [b, sx] of [[beamL, OX - 13], [beamR, OX + 13]] as const) { b.setAttribute("x1", String(sx)); b.setAttribute("y1", String(OY + 2)); b.setAttribute("x2", String(x)); b.setAttribute("y2", String(y + 9)); }
++      label.textContent = `${cm} cm  /  ${(cm / 2.54).toFixed(1)} in`;
++    };
++    draw();
++    let drag = false;
++    const move = (e: PointerEvent) => {
++      const b = svg.getBoundingClientRect(), x = (e.clientX - b.left) * W / b.width - OX, y = OY - (e.clientY - b.top) * H / b.height;
++      this.off.set(c.id, Math.max(-HALF, Math.min(HALF, Math.atan2(x, Math.max(1, y)))));
++      cm = rToCm(Math.hypot(x, y));
++      draw();
++      this.hooks.live(c.id, cm);
++    };
++    svg.addEventListener("pointerdown", (e) => { drag = true; svg.setPointerCapture(e.pointerId); svg.style.cursor = "grabbing"; move(e); });
++    svg.addEventListener("pointermove", (e) => { if (drag) move(e); });
++    const end = () => { if (!drag) return; drag = false; svg.style.cursor = "grab"; this.hooks.commit(c.id, cm); };
++    svg.addEventListener("pointerup", end); svg.addEventListener("pointercancel", end);
++    box.append(title, svg);
++    return box;
++  }
++}
 diff --git a/arduino/src/ui/main.ts b/arduino/src/ui/main.ts
-index 7c55b75..6a457c8 100644
+index 7c55b75..ec84a7e 100644
 --- a/arduino/src/ui/main.ts
 +++ b/arduino/src/ui/main.ts
-@@ -216,7 +216,7 @@ async function boot() {
+@@ -1,3 +1,5 @@
++import { SimSound } from "./simSound";
++import { LiveControls } from "./liveControls";
+ import { createDebugPanel, openCircuitTests, openLogicPanel } from "./simulationTools";
+ import type { DebugSnapshot } from "../sim/session";
+ import { CATALOG, KEYPAD_LAYOUT, LED_COLORS, rotatePoint } from "../circuit/catalog";
+@@ -106,6 +108,12 @@ async function boot() {
+ 
+   const state = new ArduinoEditorState(doc);
+   const canvasHost = q("canvas");
++  // ---- simülasyon sesi ve canlı sensör denetimi ----
++  const simSound = new SimSound();
++  const liveControls = new LiveControls(canvasHost, {
++    live: (id, cm) => { sim.setProps(id, { distanceCm: cm }); canvas.previewProps(id, { distanceCm: cm }); },
++    commit: (id, cm) => { sim.setProps(id, { distanceCm: cm }); },
++  });
+   const hoverEl = q("hover"), msgEl = q("msg");
+   let msgTimer = 0;
+   const message = (t: string) => { msgEl.textContent = t; msgEl.classList.remove("hidden"); window.clearTimeout(msgTimer); msgTimer = window.setTimeout(() => msgEl.classList.add("hidden"), 3500); };
+@@ -149,6 +157,7 @@ async function boot() {
+     },
+     onFrame(frame, timeMs) {
+       canvas.applyFrame(frame);
++      simSound.update(frame);
+       lastFrame = frame;
+       voltageTool?.sample(frame);
+       showModule(frame);
+@@ -189,6 +198,7 @@ async function boot() {
+       q("runicon").textContent = r ? "stop" : "play_arrow";
+       q("runtext").textContent = r ? "Durdur" : "Simülasyonu Başlat";
+       simDot.className = `w-2 h-2 rounded-full ${r ? "bg-[#10B981] animate-pulse" : "bg-outline"}`;
++      if (r) liveControls.show(state.circuit.components); else { liveControls.hide(); simSound.stop(); }
+       if (!r) { voltageTool?.stopped(); simText.textContent = finished ? "Bitti / hata" : "Durdu"; canvas.applyFrame(null); simSnapshotDirty = false; issuesSim.clear(); renderIssues(); }
+     },
+   });
+@@ -216,7 +226,7 @@ async function boot() {
    };
    const artwork = new CircuitCanvas(canvasHost, state, canvasHooks);
    let canvas: CircuitCanvas | CircuitScene = artwork;
@@ -402,3 +704,379 @@ index 7c55b75..6a457c8 100644
      const { CircuitScene } = await import("./circuit3d");
      canvas = new CircuitScene(canvasHost, state, canvasHooks, artwork);
      artwork.useAsArtwork();
+@@ -489,6 +499,7 @@ async function boot() {
+     serialTotal = 0;
+     q("serialcount").textContent = "";
+     simSnapshotDirty = false;
++    simSound.unlock(); // tarayıcı sesi yalnızca kullanıcı tıklamasıyla açar
+     sim.start(editor.value, state.circuit);
+   });
+   let observedCircuit = state.circuit;
+@@ -576,6 +587,15 @@ async function boot() {
+   q("zoomin").addEventListener("click", () => canvas.zoomBy(1.25));
+   q("zoomout").addEventListener("click", () => canvas.zoomBy(0.8));
+   q("fit").addEventListener("click", () => canvas.fit());
++  {
++    const snd = document.createElement("button");
++    snd.type = "button";
++    snd.className = "h-8 px-2 rounded-lg bg-surface-container-high text-on-surface font-label-md shrink-0";
++    const paint = () => { snd.textContent = simSound.muted ? "Ses kapalı" : "Ses açık"; snd.setAttribute("aria-pressed", String(!simSound.muted)); };
++    snd.addEventListener("click", () => { simSound.setMuted(!simSound.muted); paint(); });
++    paint();
++    q("fit").after(snd);
++  }
+   qa("[data-wirecolor]").forEach((b) => b.addEventListener("click", () => { canvas.setWireColor(b.dataset.wirecolor!); qa("[data-wirecolor]").forEach((x) => x.classList.toggle("ring-2", x === b)); }));
+   qa("[data-wirecolor]")[0]?.classList.add("ring-2");
+ 
+diff --git a/arduino/src/ui/simSound.ts b/arduino/src/ui/simSound.ts
+new file mode 100644
+index 0000000..5e6402a
+--- /dev/null
++++ b/arduino/src/ui/simSound.ts
+@@ -0,0 +1,60 @@
++import type { SimFrame } from "../sim/board";
++
++/** Simülasyon sesi: aktif buzzer sabit ~2,3 kHz, pasif buzzer tone() frekansında çalar (Web Audio, kare dalga). */
++export class SimSound {
++  private ctx: AudioContext | null = null;
++  private master: GainNode | null = null;
++  private voices = new Map<string, { osc: OscillatorNode; gain: GainNode }>();
++  muted = false;
++
++  /** Tarayıcı sesi yalnızca kullanıcı hareketinden sonra açar: "Simülasyonu Başlat" tıklamasında çağrılır. */
++  unlock() {
++    try {
++      if (!this.ctx) {
++        const AC = window.AudioContext ?? (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
++        if (!AC) return;
++        this.ctx = new AC();
++        this.master = this.ctx.createGain();
++        this.master.gain.value = this.muted ? 0 : 0.08;
++        this.master.connect(this.ctx.destination);
++      }
++      void this.ctx.resume();
++    } catch { this.ctx = null; }
++  }
++
++  setMuted(m: boolean) {
++    this.muted = m;
++    if (this.master && this.ctx) this.master.gain.setTargetAtTime(m ? 0 : 0.08, this.ctx.currentTime, 0.01);
++  }
++
++  update(frame: SimFrame | null) {
++    if (!this.ctx || !this.master) return;
++    const want = new Map<string, number>();
++    if (frame) {
++      frame.buzzers.forEach((b, id) => { if (b.sounding) want.set(id, 2300); });
++      frame.tones.forEach((t, id) => { if (t.sounding && t.freq > 0) want.set(id, t.freq); });
++    }
++    const now = this.ctx.currentTime;
++    for (const [id, v] of this.voices) if (!want.has(id)) {
++      v.gain.gain.setTargetAtTime(0, now, 0.005);
++      v.osc.stop(now + 0.05);
++      this.voices.delete(id);
++    }
++    for (const [id, f] of want) {
++      let v = this.voices.get(id);
++      if (!v) {
++        const osc = this.ctx.createOscillator(), gain = this.ctx.createGain();
++        osc.type = "square";
++        gain.gain.value = 0;
++        osc.connect(gain).connect(this.master);
++        osc.start();
++        gain.gain.setTargetAtTime(1, now, 0.003);
++        v = { osc, gain };
++        this.voices.set(id, v);
++      }
++      v.osc.frequency.setTargetAtTime(Math.min(20000, Math.max(20, f)), now, 0.002);
++    }
++  }
++
++  stop() { this.update(null); }
++}
+diff --git a/arduino/src/ui/unoBoard.ts b/arduino/src/ui/unoBoard.ts
+new file mode 100644
+index 0000000..3eb4578
+--- /dev/null
++++ b/arduino/src/ui/unoBoard.ts
+@@ -0,0 +1,266 @@
++/**
++ * Arduino Uno R3 kart çizimi (mm birimli, viewBox -4 0 72.58 53.34).
++ * Kaynak: wokwi-elements 1.9.2, arduino-uno-element — MIT Lisansı, Copyright (c) 2020 Uri Shaked.
++ * https://github.com/wokwi/wokwi-elements — lisans metni: LICENSE.wokwi-elements
++ */
++export const UNO_BOARD_SVG = `
++<defs>
++<g id="wku-led-body" fill="#eee">
++<rect x="0" y="0" height="1.2" width="2.6" fill="#c6c6c6" />
++<rect x="0.6" y="-0.1" width="1.35" height="1.4" stroke="#aaa" stroke-width="0.05" />
++</g>
++</defs>
++<filter id="wku-ledFilter" x="-0.8" y="-0.8" height="2.2" width="2.8">
++<feGaussianBlur stdDeviation="0.5" />
++</filter>
++<pattern id="wku-pins-female" width="2.54" height="2.54" patternUnits="userSpaceOnUse">
++<rect x="0" y="0" width="2.54" height="2.54" fill="#333"></rect>
++<rect x="1.079" y="0.896" width="0.762" height="0.762" style="fill: #191919"></rect>
++<path
++transform="translate(1.079, 1.658) rotate(180 0 0)"
++d="m 0 0 v 0.762 l 0.433,0.433 c 0.046,-0.046 0.074,-0.109 0.074,-0.179 v -1.27 c 0,-0.070 -0.028,-0.133 -0.074,-0.179 z"
++style="opacity: 0.25"
++></path>
++<path
++transform="translate(1.841, 1.658) rotate(90 0 0)"
++d="m 0 0 v 0.762 l 0.433,0.433 c 0.046,-0.046 0.074,-0.109 0.074,-0.179 v -1.27 c 0,-0.070 -0.028,-0.133 -0.074,-0.179 z"
++style="opacity: 0.3; fill: #fff"
++></path>
++<path
++transform="translate(1.841, 0.896)"
++d="m 0 0 v 0.762 l 0.433,0.433 c 0.046,-0.046 0.074,-0.109 0.074,-0.179 v -1.27 c 0,-0.070 -0.028,-0.133 -0.074,-0.179 z"
++style="opacity: 0.15; fill: #fff"
++></path>
++<path
++transform="translate(1.079, 0.896) rotate(270 0 0)"
++d="m 0 0 v 0.762 l 0.433,0.433 c 0.046,-0.046 0.074,-0.109 0.074,-0.179 v -1.27 c 0,-0.070 -0.028,-0.133 -0.074,-0.179 z"
++style="opacity: 0.35"
++></path>
++</pattern>
++<pattern id="wku-pin-male" width="2.54" height="4.80" patternUnits="userSpaceOnUse">
++<rect ry="0.3" rx="0.3" width="2.12" height="4.80" fill="#565656" />
++<ellipse cx="1" cy="1.13" rx="0.5" ry="0.5" fill="#aaa"></ellipse>
++<ellipse cx="1" cy="3.67" rx="0.5" ry="0.5" fill="#aaa"></ellipse>
++</pattern>
++<pattern id="wku-mcu-leads" width="2.54" height="0.508" patternUnits="userSpaceOnUse">
++<path
++d="M 0.254,0 C 0.114,0 0,0.114 0,0.254 v 0 c 0,0.139 0,0.253 0,0.253 h 1.523 c 0,0 0,-0.114 0,-0.253 v 0 C 1.523,0.114 1.409,0 1.269,0 Z"
++fill="#ddd"
++/>
++</pattern>
++<!-- PCB -->
++<path
++d="m0.999 0a1 1 0 0 0-0.999 0.999v51.34a1 1 0 0 0 0.999 0.999h64.04a1 1 0 0 0 0.999-0.999v-1.54l2.539-2.539v-32.766l-2.539-2.539v-11.43l-1.524-1.523zm14.078 0.835h0.325l0.212 0.041h0l0.105 0.021 0.300 0.124 0.270 0.180 0.229 0.229 0.180 0.270 0.017 0.042 0.097 0.234 0.01 0.023 0.050 0.252 0.013 0.066v0.325l-0.063 0.318-0.040 0.097-0.083 0.202-0 0.001-0.180 0.270-0.229 0.229-0.270 0.180-0.300 0.124-0.106 0.020-0.212 0.042h-0.325l-0.212-0.042-0.106-0.020-0.300-0.124-0.270-0.180-0.229-0.229-0.180-0.270-0 -0.001-0.083-0.202-0.040-0.097-0.063-0.318v-0.325l0.013-0.066 0.050-0.252 0.01-0.023 0.097-0.234 0.017-0.042 0.180-0.270 0.229-0.229 0.270-0.180 0.300-0.124 0.105-0.021zm50.799 15.239h0.325l0.212 0.042 0.105 0.021 0.300 0.124 0.270 0.180 0.229 0.229 0.180 0.270 0.014 0.035 0.110 0.264 0.01 0.051 0.053 0.267v0.325l-0.03 0.152-0.033 0.166-0.037 0.089-0.079 0.191-0 0.020-0.180 0.270-0.229 0.229-0.270 0.180-0.071 0.029-0.228 0.094-0.106 0.021-0.212 0.042h-0.325l-0.212-0.042-0.106-0.021-0.228-0.094-0.071-0.029-0.270-0.180-0.229-0.229-0.180-0.270-0 -0.020-0.079-0.191-0.036-0.089-0.033-0.166-0.030-0.152v-0.325l0.053-0.267 0.010-0.051 0.109-0.264 0.014-0.035 0.180-0.270 0.229-0.229 0.270-0.180 0.300-0.124 0.105-0.021zm0 27.94h0.325l0.180 0.036 0.138 0.027 0.212 0.087 0.058 0.024 0.029 0.012 0.270 0.180 0.229 0.229 0.180 0.270 0.124 0.300 0.063 0.319v0.325l-0.063 0.318-0.124 0.300-0.180 0.270-0.229 0.229-0.270 0.180-0.300 0.124-0.106 0.021-0.212 0.042h-0.325l-0.212-0.042-0.105-0.021-0.300-0.124-0.270-0.180-0.229-0.229-0.180-0.270-0.124-0.300-0.063-0.318v-0.325l0.063-0.319 0.124-0.300 0.180-0.270 0.229-0.229 0.270-0.180 0.029-0.012 0.058-0.024 0.212-0.087 0.137-0.027zm-52.07 5.080h0.325l0.212 0.041 0.106 0.021 0.300 0.124 0.270 0.180 0.229 0.229 0.121 0.182 0.058 0.087h0l0.114 0.275 0.01 0.023 0.063 0.318v0.325l-0.035 0.179-0.027 0.139-0.01 0.023-0.114 0.275h-0l-0.180 0.270-0.229 0.229-0.270 0.180-0.300 0.124-0.106 0.020-0.212 0.042h-0.325l-0.212-0.042-0.105-0.020-0.300-0.124-0.270-0.180-0.229-0.229-0.180-0.270-0.114-0.275-0.01-0.023-0.027-0.139-0.036-0.179v-0.325l0.063-0.318 0.01-0.023 0.114-0.275 0.058-0.087 0.121-0.182 0.229-0.229 0.270-0.180 0.300-0.124 0.105-0.021z"
++fill="#2b6b99"
++/>
++<!-- reset button -->
++<rect x="3.816" y="1.4125" width="6.2151" height="6.0268" fill="#9b9b9b" />
++<g fill="#e6e6e6">
++<rect x="2.1368" y="1.954" width="1.695" height=".84994" />
++<rect x="2.121" y="3.8362" width="1.695" height=".84994" />
++<rect x="2.0974" y="5.8608" width="1.695" height=".84994" />
++<rect x="10.031" y="6.0256" width="1.695" height=".84994" />
++<rect x="10.008" y="1.9528" width="1.695" height=".84994" />
++</g>
++<circle
++id="wku-reset-button"
++cx="6.9619"
++cy="4.5279"
++r="1.5405"
++fill="#960000"
++stroke="#777"
++stroke-width="0.15"
++tabindex="0"
++/>
++<!-- USB Connector -->
++<g style="fill:#b3b2b2;stroke:#b3b2b2;stroke-width:0.010">
++<ellipse cx="3.84" cy="9.56" rx="1.12" ry="1.03" />
++<ellipse cx="3.84" cy="21.04" rx="1.12" ry="1.03" />
++<g fill="#000">
++<rect width="11" height="11.93" x="-0.05" y="9.72" rx="0.2" ry="0.2" opacity="0.24" />
++</g>
++<rect x="-4" y="9.37" height="11.85" width="14.46" />
++<rect x="-4" y="9.61" height="11.37" width="14.05" fill="#706f6f" />
++<rect x="-4" y="9.71" height="11.17" width="13.95" fill="#9d9d9c" />
++</g>
++<!-- Power jack -->
++<g stroke-width=".254" fill="black">
++<path
++d="m-2.58 48.53v2.289c0 0.279 0.228 0.508 0.508 0.508h1.722c0.279 0 0.508-0.228 0.508-0.508v-2.289z"
++fill="#252728"
++opacity=".3"
++/>
++<path
++d="m11.334 42.946c0-0.558-0.509-1.016-1.132-1.016h-10.043v9.652h10.043c0.622 0 1.132-0.457 1.132-1.016z"
++opacity=".3"
++/>
++<path
++d="m-2.072 40.914c-0.279 0-0.507 0.204-0.507 0.454v8.435c0 0.279 0.228 0.507 0.507 0.507h1.722c0.279 0 0.507-0.228 0.507-0.507v-8.435c0-0.249-0.228-0.454-0.507-0.454z"
++/>
++<path
++d="m-2.58 48.784v1.019c0 0.279 0.228 0.508 0.508 0.508h1.722c0.279 0 0.508-0.228 0.508-0.508v-1.019z"
++opacity=".3"
++/>
++<path
++d="m11.334 43.327c0.139 0 0.254 0.114 0.254 0.254v4.064c0 0.139-0.114 0.254-0.254 0.254"
++/>
++<path
++d="m11.334 42.438c0-0.558-0.457-1.016-1.016-1.016h-10.16v8.382h10.16c0.558 0 1.016-0.457 1.016-1.016z"
++/>
++<path
++d="m10.064 49.804h-9.906v-8.382h1.880c-1.107 0-1.363 1.825-1.363 3.826 0 1.765 1.147 3.496 3.014 3.496h6.374z"
++opacity=".3"
++/>
++<rect x="10.064" y="41.422" width=".254" height="8.382" fill="#ffffff" opacity=".2" />
++<path
++d="m10.318 48.744v1.059c0.558 0 1.016-0.457 1.016-1.016v-0.364c0 0.313-1.016 0.320-1.016 0.320z"
++opacity=".3"
++/>
++</g>
++<!-- Pin Headers -->
++<g transform="translate(17.497 1.27)">
++<rect width="25.78" height="2.54" fill="url(#wku-pins-female)"></rect>
++</g>
++<g transform="translate(44.421 1.27)">
++<rect width="20.7" height="2.54" fill="url(#wku-pins-female)"></rect>
++</g>
++<g transform="translate(26.641 49.53)">
++<rect width="20.7" height="2.54" fill="url(#wku-pins-female)"></rect>
++</g>
++<g transform="translate(49.501 49.53)">
++<rect width="15.62" height="2.54" fill="url(#wku-pins-female)"></rect>
++</g>
++<!-- MCU -->
++<g>
++<path
++d="m64.932 41.627h-36.72c-0.209 0-0.379-0.170-0.379-0.379v-8.545c0-0.209 0.170-0.379 0.379-0.379h36.72c0.209 0 0.379 0.170 0.379 0.379v8.545c0 0.209-0.169 0.379-0.379 0.379z"
++fill="#292c2d"
++/>
++<path
++d="m65.019 40.397c0 0.279-0.228 0.508-0.508 0.508h-35.879c-0.279 0-0.507 0.025-0.507-0.254v-6.338c0-0.279 0.228-0.508 0.507-0.508h35.879c0.279 0 0.508 0.228 0.508 0.508z"
++opacity=".3"
++/>
++<path
++d="m65.019 40.016c0 0.279-0.228 0.508-0.508 0.508h-35.879c-0.279 0-0.507 0.448-0.507-0.508v-6.084c0-0.279 0.228-0.508 0.507-0.508h35.879c0.279 0 0.508 0.228 0.508 0.508z"
++fill="#3c4042"
++/>
++<rect
++transform="translate(29.205, 32.778)"
++fill="url(#wku-mcu-leads)"
++height="0.508"
++width="35.56"
++></rect>
++<rect
++transform="translate(29.205, 41.159) scale(1 -1)"
++fill="url(#wku-mcu-leads)"
++height="0.508"
++width="35.56"
++></rect>
++<g fill="#252728">
++<circle cx="33.269" cy="36.847" r="1" />
++<circle cx="59.939" cy="36.847" r="1" />
++<path d="M65 38.05a1.13 1.13 0 010-2.26v2.27z" />
++</g>
++</g>
++<!-- Programming Headers -->
++<g transform="translate(14.1 4.4)">
++<rect width="7" height="4.80" fill="url(#wku-pin-male)" />
++</g>
++<g transform="translate(63 27.2) rotate(270 0 0)">
++<rect width="7" height="4.80" fill="url(#wku-pin-male)" />
++</g>
++<!-- LEDs -->
++<g transform="translate(57.3, 16.21)">
++<use xlink:href="#wku-led-body" />
++</g>
++<text fill="#fff">
++<tspan x="60.88" y="17.5">ON</tspan>
++</text>
++<g transform="translate(26.87,11.69)">
++<use xlink:href="#wku-led-body" />
++<circle cx="1.3" cy="0.55" r="1.3" fill="#ff8080" filter="url(#wku-ledFilter)"  data-dyn="led-L" opacity="0"/>
++</g>
++<g transform="translate(26.9, 16.2)">
++<use xlink:href="#wku-led-body" />
++</g>
++<g transform="translate(26.9, 18.5)">
++<use xlink:href="#wku-led-body" />
++</g>
++<text fill="#fff" style="text-anchor: end">
++<tspan x="26.5" y="13">L</tspan>
++<tspan x="26.5" y="17.5">TX</tspan>
++<tspan x="26.5" y="19.8">RX</tspan>
++<tspan x="26.5" y="20">&#160;</tspan>
++</text>
++<!-- Pin Labels -->
++<rect x="28.27" y="10.34" width="36.5" height="0.16" fill="#fff"></rect>
++<text fill="#fff" style="font-weight: 900">
++<tspan x="40.84" y="9.48">DIGITAL (PWM ~)</tspan>
++</text>
++<text
++transform="translate(22.6 4) rotate(270 0 0)"
++fill="#fff"
++style="font-size: 2px; text-anchor: end; font-family: monospace"
++>
++<tspan x="0" dy="2.54">AREF</tspan>
++<tspan x="0" dy="2.54">GND</tspan>
++<tspan x="0" dy="2.54">13</tspan>
++<tspan x="0" dy="2.54">12</tspan>
++<tspan x="0" dy="2.54">~11</tspan>
++<tspan x="0" dy="2.54">~10</tspan>
++<tspan x="0" dy="2.54">~9</tspan>
++<tspan x="0" dy="2.54">8</tspan>
++<tspan x="0" dy="4.08">7</tspan>
++<tspan x="0" dy="2.54">~6</tspan>
++<tspan x="0" dy="2.54">~5</tspan>
++<tspan x="0" dy="2.54">4</tspan>
++<tspan x="0" dy="2.54">~3</tspan>
++<tspan x="0" dy="2.54">2</tspan>
++<tspan x="0" dy="2.54">TX→1</tspan>
++<tspan x="0" dy="2.54">RX←0</tspan>
++<tspan x="0" dy="2.54">&#160;</tspan>
++</text>
++<rect x="33.90" y="42.76" width="12.84" height="0.16" fill="#fff"></rect>
++<rect x="49.48" y="42.76" width="14.37" height="0.16" fill="#fff"></rect>
++<text fill="#fff" style="font-weight: 900">
++<tspan x="41" y="44.96">POWER</tspan>
++<tspan x="53.5" y="44.96">ANALOG IN</tspan>
++</text>
++<text transform="translate(29.19 49) rotate(270 0 0)" fill="#fff" style="font-weight: 700">
++<tspan x="0" dy="2.54">IOREF</tspan>
++<tspan x="0" dy="2.54">RESET</tspan>
++<tspan x="0" dy="2.54">3.3V</tspan>
++<tspan x="0" dy="2.54">5V</tspan>
++<tspan x="0" dy="2.54">GND</tspan>
++<tspan x="0" dy="2.54">GND</tspan>
++<tspan x="0" dy="2.54">Vin</tspan>
++<tspan x="0" dy="4.54">A0</tspan>
++<tspan x="0" dy="2.54">A1</tspan>
++<tspan x="0" dy="2.54">A2</tspan>
++<tspan x="0" dy="2.54">A3</tspan>
++<tspan x="0" dy="2.54">A4</tspan>
++<tspan x="0" dy="2.54">A5</tspan>
++</text>
++<!-- Logo -->
++<path
++style="fill:none;stroke:#fff;stroke-width:1.03"
++d="m 34.21393,12.01079 c -1.66494,-0.13263 -3.06393,1.83547 -2.37559,3.36182 0.66469,1.65332 3.16984,2.10396 4.36378,0.77797 1.15382,-1.13053 1.59956,-2.86476 3.00399,-3.75901 1.43669,-0.9801 3.75169,-0.0547 4.02384,1.68886 0.27358,1.66961 -1.52477,3.29596 -3.15725,2.80101 -1.20337,-0.27199 -2.06928,-1.29866 -2.56193,-2.37788 -0.6046,-1.0328 -1.39499,-2.13327 -2.62797,-2.42367 -0.2191,-0.0497 -0.44434,-0.0693 -0.66887,-0.0691 z"
++/>
++<path
++style="fill:none;stroke:#fff;stroke-width:0.56"
++d="m 39.67829,14.37519 h 1.75141 m -0.89321,-0.8757 v 1.7514 m -7.30334,-0.8757 h 2.10166"
++/>
++<text x="31" y="20.2" style="font-size:2.8px;font-weight:bold;line-height:1.25;fill:#fff">
++ARDUINO
++</text>
++<rect
++style="fill:none;stroke:#fff;stroke-width:0.1;stroke-dasharray:0.1, 0.1"
++width="11"
++height="5.45"
++x="45.19"
++y="11.83"
++rx="1"
++ry="1"
++/>
++<text x="46.5" y="16" style="font-size:5px; line-height:1.25" fill="#fff">UNO</text>
++`;
+diff --git a/arduino/src/ui/wokwiParts.ts b/arduino/src/ui/wokwiParts.ts
+new file mode 100644
+index 0000000..d214d18
+--- /dev/null
++++ b/arduino/src/ui/wokwiParts.ts
+@@ -0,0 +1,8 @@
++/**
++ * Gerçekçi parça çizimleri: wokwi-elements 1.9.2 (MIT Lisansı, Copyright (c) 2020 Uri Shaked,
++ * https://github.com/wokwi/wokwi-elements, lisans: LICENSE.wokwi-elements). Tarayıcıda çizilen SVG'ler
++ * 2,54 mm = 12 px ölçeğine getirildi, pinler breadboard sırasına döndürüldü; ilk pin (0,0).
++ * Bu dosya araçla üretilir (tools/arduino/wokwi-uret.py), elle düzenleme.
++ */
++export interface WokwiPart { svg: string; pins: [string, number][]; box: { x: number; y: number; w: number; h: number } }
++export const WOKWI_PARTS: Record<string, WokwiPart> = {"servo": {"svg": "<g transform=\"translate(-62.50 0.00) rotate(270) scale(1.24999 1.24999) translate(-0.0 -0.0)\">         <defs>           <g id=\"wkservo-pin\">             <rect x=\"0\" y=\"-1.91\" width=\"3.72\" height=\"3.71\"></rect>             <path d=\"m2.026 -1.91h13.532l-13.425 0.51865z\"></path>             <path d=\"m2.026 1.80h13.532l-13.425-0.50702z\"></path>             <rect fill=\"#ccc\" x=\"0.33\" y=\"-1.23\" width=\"3.04\" height=\"2.46\" rx=\".15\"></rect>           </g>         </defs>         <g stroke-width=\"2.7\" fill=\"none\">           <path stroke=\"#b44200\" d=\"m 83.32,56.6 c0,0 -32.99,0.96 -43.32,0 -6.20,-0.58 -10.60,-6.20 -14.87,-6.31\"></path>           <path stroke=\"#ff2300\" d=\"m83.326 59.6h-62.971\"></path>           <path stroke=\"#f47b00\" d=\"m 83.32,62.6 c0,0 -32.60,-0.61 -43.33,-0.15 -6.87,0.29 -12.01,6.82 -14.77,6.73\"></path>         </g>         <rect fill=\"#666\" y=\"45.5\" width=\"25.71\" height=\"28\" rx=\"1.14\"></rect>         <use xlink:href=\"#wkservo-pin\" x=\"4.7\" y=\"50.06\"></use>         <use xlink:href=\"#wkservo-pin\" x=\"4.7\" y=\"59.66\"></use>         <use xlink:href=\"#wkservo-pin\" x=\"4.7\" y=\"69.26\"></use>         <path fill=\"#4d4d4d\" d=\"m163.92 66.867a7.09 7.09 0 1 1 5.8145-11.136 0.18 0.18 0 0 0 0.33-0.10234v-14.346h-17.664v36.98h17.676v-14.346a0.18 0.18 0 0 0-0.333-0.107 7.08 7.08 0 0 1-5.83 3.06z\"></path>         <path fill=\"#4d4d4d\" d=\"m55.068 66.75a7.09 7.09 0 1 0-5.8261-11.136 0.18 0.18 0 0 1-0.33-0.10234v-14.346h17.676v36.98h-17.676v-14.346a0.18 0.18 0 0 1 0.333-0.107 7.08 7.08 0 0 0 5.83 3.06z\"></path>         <rect fill=\"#666\" x=\"64.255\" y=\"37.911\" width=\"90.241\" height=\"43.725\" rx=\"5.3331\"></rect>         <path fill=\"gray\" d=\"m110.07 50.005h-14.42v19.537h14.42a9.7684 9.7684 0 0 0 0-19.537z\"></path>         <circle fill=\"#999\" cx=\"91.467\" cy=\"59.773\" r=\"18.606\"></circle>         <g transform=\"translate(91.467 59.773)\"><g data-dyn=\"horn\"><g transform=\"translate(-91.467 -59.773)\"><path fill=\"#ccc\" d=\"m101.6 59.589-4.3167-54.166c0-2.8654-2.6026-5.1912-5.8145-5.1912s-5.8145 2.3258-5.8145 5.1912l-4.3167 54.166a8.3264 8.3264 0 0 0-0.10234 1.2792c0 5.047 4.5818 9.1381 10.234 9.1381s10.234-4.0911 10.234-9.1381a8.3264 8.3264 0 0 0-0.10233-1.2792zm-10.131-48.658a2.791 2.791 0 1 1-2.791 2.791 2.791 2.791 0 0 1 2.791-2.791zm0 8.6055a2.791 2.791 0 1 1-2.791 2.791 2.791 2.791 0 0 1 2.791-2.791zm0 8.3729a2.791 2.791 0 1 1-2.791 2.791 2.791 2.791 0 0 1 2.791-2.791zm0 8.6055a2.791 2.791 0 1 1-2.791 2.791 2.791 2.791 0 0 1 2.791-2.791zm5.9215 29.412a8.3729 8.3729 0 1 1 0-11.843 8.3729 8.3729 0 0 1 0 11.843z\"></path><circle fill=\"gray\" cx=\"91.467\" cy=\"59.773\" r=\"8.3729\"></circle><circle fill=\"#ccc\" cx=\"91.467\" cy=\"59.773\" r=\"6.2494\"></circle><path fill=\"#666\" d=\"m94.911 62.543-2.3839-2.4165a0.42562 0.42562 0 0 1 0-0.60471l2.4281-2.3863a0.64657 0.64657 0 0 0 0.06512-0.8652 0.62797 0.62797 0 0 0-0.93032-0.05117l-2.4351 2.4049a0.4326 0.4326 0 0 1-0.60703 0l-2.3863-2.4165a0.6489 0.6489 0 0 0-0.8652-0.06512 0.63262 0.63262 0 0 0-0.05117 0.93032l2.4049 2.4328a0.42795 0.42795 0 0 1 0 0.60703l-2.4142 2.3863a0.65122 0.65122 0 0 0-0.06745 0.8652 0.63029 0.63029 0 0 0 0.93032 0.05117l2.4351-2.4049a0.42562 0.42562 0 0 1 0.60471 0l2.3863 2.4398a0.63262 0.63262 0 0 0 0.93032-0.04186 0.64657 0.64657 0 0 0-0.04419-0.8652z\"></path></g></g></g>       </g>", "pins": [["GND", 0], ["VCC", 12], ["SIG", 24]], "box": {"x": -65, "y": -215, "w": 153, "h": 219}}, "buzzer": {"svg": "<g transform=\"translate(46.25 -105.00) rotate(0) scale(-4.72441 4.72441) translate(-0.0 -0.0)\">       <path d=\"m7.23 16.5v3.5\" fill=\"none\" stroke=\"#000\" stroke-width=\".5\"></path>       <path d=\"m9.77 16.5v3.5\" fill=\"#f00\" stroke=\"#f00\" stroke-width=\".5\"></path>       <g stroke=\"#000\">         <g>           <ellipse cx=\"8.5\" cy=\"8.5\" rx=\"8.15\" ry=\"8.15\" fill=\"#1a1a1a\" stroke-width=\".7\"></ellipse>           <circle cx=\"8.5\" cy=\"8.5\" r=\"6.3472\" fill=\"none\" stroke-width=\".3\" style=\"paint-order:normal\"></circle>           <circle cx=\"8.5\" cy=\"8.5\" r=\"4.3488\" fill=\"none\" stroke-width=\".3\" style=\"paint-order:normal\"></circle>         </g>         <circle cx=\"8.5\" cy=\"8.5\" r=\"1.3744\" fill=\"#ccc\" stroke-width=\".25\"></circle>       </g>     </g>", "pins": [["P", 0], ["N", 12]], "box": {"x": -36, "y": -107, "w": 84, "h": 111}}, "passivebuzzer": {"svg": "<g transform=\"translate(46.25 -105.00) rotate(0) scale(-4.72441 4.72441) translate(-0.0 -0.0)\">       <path d=\"m7.23 16.5v3.5\" fill=\"none\" stroke=\"#000\" stroke-width=\".5\"></path>       <path d=\"m9.77 16.5v3.5\" fill=\"#f00\" stroke=\"#f00\" stroke-width=\".5\"></path>       <g stroke=\"#000\">         <g>           <ellipse cx=\"8.5\" cy=\"8.5\" rx=\"8.15\" ry=\"8.15\" fill=\"#1a1a1a\" stroke-width=\".7\"></ellipse>           <circle cx=\"8.5\" cy=\"8.5\" r=\"6.3472\" fill=\"none\" stroke-width=\".3\" style=\"paint-order:normal\"></circle>           <circle cx=\"8.5\" cy=\"8.5\" r=\"4.3488\" fill=\"none\" stroke-width=\".3\" style=\"paint-order:normal\"></circle>         </g>         <circle cx=\"8.5\" cy=\"8.5\" r=\"1.3744\" fill=\"#ccc\" stroke-width=\".25\"></circle>       </g>     </g>", "pins": [["P", 0], ["N", 12]], "box": {"x": -36, "y": -107, "w": 84, "h": 111}}, "hcsr04": {"svg": "<g transform=\"translate(-89.12 -118.12) rotate(0) scale(4.72441 4.72441) translate(-0.0 -0.0)\" font-family=\"monospace\">         <defs>           <pattern patternUnits=\"userSpaceOnUse\" width=\"2\" height=\"2\" id=\"wkhcsr04-checkerboard\">             <path d=\"M0 0h1v1H0zM1 1h1v1H1z\"></path>           </pattern>           <radialGradient id=\"wkhcsr04-grad1\" cx=\"8.96\" cy=\"10.04\" r=\"3.58\" gradientUnits=\"userSpaceOnUse\">             <stop stop-color=\"#777\" offset=\"0\"></stop>             <stop stop-color=\"#b9b9b9\" offset=\"1\"></stop>           </radialGradient>           <g id=\"wkhcsr04-sensor-unit\">             <circle cx=\"8.98\" cy=\"10\" r=\"8.61\" fill=\"#dcdcdc\"></circle>             <circle cx=\"8.98\" cy=\"10\" r=\"7.17\" fill=\"#222\"></circle>             <circle cx=\"8.98\" cy=\"10\" r=\"5.53\" fill=\"#777\" fill-opacity=\".992\"></circle>             <circle cx=\"8.98\" cy=\"10\" r=\"3.59\" fill=\"url(#wkhcsr04-grad1)\"></circle>             <circle cx=\"8.99\" cy=\"10\" r=\".277\" fill=\"#777\" fill-opacity=\".818\"></circle>             <circle cx=\"8.98\" cy=\"10\" r=\"5.53\" fill=\"url(#wkhcsr04-checkerboard)\" opacity=\".397\"></circle>           </g>         </defs>         <path d=\"M0 0v20.948h45V0zm1.422.464a1 1 0 01.004 0 1 1 0 011 1 1 1 0 01-1 1 1 1 0 01-1-1 1 1 0 01.996-1zm41.956 0a1 1 0 01.004 0 1 1 0 011 1 1 1 0 01-1 1 1 1 0 01-1-1 1 1 0 01.996-1zM1.422 18.484a1 1 0 01.004 0 1 1 0 011 1 1 1 0 01-1 1 1 1 0 01-1-1 1 1 0 01.996-1zm41.956 0a1 1 0 01.004 0 1 1 0 011 1 1 1 0 01-1 1 1 1 0 01-1-1 1 1 0 01.996-1z\" fill=\"#456f93\"></path>         <path d=\"M15.293 5.888l2.934-2.934v3.124l2.944 2.943v10.143M23.269 19.037v-2.473l-.966-.965v-12.5l2.577 1.488 4.741 4.741\" fill=\"none\" stroke=\"#355a7c\" stroke-width=\".858\"></path>         <use xlink:href=\"#wkhcsr04-sensor-unit\"></use>         <use xlink:href=\"#wkhcsr04-sensor-unit\" x=\"27.12\"></use>         <g fill=\"none\" stroke=\"#505132\" stroke-width=\".368\">           <circle cx=\"43.4\" cy=\"1.46\" r=\"1\"></circle>           <circle cx=\"43.4\" cy=\"19.5\" r=\"1\"></circle>           <circle cx=\"1.43\" cy=\"1.46\" r=\"1\"></circle>           <circle cx=\"1.43\" cy=\"19.5\" r=\"1\"></circle>         </g>         <rect ry=\"2.07\" y=\".626\" x=\"17.111\" height=\"4.139\" width=\"10.272\" fill=\"#878787\" stroke=\"#424242\" stroke-width=\".368\"></rect>         <g fill=\"black\">           <rect x=\"17.87\" y=\"18\" ry=\".568\" width=\"2.25\" height=\"2.271\"></rect>           <rect x=\"20.41\" y=\"18\" ry=\".568\" width=\"2.25\" height=\"2.271\"></rect>           <rect x=\"22.95\" y=\"18\" ry=\".568\" width=\"2.25\" height=\"2.271\"></rect>           <rect x=\"25.49\" y=\"18\" ry=\".568\" width=\"2.25\" height=\"2.271\"></rect>         </g>         <g fill=\"#ccc\" stroke-linecap=\"round\" stroke-width=\".21\">           <rect x=\"18.61\" y=\"19\" width=\".75\" height=\"7\" rx=\".2\"></rect>           <rect x=\"21.15\" y=\"19\" width=\".75\" height=\"7\" rx=\".2\"></rect>           <rect x=\"23.69\" y=\"19\" width=\".75\" height=\"7\" rx=\".2\"></rect>           <rect x=\"26.23\" y=\"19\" width=\".75\" height=\"7\" rx=\".2\"></rect>         </g>         <text font-weight=\"400\" font-size=\"2.2\" fill=\"#e6e6e6\" stroke-width=\".055\">           <tspan y=\"8\" x=\"17.6\">HC-SR04</tspan>         </text>         <text transform=\"rotate(-90)\" font-weight=\"400\" font-size=\"1.55\" fill=\"#e6e6e6\" stroke-width=\".039\">           <tspan x=\"-17.591\" y=\"19.561\">VCC</tspan>           <tspan x=\"-17.591\" y=\"22.101\">TRIG</tspan>           <tspan x=\"-17.591\" y=\"24.641\">ECHO</tspan>           <tspan x=\"-17.591\" y=\"27.181\">GND</tspan>         </text>       </g>", "pins": [["VCC", 0], ["TRIG", 12], ["ECHO", 24], ["GND", 36]], "box": {"x": -91, "y": -120, "w": 217, "h": 124}}, "dht22": {"svg": "<g transform=\"translate(-18.75 -143.62) rotate(0) scale(4.72441 4.72441) translate(-0.0 -0.0)\">         <g fill=\"#ccc\" stroke-linecap=\"round\" stroke-width=\".21\">           <rect x=\"3.57\" y=\"23.885\" width=\".75\" height=\"7\" rx=\".2\"></rect>           <rect x=\"6.11\" y=\"23.885\" width=\".75\" height=\"7\" rx=\".2\"></rect>           <rect x=\"8.65\" y=\"23.885\" width=\".75\" height=\"7\" rx=\".2\"></rect>           <rect x=\"11.19\" y=\"23.885\" width=\".75\" height=\"7\" rx=\".2\"></rect>         </g>         <path d=\"M15.05 23.995V5.033m0 0c0-.107-1.069-4.962-2.662-4.96L2.803.09C1.193.09.05 4.926.05 5.033v18.962c0 .107.086.192.192.192h14.616a.192.192 0 00.192-.192M7.615.948h.004c1.08 0 1.956.847 1.956 1.892s-.876 1.892-1.956 1.892-1.956-.847-1.956-1.892c0-1.044.873-1.89 1.952-1.892zM4.967 8.66H5.9a.21.21 0 01.211.21v.935a.21.21 0 01-.21.21h-.934a.21.21 0 01-.212-.21V8.87a.21.21 0 01.212-.211zm2.168 0h.934a.21.21 0 01.21.21v.935a.21.21 0 01-.21.21h-.934a.21.21 0 01-.21-.21V8.87a.21.21 0 01.21-.211zm2.152 0h.935a.21.21 0 01.21.21v.935a.21.21 0 01-.21.21h-.935a.21.21 0 01-.21-.21V8.87a.21.21 0 01.21-.211zm5.757 0v1.356m0 0h-3.217a.553.553 0 01-.554-.554v-.249a.55.55 0 01.554-.553h3.217M.05 8.66h3.282c.307 0 .554.247.554.553v.25a.552.552 0 01-.554.553H.05m0 1.054h3.282c.307 0 .554.247.554.554v.249a.552.552 0 01-.554.554H.05m4.917-1.357H5.9a.21.21 0 01.211.211v.934a.21.21 0 01-.21.211h-.934a.21.21 0 01-.212-.21v-.935a.21.21 0 01.212-.21zm2.168 0h.934a.21.21 0 01.211.211v.934a.21.21 0 01-.211.211h-.934a.21.21 0 01-.21-.21v-.935a.21.21 0 01.21-.21zm2.153 0h.934a.21.21 0 01.21.211v.934a.21.21 0 01-.21.211h-.934a.21.21 0 01-.211-.21v-.935a.21.21 0 01.21-.21zm2.539 0h3.217v1.356h-3.217a.552.552 0 01-.554-.553v-.25c0-.306.247-.553.554-.553zM.05 13.547h3.282c.307 0 .553.247.553.554v.249a.552.552 0 01-.553.553H.05m4.916-1.356H5.9a.21.21 0 01.211.211v.934a.21.21 0 01-.21.211h-.935a.21.21 0 01-.21-.21v-.935a.21.21 0 01.21-.21zm2.169 0h.933a.21.21 0 01.212.211v.934a.21.21 0 01-.212.211h-.933a.21.21 0 01-.211-.21v-.935a.21.21 0 01.21-.21zm2.152 0h.934a.21.21 0 01.211.211v.934a.21.21 0 01-.21.211h-.935a.21.21 0 01-.21-.21v-.935a.21.21 0 01.21-.21zm5.757 1.356h-3.217a.552.552 0 01-.554-.553v-.25c0-.306.247-.553.554-.553h3.217m0 3.791h-3.218a.553.553 0 01-.553-.554v-.249c0-.306.247-.553.553-.553h3.218m-14.994 0h3.282c.307 0 .553.247.553.553v.25a.552.552 0 01-.553.553H.05m4.916-1.356H5.9a.21.21 0 01.211.211v.934a.21.21 0 01-.21.21h-.935a.21.21 0 01-.21-.21v-.934a.21.21 0 01.21-.21zm2.169 0h.934a.21.21 0 01.21.211v.934a.21.21 0 01-.21.21h-.934a.21.21 0 01-.211-.21v-.934a.21.21 0 01.211-.21zm2.152 0h.934a.21.21 0 01.211.211v.934a.21.21 0 01-.21.21h-.935a.21.21 0 01-.21-.21v-.934a.21.21 0 01.21-.21zM.05 18.362h3.282c.307 0 .553.247.553.554v.25a.552.552 0 01-.553.552H.05m4.916-1.355H5.9a.21.21 0 01.211.21v.934a.21.21 0 01-.21.211h-.935a.21.21 0 01-.21-.21v-.934a.21.21 0 01.21-.211zm2.169 0h.933a.21.21 0 01.212.21v.934a.21.21 0 01-.212.211h-.933a.21.21 0 01-.211-.21v-.934a.21.21 0 01.21-.211zm2.152 0h.934a.21.21 0 01.211.21v.934a.21.21 0 01-.21.211h-.935a.21.21 0 01-.21-.21v-.934a.21.21 0 01.21-.211zm5.757 1.355h-3.218a.552.552 0 01-.553-.553v-.25c0-.306.247-.552.553-.552h3.218M10.49 5.056V7.31a.192.192 0 01-.193.193h-.85a.192.192 0 01-.193-.193V5.056H8.23v2.286a.192.192 0 01-.192.192h-.851a.192.192 0 01-.193-.192V5.056H5.94v2.286a.192.192 0 01-.193.192h-.85a.192.192 0 01-.193-.192V5.056C.033 5.025.05 5.033.05 5.033m15 0l-4.56.023v0\" fill=\"#f2f2f2\" stroke=\"#000\" stroke-linecap=\"round\" stroke-width=\".1\"></path>         <text x=\"3.7415893\" y=\"22.863354\" fill=\"#000000\" font-family=\"sans-serif\" font-size=\"2.2px\" stroke-width=\".05\" style=\"line-height:1.25\">           DHT22         </text>       </g>", "pins": [["VCC", 0], ["DATA", 12], ["NC", 24], ["GND", 36]], "box": {"x": -21, "y": -146, "w": 75, "h": 152}}, "led": {"svg": "<g transform=\"translate(31.25 -52.50) rotate(0) scale(-1.41020 1.41020) translate(10.0 5.0)\">       <filter id=\"wkled-light1\" x=\"-0.8\" y=\"-0.8\" height=\"2.2\" width=\"2.8\">         <feGaussianBlur stdDeviation=\"2\"></feGaussianBlur>       </filter>       <filter id=\"wkled-light2\" x=\"-0.8\" y=\"-0.8\" height=\"2.2\" width=\"2.8\">         <feGaussianBlur stdDeviation=\"4\"></feGaussianBlur>       </filter>       <rect x=\"2.5099\" y=\"20.382\" width=\"2.1514\" height=\"9.8273\" fill=\"#8c8c8c\"></rect>       <path d=\"m12.977 30.269c0-1.1736-0.86844-2.5132-1.8916-3.4024-0.41616-0.3672-1.1995-1.0015-1.1995-1.4249v-5.4706h-2.1614v5.7802c0 1.0584 0.94752 1.8785 1.9462 2.7482 0.44424 0.37584 1.3486 1.2496 1.3486 1.7694\" fill=\"#8c8c8c\"></path>        <path d=\"m14.173 13.001v-5.9126c0-3.9132-3.168-7.0884-7.0855-7.0884-3.9125 0-7.0877 3.1694-7.0877 7.0884v13.649c1.4738 1.651 4.0968 2.7526 7.0877 2.7526 4.6195 0 8.3686-2.6179 8.3686-5.8594v-1.5235c-7.4e-4 -1.1426-0.47444-2.2039-1.283-3.1061z\" opacity=\".3\"></path>       <path d=\"m14.173 13.001v-5.9126c0-3.9132-3.168-7.0884-7.0855-7.0884-3.9125 0-7.0877 3.1694-7.0877 7.0884v13.649c1.4738 1.651 4.0968 2.7526 7.0877 2.7526 4.6195 0 8.3686-2.6179 8.3686-5.8594v-1.5235c-7.4e-4 -1.1426-0.47444-2.2039-1.283-3.1061z\" fill=\"#e6e6e6\" opacity=\".5\"></path>       <path d=\"m14.173 13.001v3.1054c0 2.7389-3.1658 4.9651-7.0855 4.9651-3.9125 2e-5 -7.0877-2.219-7.0877-4.9651v4.6296c1.4738 1.6517 4.0968 2.7526 7.0877 2.7526 4.6195 0 8.3686-2.6179 8.3686-5.8586l-4e-5 -1.5235c-7e-4 -1.1419-0.4744-2.2032-1.283-3.1054z\" fill=\"#d1d1d1\" opacity=\".9\"></path>       <g>         <path d=\"m14.173 13.001v3.1054c0 2.7389-3.1658 4.9651-7.0855 4.9651-3.9125 2e-5 -7.0877-2.219-7.0877-4.9651v4.6296c1.4738 1.6517 4.0968 2.7526 7.0877 2.7526 4.6195 0 8.3686-2.6179 8.3686-5.8586l-4e-5 -1.5235c-7e-4 -1.1419-0.4744-2.2032-1.283-3.1054z\" opacity=\".7\"></path>         <path d=\"m14.173 13.001v3.1054c0 2.7389-3.1658 4.9651-7.0855 4.9651-3.9125 2e-5 -7.0877-2.219-7.0877-4.9651v3.1054c1.4738 1.6502 4.0968 2.7526 7.0877 2.7526 4.6195 0 8.3686-2.6179 8.3686-5.8586-7.4e-4 -1.1412-0.47444-2.2025-1.283-3.1047z\" opacity=\".25\"></path>         <ellipse cx=\"7.0877\" cy=\"16.106\" rx=\"7.087\" ry=\"4.9608\" opacity=\".25\"></ellipse>       </g>       <polygon points=\"2.2032 16.107 3.1961 16.107 3.1961 13.095 6.0156 13.095 10.012 8.8049 3.407 8.8049 2.2032 9.648\" fill=\"#666666\"></polygon>       <polygon points=\"11.215 9.0338 7.4117 13.095 11.06 13.095 11.06 16.107 11.974 16.107 11.974 8.5241 10.778 8.5241\" fill=\"#666666\"></polygon>       <path d=\"m14.173 13.001v-5.9126c0-3.9132-3.168-7.0884-7.0855-7.0884-3.9125 0-7.0877 3.1694-7.0877 7.0884v13.649c1.4738 1.651 4.0968 2.7526 7.0877 2.7526 4.6195 0 8.3686-2.6179 8.3686-5.8594v-1.5235c-7.4e-4 -1.1426-0.47444-2.2039-1.283-3.1061z\" opacity=\".65\" fill=\"__COL__\" data-dyn=\"body\"></path>       <g fill=\"#ffffff\">         <path d=\"m10.388 3.7541 1.4364-0.2736c-0.84168-1.1318-2.0822-1.9577-3.5417-2.2385l0.25416 1.0807c0.76388 0.27072 1.4068 0.78048 1.8511 1.4314z\" opacity=\".5\"></path>         <path d=\"m0.76824 19.926v1.5199c0.64872 0.5292 1.4335 0.97632 2.3076 1.3169v-1.525c-0.8784-0.33624-1.6567-0.78194-2.3076-1.3118z\" opacity=\".5\"></path>         <path d=\"m11.073 20.21c-0.2556 0.1224-0.52992 0.22968-0.80568 0.32976-0.05832 0.01944-0.11736 0.04032-0.17784 0.05832-0.56376 0.17928-1.1614 0.31896-1.795 0.39456-0.07488 0.0094-0.1512 0.01872-0.22464 0.01944-0.3204 0.03024-0.64368 0.05832-0.97056 0.05832-0.14832 0-0.30744-0.01512-0.4716-0.02376-1.2002-0.05688-2.3306-0.31464-3.2976-0.73944l-2e-5 -8.3895v-4.8254c0-1.471 0.84816-2.7295 2.0736-3.3494l-0.02232-0.05328-1.2478-1.512c-1.6697 1.003-2.79 2.8224-2.79 4.9118v11.905c-0.04968-0.04968-0.30816-0.30888-0.48024-0.52992l-0.30744 0.6876c1.4011 1.4818 3.8088 2.4617 6.5426 2.4617 1.6798 0 3.2371-0.37368 4.5115-1.0022l-0.52704-0.40896-0.01006 0.0072z\" opacity=\".5\"></path>       </g>       <g class=\"light\" style=\"display: none\">         <ellipse cx=\"8\" cy=\"10\" rx=\"10\" ry=\"10\" filter=\"url(#wkled-light2)\" fill=\"#ff8080\" style=\"opacity: 1\"></ellipse>         <ellipse cx=\"8\" cy=\"10\" rx=\"2\" ry=\"2\" fill=\"white\" filter=\"url(#wkled-light1)\"></ellipse>         <ellipse cx=\"8\" cy=\"10\" rx=\"3\" ry=\"3\" fill=\"white\" filter=\"url(#wkled-light1)\" style=\"opacity: 1\"></ellipse>       </g>     </g>", "pins": [["A", 0], ["K", 12]], "box": {"x": -21, "y": -54, "w": 54, "h": 68}}, "pot": {"svg": "<g transform=\"translate(-36.25 -85.62) rotate(0) scale(4.72441 4.72441) translate(-0.0 -0.0)\">       <defs>         <filter id=\"wkpot-outline\">           <feDropShadow id=\"wkpot-glow\" dx=\"0\" dy=\"0\" stdDeviation=\"0.5\" flood-color=\"cyan\"></feDropShadow>         </filter>       </defs>       <rect x=\".15\" y=\".15\" width=\"19.5\" height=\"19.5\" ry=\"1.23\" fill=\"#045881\" stroke=\"#045881\" stroke-width=\".30\"></rect>       <rect x=\"5.4\" y=\".70\" width=\"9.1\" height=\"1.9\" fill=\"#ccdae3\" stroke-width=\".15\"></rect>       <ellipse id=\"wkpot-knob\" rx=\"7.27\" ry=\"7.43\" fill=\"#e4e8eb\" stroke-width=\".15\" cx=\"9.91\" cy=\"8.18\"></ellipse>       <rect x=\"6\" y=\"17\" width=\"8\" height=\"2\" fill-opacity=\"0\" stroke=\"#fff\" stroke-width=\".30\"></rect>       <g stroke-width=\".15\">         <text font-size=\"1\" fill=\"#ffffff\" x=\"6.21\" y=\"16.6\">GND</text>         <text font-size=\"1\" fill=\"#ffffff\" x=\"9.2\" y=\"16.63\">SIG</text>         <text font-size=\"1\" fill=\"#ffffff\" x=\"11.5\" y=\"16.59\">VCC</text>       </g>       <g fill=\"#fff\" stroke-width=\".15\">         <ellipse cx=\"1.68\" cy=\"1.81\" rx=\".99\" ry=\".96\"></ellipse>         <ellipse cx=\"1.48\" cy=\"18.37\" rx=\".99\" ry=\".96\"></ellipse>         <ellipse cx=\"17.97\" cy=\"18.47\" rx=\".99\" ry=\".96\"></ellipse>         <ellipse cx=\"18.07\" cy=\"1.91\" rx=\".99\" ry=\".96\"></ellipse>       </g>       <g fill=\"#b3b1b0\" stroke-width=\".15\">         <ellipse cx=\"7.68\" cy=\"18\" rx=\".61\" ry=\".63\"></ellipse>         <ellipse cx=\"10.22\" cy=\"18\" rx=\".61\" ry=\".63\"></ellipse>         <ellipse cx=\"12.76\" cy=\"18\" rx=\".61\" ry=\".63\"></ellipse>       </g>       <ellipse cx=\"9.95\" cy=\"8.06\" rx=\"6.60\" ry=\"6.58\" fill=\"#c3c2c3\" stroke-width=\".15\"></ellipse>       <rect id=\"wkpot-rotating\" x=\"10\" y=\"2\" width=\".42\" height=\"3.1\" stroke-width=\".15\"></rect>       <rect x=\"0\" y=\"9.5\" width=\"1\" height=\"1\" fill=\"none\" id=\"wkpot-firefox-workaround\"></rect>     </g>", "pins": [["A", 0], ["W", 12], ["B", 24]], "box": {"x": -38, "y": -88, "w": 98, "h": 100}}, "pir": {"svg": "<g transform=\"translate(-45.22 -115.00) rotate(0) scale(1.25012 1.25012) translate(-0.0 -0.0)\">         <g fill=\"#c6bf95\">           <path d=\"m54.2 91c0 0.383 0.151 0.749 0.422 1.02 0.27 0.27 0.636 0.422 1.02 0.422h1e-3c0.382 0 0.748-0.152 1.02-0.422s0.422-0.636 0.422-1.02v-26.1c0-0.234-0.189-0.423-0.423-0.423h-2.04c-0.234 0-0.423 0.189-0.423 0.423v26.1z\"></path>           <path d=\"m44.5 91c0 0.383 0.151 0.749 0.422 1.02 0.27 0.27 0.636 0.422 1.02 0.422h1e-3c0.382 0 0.748-0.152 1.02-0.422s0.422-0.636 0.422-1.02v-26.1c0-0.234-0.189-0.423-0.423-0.423h-2.04c-0.234 0-0.423 0.189-0.423 0.423v26.1z\"></path>           <path d=\"m34.7 91c0 0.383 0.152 0.749 0.422 1.02s0.637 0.422 1.02 0.422 0.749-0.152 1.02-0.422 0.422-0.636 0.422-1.02v-26.1c0-0.234-0.19-0.423-0.424-0.423h-2.03c-0.234 0-0.424 0.189-0.424 0.423v26.1z\"></path>         </g>         <path d=\"m90.7 0h-90.7v74.3h90.7zm-5.38 32.1c2.09 0 3.78 1.7 3.78 3.78s-1.7 3.78-3.78 3.78c-2.09 0-3.78-1.7-3.78-3.78s1.7-3.78 3.78-3.78zm-77.1 0c2.09 0 3.78 1.7 3.78 3.78s-1.7 3.78-3.78 3.78c-2.09 0-3.78-1.7-3.78-3.78s1.7-3.78 3.78-3.78z\" fill=\"#253674\"></path>         <rect x=\"14.3\" y=\"1.28\" width=\"65.5\" height=\"65.5\" fill=\"#dde5e3\"></rect>         <rect x=\"17.1\" y=\"4.14\" width=\"59.8\" height=\"59.8\" fill=\"#d1dfe1\"></rect>         <circle cx=\"46.7\" cy=\"33.8\" r=\"31\" fill=\"#d3d5d6\"></circle>         <circle cx=\"46.7\" cy=\"33.8\" r=\"28.2\" fill=\"#d9e1e1\"></circle>         <clipPath id=\"wkpir-a\">           <circle cx=\"52.5\" cy=\"39.2\" r=\"28.2\"></circle>         </clipPath>         <g transform=\"translate(-5.81 -5.45)\" clip-path=\"url(#wkpir-a)\" fill=\"#fbfcfb\">           <path d=\"m52.8 13.7c11.2 2.94 21.3 18.3 21.8 30.5 0 0 6.16-8.84-2.25-20.6-7.05-9.89-19.5-9.87-19.5-9.87z\"></path>           <path d=\"m52.2 64.8c-7.37 0.013-19.8-6.53-22.1-14 0 0-0.102 4.33 6.99 10.2 5.95 4.94 15.1 3.75 15.1 3.75z\"></path>           <g fill=\"none\" stroke=\"#d2d8d8\" stroke-width=\".4px\">             <path d=\"m32.9 18-2.72 4.71h-5.44l-2.72-4.71 2.72-4.71h5.44z\"></path>             <path d=\"m32.9 27.4-2.72 4.71h-5.44l-2.72-4.71 2.72-4.71h5.44z\"></path>             <path d=\"m32.9 36.9-2.72 4.71h-5.44l-2.72-4.71 2.72-4.71h5.44z\"></path>             <path d=\"m32.9 46.3-2.72 4.71h-5.44l-2.72-4.71 2.72-4.71h5.44z\"></path>             <path d=\"m32.9 55.7-2.72 4.71h-5.44l-2.72-4.71 2.72-4.71h5.44z\"></path>             <path d=\"m32.9 65.1-2.72 4.71h-5.44l-2.72-4.71 2.72-4.71h5.44z\"></path>             <path d=\"m41.1 13.3-2.72 4.71h-5.44l-2.72-4.71 2.72-4.71h5.44z\"></path>             <path d=\"m41.1 22.7-2.72 4.71h-5.44l-2.72-4.71 2.72-4.71h5.44z\"></path>             <path d=\"m41.1 32.1-2.72 4.71h-5.44l-2.72-4.71 2.72-4.71h5.44z\"></path>             <path d=\"m41.1 41.6-2.72 4.71h-5.44l-2.72-4.71 2.72-4.71h5.44z\"></path>             <path d=\"m41.1 51-2.72 4.71h-5.44l-2.72-4.71 2.72-4.71h5.44z\"></path>             <path d=\"m41.1 60.4-2.72 4.71h-5.44l-2.72-4.71 2.72-4.71h5.44z\"></path>              <path d=\"m49.3 18-2.72 4.71h-5.44l-2.72-4.71 2.72-4.71h5.44z\"></path>             <path d=\"m49.3 27.4-2.72 4.71h-5.44l-2.72-4.71 2.72-4.71h5.44z\"></path>             <path d=\"m49.3 36.9-2.72 4.71h-5.44l-2.72-4.71 2.72-4.71h5.44z\"></path>             <path d=\"m49.3 46.3-2.72 4.71h-5.44l-2.72-4.71 2.72-4.71h5.44z\"></path>             <path d=\"m49.3 55.7-2.72 4.71h-5.44l-2.72-4.71 2.72-4.71h5.44z\"></path>             <path d=\"m49.3 65.1-2.72 4.71h-5.44l-2.72-4.71 2.72-4.71h5.44z\"></path>             <path d=\"m57.4 13.3-2.72 4.71h-5.44l-2.72-4.71 2.72-4.71h5.44z\"></path>             <path d=\"m57.4 22.7-2.72 4.71h-5.44l-2.72-4.71 2.72-4.71h5.44z\"></path>             <path d=\"m57.4 32.1-2.72 4.71h-5.44l-2.72-4.71 2.72-4.71h5.44z\"></path>             <path d=\"m57.4 41.6-2.72 4.71h-5.44l-2.72-4.71 2.72-4.71h5.44z\"></path>             <path d=\"m57.4 51-2.72 4.71h-5.44l-2.72-4.71 2.72-4.71h5.44z\"></path>             <path d=\"m57.4 60.4-2.72 4.71h-5.44l-2.72-4.71 2.72-4.71h5.44z\"></path>              <path d=\"m65.6 18-2.72 4.71h-5.44l-2.72-4.71 2.72-4.71h5.44z\"></path>             <path d=\"m65.6 27.4-2.72 4.71h-5.44l-2.72-4.71 2.72-4.71h5.44z\"></path>             <path d=\"m65.6 36.9-2.72 4.71h-5.44l-2.72-4.71 2.72-4.71h5.44z\"></path>             <path d=\"m65.6 46.3-2.72 4.71h-5.44l-2.72-4.71 2.72-4.71h5.44z\"></path>             <path d=\"m65.6 55.7-2.72 4.71h-5.44l-2.72-4.71 2.72-4.71h5.44z\"></path>             <path d=\"m65.6 65.1-2.72 4.71h-5.44l-2.72-4.71 2.72-4.71h5.44z\"></path>             <path d=\"m73.8 13.3-2.72 4.71h-5.44l-2.72-4.71 2.72-4.71h5.44z\"></path>             <path d=\"m73.8 22.7-2.72 4.71h-5.44l-2.72-4.71 2.72-4.71h5.44z\"></path>             <path d=\"m73.8 32.1-2.72 4.71h-5.44l-2.72-4.71 2.72-4.71h5.44z\"></path>             <path d=\"m73.8 41.6-2.72 4.71h-5.44l-2.72-4.71 2.72-4.71h5.44z\"></path>             <path d=\"m73.8 51-2.72 4.71h-5.44l-2.72-4.71 2.72-4.71h5.44z\"></path>             <path d=\"m73.8 60.4-2.72 4.71h-5.44l-2.72-4.71 2.72-4.71h5.44z\"></path>              <path d=\"m81.9 18-2.72 4.71h-5.44l-2.72-4.71 2.72-4.71h5.44z\"></path>             <path d=\"m81.9 27.4-2.72 4.71h-5.44l-2.72-4.71 2.72-4.71h5.44z\"></path>             <path d=\"m81.9 36.9-2.72 4.71h-5.44l-2.72-4.71 2.72-4.71h5.44z\"></path>             <path d=\"m81.9 46.3-2.72 4.71h-5.44l-2.72-4.71 2.72-4.71h5.44z\"></path>             <path d=\"m81.9 55.7-2.72 4.71h-5.44l-2.72-4.71 2.72-4.71h5.44z\"></path>             <path d=\"m81.9 65.1-2.72 4.71h-5.44l-2.72-4.71 2.72-4.71h5.44z\"></path>             <path d=\"m90.1 13.3-2.72 4.71h-5.44l-2.72-4.71 2.72-4.71h5.44z\"></path>             <path d=\"m90.1 22.7-2.72 4.71h-5.44l-2.72-4.71 2.72-4.71h5.44z\"></path>             <path d=\"m90.1 32.1-2.72 4.71h-5.44l-2.72-4.71 2.72-4.71h5.44z\"></path>             <path d=\"m90.1 41.6-2.72 4.71h-5.44l-2.72-4.71 2.72-4.71h5.44z\"></path>             <path d=\"m90.1 51-2.72 4.71h-5.44l-2.72-4.71 2.72-4.71h5.44z\"></path>             <path d=\"m90.1 60.4-2.72 4.71h-5.44l-2.72-4.71 2.72-4.71h5.44z\"></path>           </g>         </g>         <text fill=\"#ffffff\" font-family=\"sans-serif\">           <tspan x=\"33.293\" y=\"73.864\" font-size=\"9.88px\">+</tspan>           <tspan x=\"43.531\" y=\"72.609\" font-size=\"6.38px\">D</tspan>         </text>         <path d=\"m57.9 70.8h-4.67v-0.81h4.67z\" fill=\"#fff\"></path>       </g>", "pins": [["VCC", 0], ["OUT", 12], ["GND", 24]], "box": {"x": -47, "y": -117, "w": 117, "h": 122}}, "mpu6050": {"svg": "<g transform=\"translate(93.00 7.22) rotate(180) scale(1.25058 1.25058) translate(-0.0 -0.0)\" clip-rule=\"evenodd\" fill-rule=\"evenodd\">         <defs>           <pattern id=\"wkmpu6050-pin-pattern\" height=\"2.1\" width=\"14\" patternUnits=\"userSpaceOnUse\">             <path d=\" m2.09 1.32c0.124 0 0.243-0.049 0.331-0.137 0.086-0.086 0.137-0.206 0.137-0.33v-0.387c0-0.124-0.050-0.242-0.137-0.33-0.087-0.087-0.207-0.137-0.331-0.137h-1.62v1.32z\" fill=\"#f5f9f0\"></path>           </pattern>         </defs>          <!-- Board -->         <path d=\"m81.6 0h-81.6v61.2h81.6zm-10 44.9c3.8 0 6.88 3.08 6.88 6.88 0 3.8-3.08 6.89-6.88 6.89-3.8 0-6.89-3.09-6.89-6.89 0-3.8 3.09-6.88 6.89-6.88zm-61.6 0c3.8 0 6.89 3.08 6.89 6.88 0 3.8-3.09 6.89-6.89 6.89-3.8 0-6.88-3.09-6.88-6.89 0-3.8 3.08-6.88 6.88-6.88zm-2.74-41.9c1.55 0 2.81 1.26 2.81 2.81s-1.26 2.8-2.81 2.8-2.8-1.26-2.8-2.8 1.26-2.81 2.8-2.81zm19.2 0c1.55 0 2.81 1.26 2.81 2.81s-1.26 2.8-2.81 2.8c-1.55 0-2.8-1.26-2.8-2.8s1.26-2.81 2.8-2.81zm-9.58 0c1.55 0 2.81 1.26 2.81 2.81s-1.26 2.8-2.81 2.8c-1.55 0-2.8-1.26-2.8-2.8s1.26-2.81 2.8-2.81zm19.2 0c1.55 0 2.81 1.26 2.81 2.81s-1.26 2.8-2.81 2.8c-1.55 0-2.8-1.26-2.8-2.8s1.26-2.81 2.8-2.81zm9.58 0c1.55 0 2.8 1.26 2.8 2.81s-1.26 2.8-2.8 2.8c-1.55 0-2.81-1.26-2.81-2.8s1.26-2.81 2.81-2.81zm19.2 0c1.55 0 2.8 1.26 2.8 2.81s-1.26 2.8-2.8 2.8-2.81-1.26-2.81-2.8 1.26-2.81 2.81-2.81zm-9.58 0c1.55 0 2.8 1.26 2.8 2.81s-1.26 2.8-2.8 2.8c-1.55 0-2.81-1.26-2.81-2.8s1.26-2.81 2.81-2.81zm19.2 0c1.55 0 2.8 1.26 2.8 2.81s-1.26 2.8-2.8 2.8c-1.55 0-2.81-1.26-2.81-2.8s1.26-2.81 2.81-2.81z\" fill=\"#16619d\"></path>          <!-- Right Chip -->         <g fill=\"#fefdf4\">           <rect x=\"74.5\" y=\"23.1\" width=\"2.01\" height=\"4.81\"></rect>           <rect x=\"67.8\" y=\"33\" width=\"2.01\" height=\"4.81\"></rect>           <rect x=\"71.2\" y=\"23.1\" width=\"2.01\" height=\"4.81\"></rect>           <rect x=\"67.8\" y=\"23.1\" width=\"2.01\" height=\"4.81\"></rect>           <rect x=\"74.5\" y=\"33\" width=\"2.01\" height=\"4.81\"></rect>         </g>         <g fill=\"#31322e\">           <rect x=\"74.5\" y=\"25.5\" width=\"2.01\" height=\"2.4\"></rect>           <rect x=\"67.8\" y=\"33\" width=\"2.01\" height=\"2.4\"></rect>           <rect x=\"71.2\" y=\"25.5\" width=\"2.01\" height=\"2.4\"></rect>           <rect x=\"67.8\" y=\"25.5\" width=\"2.01\" height=\"2.4\"></rect>           <rect x=\"74.5\" y=\"33\" width=\"2.01\" height=\"2.4\"></rect>         </g>          <!-- Resistors -->         <g fill=\"#e5e5e5\">           <rect x=\"12\" y=\"21.3\" width=\"3.83\" height=\"9.3\"></rect>           <rect x=\"17.7\" y=\"21.3\" width=\"3.83\" height=\"9.3\"></rect>           <rect x=\"56.5\" y=\"21.3\" width=\"3.83\" height=\"9.3\"></rect>           <rect x=\"51.2\" y=\"21.3\" width=\"3.83\" height=\"9.3\"></rect>           <rect x=\"17.7\" y=\"35.6\" width=\"3.83\" height=\"9.3\"></rect>           <rect x=\"23.3\" y=\"21.3\" width=\"3.83\" height=\"9.3\"></rect>           <rect x=\"62.2\" y=\"21.3\" width=\"3.83\" height=\"9.3\"></rect>           <rect x=\"51.2\" y=\"35.8\" width=\"3.83\" height=\"9.3\"></rect>           <rect x=\"56.9\" y=\"35.8\" width=\"3.83\" height=\"9.3\"></rect>         </g>         <path d=\"m76 42.6v-3.13h-7.59v3.13z\" fill=\"#fefdf4\"></path>         <rect x=\"23.1\" y=\"35.6\" width=\"3.83\" height=\"9.3\" fill=\"#e5e5e5\"></rect>          <g fill=\"#26232b\">           <rect x=\"17.7\" y=\"23.4\" width=\"3.83\" height=\"5.31\"></rect>           <rect x=\"56.5\" y=\"23.4\" width=\"3.83\" height=\"5.31\"></rect>           <rect x=\"51.2\" y=\"23.4\" width=\"3.83\" height=\"5.31\"></rect>           <rect x=\"17.7\" y=\"37.7\" width=\"3.83\" height=\"5.31\"></rect>         </g>         <g fill=\"#d8c18d\">           <rect x=\"23.3\" y=\"23.4\" width=\"3.83\" height=\"5.31\"></rect>           <rect x=\"62.2\" y=\"23.4\" width=\"3.83\" height=\"5.31\"></rect>           <rect x=\"51.2\" y=\"37.8\" width=\"3.83\" height=\"5.31\"></rect>           <rect x=\"56.9\" y=\"37.8\" width=\"3.83\" height=\"5.31\"></rect>           <path d=\"m74.3 42.6v-3.13h-4.33v3.13z\"></path>         </g>         <g>           <rect x=\"23.1\" y=\"37.7\" width=\"3.83\" height=\"5.31\" fill=\"#a06352\"></rect>           <rect x=\"31.8\" y=\"47.1\" width=\"15.6\" height=\"6.03\" fill=\"#f3c338\"></rect>           <rect x=\"67.3\" y=\"27.9\" width=\"9.76\" height=\"5.28\" fill=\"#010303\"></rect>         </g>          <!-- MPU6050 Chip -->         <rect transform=\"translate(47,26)\" width=\"5\" height=\"14.5\" fill=\"url(#wkmpu6050-pin-pattern)\"></rect>         <rect transform=\"translate(32.3,40) rotate(180)\" width=\"5\" height=\"14.5\" fill=\"url(#wkmpu6050-pin-pattern)\"></rect>         <rect transform=\"translate(46.5,40.7) rotate(90)\" width=\"5\" height=\"14.5\" fill=\"url(#wkmpu6050-pin-pattern)\"></rect>         <rect transform=\"translate(32.3,26) rotate(270)\" width=\"5\" height=\"14.5\" fill=\"url(#wkmpu6050-pin-pattern)\"></rect>         <rect x=\"31.8\" y=\"25.4\" width=\"15.6\" height=\"15.6\"></rect>          <!-- LED -->         <rect x=\"12\" y=\"23.4\" width=\"3.83\" height=\"5.31\" fill=\"#f5ecde\"></rect>         <filter id=\"wkmpu6050-ledFilter\" x=\"-0.8\" y=\"-0.8\" height=\"5.2\" width=\"5.8\">           <feGaussianBlur stdDeviation=\"2\"></feGaussianBlur>         </filter>         <!--?lit$527245838$-->false          <!-- PCB Pins-->         <g fill=\"none\" stroke=\"#d0ae88\" stroke-width=\".648px\">           <circle cx=\"64.8\" cy=\"5.78\" r=\"2.81\"></circle>           <circle cx=\"55.2\" cy=\"5.78\" r=\"2.81\"></circle>           <circle cx=\"45.6\" cy=\"5.78\" r=\"2.81\"></circle>           <circle cx=\"36\" cy=\"5.78\" r=\"2.81\"></circle>           <circle cx=\"26.4\" cy=\"5.78\" r=\"2.81\"></circle>           <circle cx=\"16.9\" cy=\"5.78\" r=\"2.81\"></circle>           <circle cx=\"7.28\" cy=\"5.78\" r=\"2.81\"></circle>           <circle cx=\"74.4\" cy=\"5.78\" r=\"2.81\"></circle>         </g>          <!-- Text -->         <text transform=\"rotate(90)\" fill=\"#ffffff\" font-family=\"sans-serif\" font-size=\"3.6px\" x=\"10.056\">           <tspan x=\"10.056\" y=\"-6\">INT</tspan>           <tspan x=\"10.056\" y=\"-15.5\">AD0</tspan>           <tspan x=\"10.056\" y=\"-25.157\">XCL</tspan>           <tspan x=\"10.056\" y=\"-34.5\">XDA</tspan>           <tspan x=\"10.056\" y=\"-44.38\">SDA</tspan>           <tspan x=\"9.911\" y=\"-54\">SCL</tspan>           <tspan x=\"10.057\" y=\"-63.54\">GND</tspan>           <tspan x=\"10.057\" y=\"-73\">VCC</tspan>         </text>       </g>", "pins": [["VCC", 0], ["GND", 12], ["SCL", 24], ["SDA", 36], ["XDA", 48], ["XCL", 60], ["AD0", 72], ["INT", 84]], "box": {"x": -11, "y": -71, "w": 106, "h": 83}}, "hx711": {"svg": "<g transform=\"translate(-33.12 8.75) rotate(270) scale(0.47244 0.47244) translate(-0.0 -0.0)\">         <defs>           <path id=\"wkhx711-f\" d=\"m317 74c-3.866 0-7-3.134-7-7s3.134-7 7-7 7 3.134 7 7-3.134 7-7 7zm0 25c-3.866 0-7-3.134-7-7s3.134-7 7-7 7 3.134 7 7-3.134 7-7 7zm0 24c-3.866 0-7-3.134-7-7s3.134-7 7-7 7 3.134 7 7-3.134 7-7 7zm0 23c-3.866 0-7-3.134-7-7s3.134-7 7-7 7 3.134 7 7-3.134 7-7 7zm0 24c-3.866 0-7-3.134-7-7s3.134-7 7-7 7 3.134 7 7-3.134 7-7 7zm0-120c-3.866 0-7-3.134-7-7s3.134-7 7-7 7 3.134 7 7-3.134 7-7 7zm-298 98c-3.866 0-7-3.134-7-7s3.134-7 7-7 7 3.134 7 7-3.134 7-7 7zm0-24c-3.866 0-7-3.134-7-7s3.134-7 7-7 7 3.134 7 7-3.134 7-7 7zm0-25c-3.866 0-7-3.134-7-7s3.134-7 7-7 7 3.134 7 7-3.134 7-7 7zm0-24c-3.866 0-7-3.134-7-7s3.134-7 7-7 7 3.134 7 7-3.134 7-7 7zm9.5 115c-6.3513 0-11.5-5.1487-11.5-11.5s5.1487-11.5 11.5-11.5 11.5 5.1487 11.5 11.5-5.1487 11.5-11.5 11.5zm0-156c-6.3513 0-11.5-5.1487-11.5-11.5s5.1487-11.5 11.5-11.5 11.5 5.1487 11.5 11.5-5.1487 11.5-11.5 11.5zm-28.5-34h340v200h-340v-200z\"></path>           <path id=\"wkhx711-d\" d=\"m0 0h340v200h-340v-200z\"></path>           <mask id=\"wkhx711-g\" x=\"0\" y=\"0\" width=\"340\" height=\"200\" fill=\"white\">             <use xlink:href=\"#wkhx711-d\"></use>           </mask>           <linearGradient id=\"wkhx711-a\" y1=\"50%\" y2=\"50%\">             <stop stop-color=\"#767676\" offset=\"0\"></stop>             <stop stop-color=\"#FFFEDF\" offset=\"1\"></stop>           </linearGradient>           <radialGradient id=\"wkhx711-b\" r=\"100%\">             <stop stop-color=\"#8A8A8A\" offset=\"0\"></stop>             <stop offset=\"1\"></stop>           </radialGradient>           <radialGradient id=\"wkhx711-e\" r=\"100%\" gradientTransform=\"translate(.5 .5) scale(.58621 1) rotate(90) translate(-.5 -.5)\">             <stop stop-color=\"#fff\" offset=\"0\"></stop>             <stop stop-color=\"#E7E7E7\" offset=\"1\"></stop>           </radialGradient>         </defs>         <g fill=\"none\" fill-rule=\"evenodd\">           <mask id=\"wkhx711-c\" fill=\"white\">             <use xlink:href=\"#wkhx711-f\"></use>           </mask>           <g fill=\"#1C8944\" mask=\"url(#wkhx711-c)\" stroke=\"#ADA216\" stroke-dasharray=\"1,1\" stroke-opacity=\".53643\" stroke-width=\"4\">             <use mask=\"url(#wkhx711-g)\" xlink:href=\"#wkhx711-d\"></use>           </g>           <g fill=\"#D2CDC3\" mask=\"url(#wkhx711-c)\">             <g transform=\"translate(10 34)\">               <rect y=\"25\" width=\"17\" height=\"18\"></rect>               <rect x=\"298\" width=\"17\" height=\"18\"></rect>             </g>           </g>           <g mask=\"url(#wkhx711-c)\">             <g transform=\"translate(6 27)\">               <rect x=\"298\" y=\"1\" width=\"26\" height=\"147\" stroke=\"#fff\" stroke-width=\"2\"></rect>               <rect x=\"1\" y=\"25\" width=\"25\" height=\"102\" stroke=\"#fff\" stroke-width=\"2\"></rect>               <text font-family=\"Arial-BoldItalicMT, Arial\" font-size=\"14\" font-style=\"italic\" font-weight=\"bold\">                 <tspan x=\"28.4448242\" y=\"45\" fill=\"#FBFBFB\">GND</tspan>                 <tspan x=\"28.1689453\" y=\"69\" fill=\"#FBFBFB\">DT</tspan>                 <tspan x=\"27.2207031\" y=\"94\" fill=\"#FBFBFB\">SCK</tspan>                 <tspan x=\"28.2207031\" y=\"119\" fill=\"#FBFBFB\">VCC</tspan>                 <tspan x=\"274\" y=\"45\" fill=\"#FBFBFB\">E-</tspan>                 <tspan x=\"274.492188\" y=\"18\" fill=\"#FBFBFB\">E+</tspan>                 <tspan x=\"274.058594\" y=\"117\" fill=\"#FBFBFB\">B-</tspan>                 <tspan x=\"274.050781\" y=\"140\" fill=\"#FBFBFB\">B+</tspan>                 <tspan x=\"274.058594\" y=\"69\" fill=\"#FBFBFB\">A-</tspan>                 <tspan x=\"274.050781\" y=\"94\" fill=\"#FBFBFB\">A+</tspan>                 <tspan x=\"98.2929688\" y=\"160\" fill=\"#FBFBFB\">Load Cell Amp</tspan>                 <tspan x=\"126.132812\" y=\"140\" fill=\"#FBFBFB\">HX711</tspan>               </text>             </g>           </g>           <g mask=\"url(#wkhx711-c)\">             <g transform=\"translate(122 28)\">               <rect x=\"14.5\" y=\".5\" width=\"36\" height=\"98\" fill=\"#434341\" fill-rule=\"evenodd\" stroke=\"#3B3939\"></rect>               <rect x=\"51\" y=\"2\" width=\"14\" height=\"6\" fill=\"url(#wkhx711-a)\" fill-rule=\"evenodd\"></rect>               <rect x=\"51\" y=\"15\" width=\"14\" height=\"6\" fill=\"url(#wkhx711-a)\" fill-rule=\"evenodd\"></rect>               <rect x=\"51\" y=\"27\" width=\"14\" height=\"6\" fill=\"url(#wkhx711-a)\" fill-rule=\"evenodd\"></rect>               <rect x=\"51\" y=\"40\" width=\"14\" height=\"6\" fill=\"url(#wkhx711-a)\" fill-rule=\"evenodd\"></rect>               <rect x=\"51\" y=\"52\" width=\"14\" height=\"6\" fill=\"url(#wkhx711-a)\" fill-rule=\"evenodd\"></rect>               <rect x=\"51\" y=\"65\" width=\"14\" height=\"6\" fill=\"url(#wkhx711-a)\" fill-rule=\"evenodd\"></rect>               <rect x=\"51\" y=\"77\" width=\"14\" height=\"6\" fill=\"url(#wkhx711-a)\" fill-rule=\"evenodd\"></rect>               <rect x=\"51\" y=\"90\" width=\"14\" height=\"6\" fill=\"url(#wkhx711-a)\" fill-rule=\"evenodd\"></rect>               <rect transform=\"translate(7 5) scale(-1 1) translate(-7 -5)\" y=\"2\" width=\"14\" height=\"6\" fill=\"url(#wkhx711-a)\" fill-rule=\"evenodd\"></rect>               <rect transform=\"translate(7 18) scale(-1 1) translate(-7 -18)\" y=\"15\" width=\"14\" height=\"6\" fill=\"url(#wkhx711-a)\" fill-rule=\"evenodd\"></rect>               <rect transform=\"translate(7 31) scale(-1 1) translate(-7 -31)\" y=\"28\" width=\"14\" height=\"6\" fill=\"url(#wkhx711-a)\" fill-rule=\"evenodd\"></rect>               <rect transform=\"translate(7 43) scale(-1 1) translate(-7 -43)\" y=\"40\" width=\"14\" height=\"6\" fill=\"url(#wkhx711-a)\" fill-rule=\"evenodd\"></rect>               <rect transform=\"translate(7 56) scale(-1 1) translate(-7 -56)\" y=\"53\" width=\"14\" height=\"6\" fill=\"url(#wkhx711-a)\" fill-rule=\"evenodd\"></rect>               <rect transform=\"translate(7 68) scale(-1 1) translate(-7 -68)\" y=\"65\" width=\"14\" height=\"6\" fill=\"url(#wkhx711-a)\" fill-rule=\"evenodd\"></rect>               <rect transform=\"translate(7 80) scale(-1 1) translate(-7 -80)\" y=\"77\" width=\"14\" height=\"6\" fill=\"url(#wkhx711-a)\" fill-rule=\"evenodd\"></rect>               <rect transform=\"translate(7 93) scale(-1 1) translate(-7 -93)\" y=\"90\" width=\"14\" height=\"6\" fill=\"url(#wkhx711-a)\" fill-rule=\"evenodd\"></rect>               <circle cx=\"20\" cy=\"5\" r=\"3\" fill=\"#211919\" fill-opacity=\".54978\" fill-rule=\"evenodd\" stroke=\"#000\"></circle>               <text transform=\"translate(27 52) rotate(-90) translate(-27 -52)\" fill=\"none\" font-family=\"Arial-BoldItalicMT, Arial\" font-size=\"12\" font-style=\"italic\" font-weight=\"bold\">                 <tspan x=\"9.09960938\" y=\"56\" fill=\"#BBBBBB\">HX711</tspan>               </text>             </g>           </g>           <!--?lit$527245838$-->        <!-- 50kg Load Sensor -->        <g transform=\"translate(448 212) scale(-1 1) translate(-131 -212)\">          <path d=\"m30 0.5c-16.292 0-29.5 13.208-29.5 29.5v46c0 16.292 13.208 29.5 29.5 29.5h46c16.292 0 29.5-13.208 29.5-29.5v-46c0-16.292-13.208-29.5-29.5-29.5h-46zm-3 9h40c9.1127 0 16.5 7.3873 16.5 16.5v54c0 9.1127-7.3873 16.5-16.5 16.5h-40c-9.1127 0-16.5-7.3873-16.5-16.5v-54c0-9.1127 7.3873-16.5 16.5-16.5z\" fill=\"#D8D8D8\" stroke=\"#979797\"></path>          <g transform=\"translate(18 17)\" fill=\"#D8D8D8\">            <path d=\"m63 48h-36c-2.7614 0-5 2.2386-5 5s2.2386 5 5 5h36c0 7.1797-5.8203 13-13 13h-37c-7.1797 0-13-5.8203-13-13v-43c-8.7926e-16 -7.1797 5.8203-13 13-13h37c6.8432 0 12.451 5.2876 12.962 12h0.03789v1c0-0.33647-0.012783-0.66996-0.03789-1h-35.962c-2.7614 0-5 2.2386-5 5s2.2386 5 5 5h36v24z\"></path>            <rect x=\"61\" y=\"24\" width=\"13\" height=\"24\"></rect>            <rect x=\"30.5\" y=\".5\" width=\"32\" height=\"72\" rx=\"11\" stroke=\"#979797\"></rect>          </g>          <circle cx=\"64.5\" cy=\"53.5\" r=\"7.5\" fill=\"url(#wkhx711-b)\"></circle>          <ellipse cx=\"64.5\" cy=\"25\" rx=\"4.5\" ry=\"4\" fill=\"#737373\"></ellipse>          <ellipse cx=\"64.5\" cy=\"82\" rx=\"4.5\" ry=\"4\" fill=\"#737373\"></ellipse>          <path d=\"m106.5 48.25h21\" stroke=\"#979797\" stroke-linecap=\"square\" stroke-width=\"3\"></path>          <path d=\"m106.5 53.25h21\" stroke=\"#FF7F7F\" stroke-linecap=\"square\" stroke-width=\"3\"></path>          <path d=\"m106.5 58.25h21\" stroke=\"#EFEFEF\" stroke-linecap=\"square\" stroke-width=\"3\"></path>          <g transform=\"translate(0 106)\">            <path d=\"m30 0.5c-16.292 0-29.5 13.208-29.5 29.5v46c0 16.292 13.208 29.5 29.5 29.5h46c16.292 0 29.5-13.208 29.5-29.5v-46c0-16.292-13.208-29.5-29.5-29.5h-46zm-3 9h40c9.1127 0 16.5 7.3873 16.5 16.5v54c0 9.1127-7.3873 16.5-16.5 16.5h-40c-9.1127 0-16.5-7.3873-16.5-16.5v-54c0-9.1127 7.3873-16.5 16.5-16.5z\" fill=\"#D8D8D8\" stroke=\"#979797\"></path>            <g transform=\"translate(18 17)\" fill=\"#D8D8D8\">              <path d=\"m63 48h-36c-2.7614 0-5 2.2386-5 5s2.2386 5 5 5h36c0 7.1797-5.8203 13-13 13h-37c-7.1797 0-13-5.8203-13-13v-43c-8.7926e-16 -7.1797 5.8203-13 13-13h37c6.8432 0 12.451 5.2876 12.962 12h0.03789v1c0-0.33647-0.012783-0.66996-0.03789-1h-35.962c-2.7614 0-5 2.2386-5 5s2.2386 5 5 5h36v24z\"></path>              <rect x=\"61\" y=\"24\" width=\"13\" height=\"24\"></rect>              <rect x=\"30.5\" y=\".5\" width=\"32\" height=\"72\" rx=\"11\" stroke=\"#979797\"></rect>            </g>            <circle cx=\"64.5\" cy=\"53.5\" r=\"7.5\" fill=\"url(#wkhx711-b)\"></circle>            <ellipse cx=\"64.5\" cy=\"25\" rx=\"4.5\" ry=\"4\" fill=\"#737373\"></ellipse>            <ellipse cx=\"64.5\" cy=\"82\" rx=\"4.5\" ry=\"4\" fill=\"#737373\"></ellipse>            <path d=\"m106.5 48.25h21\" stroke=\"#979797\" stroke-linecap=\"square\" stroke-width=\"3\"></path>            <path d=\"m106.5 53.25h21\" stroke=\"#FF7F7F\" stroke-linecap=\"square\" stroke-width=\"3\"></path>            <path d=\"m106.5 58.25h21\" stroke=\"#EFEFEF\" stroke-linecap=\"square\" stroke-width=\"3\"></path>          </g>          <path d=\"m30 0.5c-16.292 0-29.5 13.208-29.5 29.5v46c0 16.292 13.208 29.5 29.5 29.5h46c16.292 0 29.5-13.208 29.5-29.5v-46c0-16.292-13.208-29.5-29.5-29.5h-46zm-3 9h40c9.1127 0 16.5 7.3873 16.5 16.5v54c0 9.1127-7.3873 16.5-16.5 16.5h-40c-9.1127 0-16.5-7.3873-16.5-16.5v-54c0-9.1127 7.3873-16.5 16.5-16.5z\" fill=\"#D8D8D8\" stroke=\"#979797\"></path>          <g transform=\"translate(18 17)\" fill=\"#D8D8D8\">            <path d=\"m63 48h-36c-2.7614 0-5 2.2386-5 5s2.2386 5 5 5h36c0 7.1797-5.8203 13-13 13h-37c-7.1797 0-13-5.8203-13-13v-43c-8.7926e-16 -7.1797 5.8203-13 13-13h37c6.8432 0 12.451 5.2876 12.962 12h0.03789v1c0-0.33647-0.012783-0.66996-0.03789-1h-35.962c-2.7614 0-5 2.2386-5 5s2.2386 5 5 5h36v24z\"></path>            <rect x=\"61\" y=\"24\" width=\"13\" height=\"24\"></rect>            <rect x=\"30.5\" y=\".5\" width=\"32\" height=\"72\" rx=\"11\" stroke=\"#979797\"></rect>          </g>          <circle cx=\"64.5\" cy=\"53.5\" r=\"7.5\" fill=\"url(#wkhx711-b)\"></circle>          <ellipse cx=\"64.5\" cy=\"25\" rx=\"4.5\" ry=\"4\" fill=\"#737373\"></ellipse>          <ellipse cx=\"64.5\" cy=\"82\" rx=\"4.5\" ry=\"4\" fill=\"#737373\"></ellipse>          <path d=\"m106.5 48.25h21\" stroke=\"#979797\" stroke-linecap=\"square\" stroke-width=\"3\"></path>          <path d=\"m106.5 53.25h21\" stroke=\"#FF7F7F\" stroke-linecap=\"square\" stroke-width=\"3\"></path>          <path d=\"m106.5 58.25h21\" stroke=\"#EFEFEF\" stroke-linecap=\"square\" stroke-width=\"3\"></path>          <g transform=\"translate(0 212)\">            <path d=\"m30 0.5c-16.292 0-29.5 13.208-29.5 29.5v46c0 16.292 13.208 29.5 29.5 29.5h46c16.292 0 29.5-13.208 29.5-29.5v-46c0-16.292-13.208-29.5-29.5-29.5h-46zm-3 9h40c9.1127 0 16.5 7.3873 16.5 16.5v54c0 9.1127-7.3873 16.5-16.5 16.5h-40c-9.1127 0-16.5-7.3873-16.5-16.5v-54c0-9.1127 7.3873-16.5 16.5-16.5z\" fill=\"#D8D8D8\" stroke=\"#979797\"></path>            <g transform=\"translate(18 17)\" fill=\"#D8D8D8\">              <path d=\"m63 48h-36c-2.7614 0-5 2.2386-5 5s2.2386 5 5 5h36c0 7.1797-5.8203 13-13 13h-37c-7.1797 0-13-5.8203-13-13v-43c-8.7926e-16 -7.1797 5.8203-13 13-13h37c6.8432 0 12.451 5.2876 12.962 12h0.03789v1c0-0.33647-0.012783-0.66996-0.03789-1h-35.962c-2.7614 0-5 2.2386-5 5s2.2386 5 5 5h36v24z\"></path>              <rect x=\"61\" y=\"24\" width=\"13\" height=\"24\"></rect>              <rect x=\"30.5\" y=\".5\" width=\"32\" height=\"72\" rx=\"11\" stroke=\"#979797\"></rect>            </g>            <circle cx=\"64.5\" cy=\"53.5\" r=\"7.5\" fill=\"url(#wkhx711-b)\"></circle>            <ellipse cx=\"64.5\" cy=\"25\" rx=\"4.5\" ry=\"4\" fill=\"#737373\"></ellipse>            <ellipse cx=\"64.5\" cy=\"82\" rx=\"4.5\" ry=\"4\" fill=\"#737373\"></ellipse>            <path d=\"m106.5 48.25h21\" stroke=\"#979797\" stroke-linecap=\"square\" stroke-width=\"3\"></path>            <path d=\"m106.5 53.25h21\" stroke=\"#FF7F7F\" stroke-linecap=\"square\" stroke-width=\"3\"></path>            <path d=\"m106.5 58.25h21\" stroke=\"#EFEFEF\" stroke-linecap=\"square\" stroke-width=\"3\"></path>          </g>          <g transform=\"translate(0 318)\">            <path d=\"m30 0.5c-16.292 0-29.5 13.208-29.5 29.5v46c0 16.292 13.208 29.5 29.5 29.5h46c16.292 0 29.5-13.208 29.5-29.5v-46c0-16.292-13.208-29.5-29.5-29.5h-46zm-3 9h40c9.1127 0 16.5 7.3873 16.5 16.5v54c0 9.1127-7.3873 16.5-16.5 16.5h-40c-9.1127 0-16.5-7.3873-16.5-16.5v-54c0-9.1127 7.3873-16.5 16.5-16.5z\" fill=\"#D8D8D8\" stroke=\"#979797\"></path>            <g transform=\"translate(18 17)\" fill=\"#D8D8D8\">              <path d=\"m63 48h-36c-2.7614 0-5 2.2386-5 5s2.2386 5 5 5h36c0 7.1797-5.8203 13-13 13h-37c-7.1797 0-13-5.8203-13-13v-43c-8.7926e-16 -7.1797 5.8203-13 13-13h37c6.8432 0 12.451 5.2876 12.962 12h0.03789v1c0-0.33647-0.012783-0.66996-0.03789-1h-35.962c-2.7614 0-5 2.2386-5 5s2.2386 5 5 5h36v24z\"></path>              <rect x=\"61\" y=\"24\" width=\"13\" height=\"24\"></rect>              <rect x=\"30.5\" y=\".5\" width=\"32\" height=\"72\" rx=\"11\" stroke=\"#979797\"></rect>            </g>            <circle cx=\"64.5\" cy=\"53.5\" r=\"7.5\" fill=\"url(#wkhx711-b)\"></circle>            <ellipse cx=\"64.5\" cy=\"25\" rx=\"4.5\" ry=\"4\" fill=\"#737373\"></ellipse>            <ellipse cx=\"64.5\" cy=\"82\" rx=\"4.5\" ry=\"4\" fill=\"#737373\"></ellipse>            <path d=\"m106.5 48.25h21\" stroke=\"#979797\" stroke-linecap=\"square\" stroke-width=\"3\"></path>            <path d=\"m106.5 53.25h21\" stroke=\"#FF7F7F\" stroke-linecap=\"square\" stroke-width=\"3\"></path>            <path d=\"m106.5 58.25h21\" stroke=\"#EFEFEF\" stroke-linecap=\"square\" stroke-width=\"3\"></path>          </g>          <path d=\"m128.5 53.5h82\" stroke=\"#FF7F7F\" stroke-linecap=\"square\" stroke-width=\"3\"></path>          <path d=\"m201.5 68.5h60\" stroke=\"#FF7F7F\" stroke-linecap=\"square\" stroke-width=\"3\"></path>          <path d=\"m211.5 44.5h50\" stroke=\"#FF7F7F\" stroke-linecap=\"square\" stroke-width=\"3\"></path>          <path d=\"m213.5 94.5h48\" stroke=\"#FF7F7F\" stroke-linecap=\"square\" stroke-width=\"3\"></path>          <path d=\"m225.5 118.5h36\" stroke=\"#FF7F7F\" stroke-linecap=\"square\" stroke-width=\"3\"></path>          <path d=\"m128.5 371.25h94\" stroke=\"#FF7F7F\" stroke-linecap=\"square\" stroke-width=\"3\"></path>          <path d=\"m225.5 118.5v253\" stroke=\"#FF7F7F\" stroke-linecap=\"square\" stroke-width=\"3\"></path>          <path d=\"m128.5 265.25h83\" stroke=\"#FF7F7F\" stroke-linecap=\"square\" stroke-width=\"3\"></path>          <path d=\"m213.5 96.5v169\" stroke=\"#FF7F7F\" stroke-linecap=\"square\" stroke-width=\"3\"></path>          <path d=\"m201.5 71.5v88\" stroke=\"#FF7F7F\" stroke-linecap=\"square\" stroke-width=\"3\"></path>          <path d=\"m211.5 44.5v9\" stroke=\"#FF7F7F\" stroke-linecap=\"square\" stroke-width=\"3\"></path>          <path d=\"m128.5 159.25h71\" stroke=\"#FF7F7F\" stroke-linecap=\"square\" stroke-width=\"3\"></path>          <path d=\"m136.5 164.5v212\" stroke=\"#D3D1D1\" stroke-linecap=\"square\" stroke-width=\"3\"></path>          <path d=\"m147.25 58v212\" stroke=\"#EFEFEF\" stroke-linecap=\"square\" stroke-width=\"3\"></path>          <path d=\"m162.25 48v317.5\" stroke=\"#8A8198\" stroke-linecap=\"square\" stroke-width=\"3\"></path>          <path d=\"m180.25 154.5v104\" stroke=\"#999B7D\" stroke-linecap=\"square\" stroke-width=\"3\"></path>          <path d=\"m129 376.23h6\" stroke=\"#D3D1D1\" stroke-linecap=\"square\" stroke-width=\"3\"></path>          <path d=\"m136.5 164.15h-8\" stroke=\"#D3D1D1\" stroke-linecap=\"square\" stroke-width=\"3\"></path>          <path d=\"m146.5 58.15h-18\" stroke=\"#EFEFEF\" stroke-linecap=\"square\" stroke-width=\"3\"></path>          <path d=\"m161.5 48.208h-34\" stroke=\"#8A8198\" stroke-linecap=\"square\" stroke-width=\"3\"></path>          <path d=\"m180.5 154.1h-52\" stroke=\"#999B7D\" stroke-linecap=\"square\" stroke-width=\"3\"></path>          <path d=\"m180.5 260.2h-51\" stroke=\"#999B7D\" stroke-linecap=\"square\" stroke-width=\"3\"></path>          <path d=\"m161.5 366.2h-34\" stroke=\"#8A8198\" stroke-linecap=\"square\" stroke-width=\"3\"></path>          <path d=\"m146.5 270.25h-18\" stroke=\"#EFEFEF\" stroke-linecap=\"square\" stroke-width=\"3\"></path>          <text transform=\"translate(94.5 265) scale(-1 1) translate(-94.5 -265)\" fill=\"#FBFBFB\" font-family=\"Arial-BoldItalicMT, Arial\" font-size=\"14\" font-style=\"italic\" font-weight=\"bold\">            <tspan x=\"87.1137695\" y=\"270\">A-</tspan>            <tspan x=\"87.5\" y=\"164\">E-</tspan>            <tspan x=\"85.7431641\" y=\"57\">E+</tspan>            <tspan x=\"86.2431641\" y=\"377\">A+</tspan>          </text>        </g>         </g>       </g>", "pins": [["GND", 0], ["DT", 12], ["SCK", 24], ["VCC", 36]], "box": {"x": -35, "y": -267, "w": 207, "h": 280}}, "flame": {"svg": "<g transform=\"translate(54.62 -248.75) rotate(90) scale(1.24970 1.24970) translate(-0.0 -0.0)\">         <path d=\"m180 1.49e-7h-136v61.5h136zm-129 52c1.9 0 3.44 1.5 3.44 3.34s-1.54 3.34-3.44 3.34-3.44-1.5-3.44-3.34 1.54-3.34 3.44-3.34zm98.3-29.8c4.17 0 7.55 3.38 7.55 7.55 0 4.17-3.38 7.55-7.55 7.55s-7.55-3.38-7.55-7.55c0-4.17 3.38-7.55 7.55-7.55zm-98.3-19.4c1.9 0 3.44 1.5 3.44 3.34 0 1.84-1.54 3.34-3.44 3.34s-3.44-1.5-3.44-3.34c0-1.84 1.54-3.34 3.44-3.34z\" fill=\"#1c2546\"></path>         <rect x=\"45.5\" y=\"20.1\" width=\"11.2\" height=\"22.2\" fill=\"none\" stroke=\"#fff\" stroke-width=\"1.08px\"></rect>         <circle cx=\"51.1\" cy=\"25.6\" r=\"3.14\" fill=\"#dae3eb\"></circle>         <circle cx=\"51.1\" cy=\"36.8\" r=\"3.14\" fill=\"#dae3eb\"></circle>         <path d=\"m51.1 25.7c0-0.199-0.079-0.39-0.219-0.53-0.141-0.141-0.332-0.22-0.53-0.22h-13.2v1.5h13.2c0.198 0 0.389-0.079 0.53-0.219 0.14-0.141 0.219-0.332 0.219-0.53z\" fill=\"#a8b6ba\"></path>         <path d=\"m51.1 36.7c0-0.198-0.079-0.389-0.219-0.53-0.141-0.14-0.332-0.219-0.53-0.219h-13.2v1.5h13.2c0.198 0 0.389-0.079 0.53-0.22 0.14-0.14 0.219-0.331 0.219-0.53z\" fill=\"#a8b6ba\"></path>         <path d=\"m35.2 20.1h-25.2c-5.49 0-9.94 4.45-9.94 9.94v1e-3c0 5.49 4.45 9.94 9.94 9.94h25.2z\" fill=\"#29261c\"></path>         <clipPath id=\"wkflame-c\">           <path d=\"m35.18 20.14h-25.2c-5.49 0-9.94 4.45-9.94 9.94v1e-3c0 5.49 4.45 9.94 9.94 9.94h25.2z\"></path>         </clipPath>         <g clip-path=\"url(#wkflame-c)\">           <path d=\"m37.68 21.94c-12.6 0-25.1-0.227-37.7 0.917-0.196 0.018 0 4.25 0 4.25 12.8-1.41 25-1.08 37.7-0.669z\" fill=\"#47434d\"></path>         </g>         <rect x=\"32.6\" y=\"17.9\" width=\"5.06\" height=\"25.7\" fill=\"#29261c\"></rect>         <clipPath id=\"wkflame-b\">           <rect x=\"32.68\" y=\"17.94\" width=\"5.06\" height=\"25.7\"></rect>         </clipPath>         <g clip-path=\"url(#wkflame-b)\">           <path d=\"m51.98 20.84c-12.6 0-25.1-0.228-37.7 0.916-0.195 0.018 0 4.25 0 4.25 12.8-1.41 25-1.08 37.7-0.669z\" fill=\"#47434d\"></path>         </g>         <g fill=\"none\" stroke-width=\"1.08px\">           <g stroke=\"#fff\">             <path d=\"m70.2 32.4h-7.47v9.67h7.47\"></path>             <path d=\"m136 10.4v-7.47h-9.67v7.47\"></path>             <path d=\"m155 12.8h7.47v-9.67h-7.47\"></path>             <path d=\"m155 55.8h7.47v-9.67h-7.47\"></path>             <path d=\"m136 43v-7.47h-9.67v7.47\"></path>             <path d=\"m70.2 45.2h-7.47v9.67h7.47\"></path>             <path d=\"m75.1 32.4h7.47v9.67h-7.47\"></path>             <path d=\"m136 15.2v7.47h-9.67v-7.47\"></path>             <path d=\"m151 12.8h-7.47v-9.67h7.47\"></path>             <path d=\"m151 55.8h-7.47v-9.67h7.47\"></path>             <path d=\"m136 47.9v7.47h-9.67v-7.47\"></path>             <path d=\"m75.1 45.2h7.47v9.67h-7.47\"></path>             <path d=\"m75.1 20h4.46c2.67 0 4.83 2.16 4.83 4.84v1e-3c0 2.67-2.16 4.84-4.83 4.84h-4.46\"></path>             <path d=\"m75.1 6.62h4.46c2.67 0 4.83 2.16 4.83 4.83v1e-3c0 2.67-2.16 4.84-4.83 4.84h-4.46\"></path>             <path d=\"m70.2 20h-4.46c-2.67 0-4.83 2.16-4.83 4.84v1e-3c0 2.67 2.16 4.84 4.83 4.84h4.46\"></path>             <path d=\"m70.2 6.62h-4.46c-2.67 0-4.83 2.16-4.83 4.83v1e-3c0 2.67 2.16 4.84 4.83 4.84h4.46\"></path>           </g>           <ellipse cx=\"51.1\" cy=\"6.11\" rx=\"3.43\" ry=\"3.34\" stroke=\"#a8b6ba\"></ellipse>           <ellipse cx=\"51.1\" cy=\"55.4\" rx=\"3.43\" ry=\"3.34\" stroke=\"#a8b6ba\"></ellipse>           <g stroke=\"#fff\">             <path d=\"m50.6 44.7v4.75\"></path>             <path d=\"m50.6 12.1v4.75\"></path>             <path d=\"m53 14.5h-4.75\"></path>           </g>         </g>         <g fill=\"#dae3eb\">           <rect x=\"64.3\" y=\"8.69\" width=\"16.7\" height=\"5.52\"></rect>           <rect x=\"64.3\" y=\"22\" width=\"16.7\" height=\"5.52\"></rect>           <rect x=\"64.3\" y=\"34.5\" width=\"16.7\" height=\"5.52\"></rect>         </g>         <rect x=\"68.4\" y=\"34.3\" width=\"8.43\" height=\"5.9\" fill=\"#29261c\"></rect>         <path d=\"m134 21.2v-16.7h-5.52v16.7z\" fill=\"#dae3eb\"></path>         <path d=\"m134 17v-8.43h-5.9v8.43z\" fill=\"#29261c\"></path>          <!-- LEDs -->         <rect x=\"145\" y=\"5.23\" width=\"16.7\" height=\"5.52\" fill=\"#dae3eb\"></rect>         <rect x=\"149\" y=\"5.04\" width=\"8.43\" height=\"5.9\" fill=\"#fffefe\"></rect>         <filter id=\"wkflame-ledFilter\" x=\"-0.8\" y=\"-0.8\" height=\"5.2\" width=\"5.8\">           <feGaussianBlur stdDeviation=\"2\"></feGaussianBlur>         </filter>         <!--?lit$527245838$-->false         <rect x=\"145\" y=\"48.3\" width=\"16.7\" height=\"5.52\" fill=\"#dae3eb\"></rect>         <rect x=\"149\" y=\"48.1\" width=\"8.43\" height=\"5.9\" fill=\"#fffefe\"></rect>         <!--?lit$527245838$-->false          <path d=\"m134 53.8v-16.7h-5.52v16.7z\" fill=\"#dae3eb\"></path>         <path d=\"m134 49.7v-8.43h-5.9v8.43z\" fill=\"#29261c\"></path>         <rect x=\"64.3\" y=\"47.5\" width=\"16.7\" height=\"5.52\" fill=\"#dae3eb\"></rect>         <rect x=\"68.4\" y=\"8.5\" width=\"8.43\" height=\"5.9\" fill=\"#907463\"></rect>         <rect x=\"68.4\" y=\"21.8\" width=\"8.43\" height=\"5.9\" fill=\"#907463\"></rect>         <rect x=\"68.4\" y=\"47.3\" width=\"8.43\" height=\"5.9\" fill=\"#29261c\"></rect>         <g fill=\"#dae3eb\">           <path d=\"m99.2 34.6h-9.67c-0.406 0-0.796 0.162-1.08 0.449-0.288 0.287-0.449 0.677-0.449 1.08v1e-3c0 0.406 0.161 0.796 0.449 1.08 0.287 0.287 0.677 0.448 1.08 0.448h9.67z\"></path>           <path d=\"m99.2 40.4h-9.67c-0.406 0-0.796 0.162-1.08 0.449-0.288 0.287-0.449 0.677-0.449 1.08v1e-3c0 0.406 0.161 0.796 0.449 1.08 0.287 0.287 0.677 0.448 1.08 0.448h9.67z\"></path>           <path d=\"m99.2 46.2h-9.67c-0.406 0-0.796 0.162-1.08 0.449-0.288 0.287-0.449 0.677-0.449 1.08v1e-3c0 0.406 0.161 0.796 0.449 1.08 0.287 0.287 0.677 0.448 1.08 0.448h9.67z\"></path>           <path d=\"m99.2 52h-9.67c-0.406 0-0.796 0.162-1.08 0.449-0.288 0.287-0.449 0.677-0.449 1.08v1e-3c0 0.406 0.161 0.796 0.449 1.08 0.287 0.287 0.677 0.448 1.08 0.448h9.67z\"></path>           <path d=\"m111 55.1h9.67c0.406 0 0.796-0.161 1.08-0.448 0.287-0.288 0.448-0.678 0.448-1.08v-1e-3c0-0.406-0.161-0.796-0.448-1.08-0.288-0.287-0.678-0.449-1.08-0.449h-9.67z\"></path>           <path d=\"m111 49.3h9.67c0.406 0 0.796-0.161 1.08-0.448 0.287-0.288 0.448-0.678 0.448-1.08v-1e-3c0-0.406-0.161-0.796-0.448-1.08-0.288-0.287-0.678-0.449-1.08-0.449h-9.67z\"></path>           <path d=\"m111 43.5h9.67c0.406 0 0.796-0.161 1.08-0.448 0.287-0.288 0.448-0.678 0.448-1.08v-1e-3c0-0.406-0.161-0.796-0.448-1.08-0.288-0.287-0.678-0.449-1.08-0.449h-9.67z\"></path>           <path d=\"m111 37.7h9.67c0.406 0 0.796-0.161 1.08-0.448 0.287-0.288 0.448-0.678 0.448-1.08v-1e-3c0-0.406-0.161-0.796-0.448-1.08-0.288-0.287-0.678-0.449-1.08-0.449h-9.67z\"></path>         </g>         <rect x=\"97.6\" y=\"33.2\" width=\"16.1\" height=\"23.3\" fill=\"#29261c\"></rect>         <rect x=\"89.4\" width=\"32.1\" height=\"32.1\" fill=\"#466fb5\"></rect>         <g fill=\"none\" stroke=\"#2e60aa\" stroke-width=\"1.63px\">           <path d=\"m95.6 7.35 13.9 17.1\"></path>           <path d=\"m112 8.62-14.9 13.2\"></path>           <path d=\"m114 12.7-19.2 5.13\"></path>           <path d=\"m114 17.3-19.5-4.06\"></path>           <path d=\"m113 21.8-5.14-4.58\"></path>           <path d=\"m105 27.6v-9.83\"></path>           <path d=\"m100 24.7 3.14-5.18\"></path>         </g>         <circle cx=\"105\" cy=\"16\" r=\"6.56\" fill=\"#bcc2d5\"></circle>         <clipPath id=\"wkflame-a\">           <circle cx=\"105.08\" cy=\"16.04\" r=\"6.56\"></circle>         </clipPath>         <g clip-path=\"url(#wkflame-a)\" fill=\"none\" stroke=\"#3f3c40\" stroke-width=\"2.5px\">           <path d=\"m105.08 6.74v18.6\"></path>           <path d=\"m115.08 16.04h-18.6\"></path>         </g>         <path d=\"m149 19.8c5.5 0 9.96 4.46 9.96 9.96s-4.46 9.96-9.96 9.96-9.96-4.46-9.96-9.96 4.46-9.96 9.96-9.96zm0 2.4c4.17 0 7.55 3.38 7.55 7.55 0 4.17-3.38 7.55-7.55 7.55s-7.55-3.38-7.55-7.55c0-4.17 3.38-7.55 7.55-7.55z\" fill=\"#d4d0d1\"></path>         <path d=\"m169.1 10.2v38.6h8.39v-38.6z\" fill=\"#1c2546\" stroke=\"#fff\" stroke-linejoin=\"round\" stroke-width=\".9px\"></path>         <g fill=\"#29261c\">           <path d=\"m170 40.75v6.55h6.55v-6.55z\"></path>           <path d=\"m170 31.05v6.55h6.55v-6.55z\"></path>           <path d=\"m170 21.25v6.55h6.55v-6.55z\"></path>           <path d=\"m170 11.55v6.55h6.55v-6.55z\"></path>         </g>         <g fill=\"#9f9f9f\">           <path d=\"m173 42.55c-0.382 0-0.748 0.152-1.02 0.422-0.271 0.271-0.422 0.637-0.422 1.02s0.151 0.749 0.422 1.02c0.27 0.27 0.636 0.422 1.02 0.422h26.1c0.234 0 0.423-0.19 0.423-0.423v-2.04c0-0.234-0.189-0.424-0.423-0.424h-26.1z\"></path>           <path d=\"m173 32.85c-0.382 0-0.748 0.152-1.02 0.422-0.271 0.271-0.422 0.637-0.422 1.02s0.151 0.749 0.422 1.02c0.27 0.27 0.636 0.422 1.02 0.422h26.1c0.234 0 0.423-0.19 0.423-0.423v-2.04c0-0.234-0.189-0.424-0.423-0.424h-26.1z\"></path>           <path d=\"m173 23.15c-0.382 0-0.748 0.152-1.02 0.422-0.271 0.27-0.422 0.637-0.422 1.02s0.151 0.749 0.422 1.02c0.27 0.27 0.636 0.422 1.02 0.422h26.1c0.234 0 0.423-0.19 0.423-0.424v-2.03c0-0.234-0.189-0.424-0.423-0.424h-26.1z\"></path>            <path d=\"m173 13.45c-0.382 0-0.748 0.152-1.02 0.422-0.271 0.27-0.422 0.637-0.422 1.02s0.151 0.749 0.422 1.02c0.27 0.27 0.636 0.422 1.02 0.422h26.1c0.234 0 0.423-0.19 0.423-0.424v-2.03c0-0.234-0.189-0.424-0.423-0.424h-26.1z\"></path>         </g>         <text fill=\"#fffefe\" font-family=\"sans-serif\" font-size=\"8px\">           <tspan x=\"171\" y=\"10\">+</tspan>           <tspan x=\"164.3\" y=\"26.5\">-</tspan>           <tspan x=\"162.5\" y=\"36.9\">D</tspan>           <tspan x=\"171\" y=\"56\">A</tspan>         </text>       </g>", "pins": [["AO", 0], ["DO", 12], ["GND", 24], ["VCC", 36]], "box": {"x": -24, "y": -251, "w": 81, "h": 256}}, "mq2": {"svg": "<g transform=\"translate(57.75 -171.25) rotate(90) scale(1.24945 1.24945) translate(-0.0 -0.0)\" fill-rule=\"evenodd\">         <defs>           <pattern id=\"wkmq2-a\" width=\"4.1\" height=\"4.1\" patternUnits=\"userSpaceOnUse\">             <path d=\"m0 0v4.09h0.4v-0.85l0.42 0.381v0.469h0.4v-0.0996l0.109 0.0996h0.711v-0.799l0.42 0.379v0.42h0.398v-0.0488l0.0547 0.0488h0.766v-0.75l0.42 0.381v0.369h0.4v-4.09h-0.4v0.311l-0.334-0.311h-0.598l0.111 0.0996v0.9l-0.42-0.379v-0.621h-0.398v0.25l-0.277-0.25h-0.6l0.0566 0.0508v0.9l-0.42-0.381v-0.57h-0.4v0.201l-0.223-0.201zm0.4 0.359 0.42 0.381v0.9l-0.42-0.381zm1.64 0.0508 0.42 0.391v0.889l-0.42-0.379zm1.64 0.0605 0.42 0.379v0.891l-0.42-0.381zm-2.46 0.639 0.42 0.381v0.9l-0.42-0.381zm1.64 0.0508 0.42 0.381v0.898l-0.42-0.379zm-2.46 0.641 0.42 0.379v0.9l-0.42-0.379zm1.64 0.0488 0.42 0.381v0.9l-0.42-0.381zm1.64 0.0508 0.42 0.379v0.9l-0.42-0.379zm-2.46 0.65 0.42 0.379v0.9l-0.42-0.379zm1.64 0.0488 0.42 0.381v0.9l-0.42-0.381z\" fill=\"#949392\"></path>           </pattern>           <g id=\"wkmq2-pin\">             <path fill=\"#c6bf95\" d=\"m29 4.6c0.382 0 0.748-0.152 1.02-0.422s0.422-0.636 0.422-1.02v-1e-3c0-0.382-0.152-0.748-0.422-1.02s-0.636-0.422-1.02-0.422h-26.1c-0.234 0-0.423 0.189-0.423 0.423v2.04c0 0.234 0.189 0.423 0.423 0.423h26.1z\"></path>             <rect x=\"0\" y=\"0\" width=\"6.9\" height=\"6.9\"></rect>           </g>         </defs>          <!-- Board -->         <path d=\"m113 0h-113v59.5h113zm-1.6 53.2c0 2.62-2.12 4.74-4.74 4.74s-4.74-2.12-4.74-4.74c0-2.62 2.12-4.74 4.74-4.74s4.74 2.12 4.74 4.74zm-110 0c0 2.62 2.12 4.74 4.74 4.74 2.62 0 4.74-2.12 4.74-4.74 0-2.62-2.12-4.74-4.74-4.74-2.62 0-4.74 2.12-4.74 4.74zm105-51.6c2.62 0 4.74 2.12 4.74 4.74 0 2.62-2.12 4.74-4.74 4.74s-4.74-2.12-4.74-4.74c0-2.62 2.12-4.74 4.74-4.74zm-101 0c-2.62 0-4.74 2.12-4.74 4.74 0 2.62 2.12 4.74 4.74 4.74 2.62 0 4.74-2.12 4.74-4.74 0-2.62-2.12-4.74-4.74-4.74z\" fill=\"#0664af\"></path>          <!-- Pins -->         <use xlink:href=\"#wkmq2-pin\" x=\"107\" y=\"12\"></use>         <use xlink:href=\"#wkmq2-pin\" x=\"107\" y=\"21.3\"></use>         <use xlink:href=\"#wkmq2-pin\" x=\"107\" y=\"31.1\"></use>         <use xlink:href=\"#wkmq2-pin\" x=\"107\" y=\"40.9\"></use>          <!-- Sensor -->         <circle cx=\"47.7\" cy=\"29.8\" r=\"31.2\" fill=\"none\" stroke=\"#fff\" stroke-width=\".4px\"></circle>         <circle cx=\"47.7\" cy=\"29.8\" r=\"28.8\" fill=\"#dedede\"></circle>         <circle cx=\"47.7\" cy=\"29.8\" r=\"25.8\" fill=\"#d0ccc4\"></circle>         <circle cx=\"47.7\" cy=\"29.8\" r=\"21.4\" fill=\"#bab3ad\"></circle>         <circle cx=\"47.7\" cy=\"29.8\" r=\"21.4\" fill=\"url(#wkmq2-a)\"></circle>          <text fill=\"#ffffff\" font-family=\"sans-serif\" font-size=\"3.72px\">           <tspan x=\"94.656\" y=\"16.729\">AOUT</tspan>           <tspan x=\"94.656\" y=\"26.098\">DOUT</tspan>           <tspan x=\"94.656\" y=\"35.911\">GND</tspan>           <tspan x=\"94.656\" y=\"45.696\">VCC</tspan>         </text>          <!-- LEDs -->          <rect style=\"opacity:1;fill:#999999;stroke-width:1.5747;paint-order:stroke markers fill\" id=\"wkmq2-rect17\" width=\"8.5262499\" height=\"3.8281121\" x=\"81.321793\" y=\"5.8179226\"></rect>         <rect style=\"opacity:1;fill:#e6e6e6;stroke-width:2.05589;paint-order:stroke markers fill\" id=\"wkmq2-rect18\" width=\"4.8444595\" height=\"3.8281121\" x=\"83.162689\" y=\"5.8179226\"></rect>         <!--?lit$527245838$-->false         <rect style=\"fill:#999999;stroke-width:1.5747;paint-order:stroke markers fill\" id=\"wkmq2-rect17-9\" width=\"8.5262499\" height=\"3.8281121\" x=\"81.018036\" y=\"48.700188\"></rect>         <rect style=\"fill:#e6e6e6;stroke-width:2.05589;paint-order:stroke markers fill\" id=\"wkmq2-rect18-0\" width=\"4.8444595\" height=\"3.8281121\" x=\"82.858932\" y=\"48.700188\"></rect>         <!--?lit$527245838$-->false         <text fill=\"#ffffff\" font-family=\"sans-serif\" font-size=\"3px\">           <tspan x=\"80.213432\" y=\"4.7265162\">PWR LED</tspan>           <tspan x=\"80.463821\" y=\"55.852409\">D0 LED</tspan>         </text>       </g>", "pins": [["VCC", 0], ["GND", 12], ["DO", 24], ["AO", 36]], "box": {"x": -23, "y": -173, "w": 83, "h": 177}}, "mq135": {"svg": "<g transform=\"translate(57.75 -171.25) rotate(90) scale(1.24945 1.24945) translate(-0.0 -0.0)\" fill-rule=\"evenodd\">         <defs>           <pattern id=\"wkmq135-a\" width=\"4.1\" height=\"4.1\" patternUnits=\"userSpaceOnUse\">             <path d=\"m0 0v4.09h0.4v-0.85l0.42 0.381v0.469h0.4v-0.0996l0.109 0.0996h0.711v-0.799l0.42 0.379v0.42h0.398v-0.0488l0.0547 0.0488h0.766v-0.75l0.42 0.381v0.369h0.4v-4.09h-0.4v0.311l-0.334-0.311h-0.598l0.111 0.0996v0.9l-0.42-0.379v-0.621h-0.398v0.25l-0.277-0.25h-0.6l0.0566 0.0508v0.9l-0.42-0.381v-0.57h-0.4v0.201l-0.223-0.201zm0.4 0.359 0.42 0.381v0.9l-0.42-0.381zm1.64 0.0508 0.42 0.391v0.889l-0.42-0.379zm1.64 0.0605 0.42 0.379v0.891l-0.42-0.381zm-2.46 0.639 0.42 0.381v0.9l-0.42-0.381zm1.64 0.0508 0.42 0.381v0.898l-0.42-0.379zm-2.46 0.641 0.42 0.379v0.9l-0.42-0.379zm1.64 0.0488 0.42 0.381v0.9l-0.42-0.381zm1.64 0.0508 0.42 0.379v0.9l-0.42-0.379zm-2.46 0.65 0.42 0.379v0.9l-0.42-0.379zm1.64 0.0488 0.42 0.381v0.9l-0.42-0.381z\" fill=\"#949392\"></path>           </pattern>           <g id=\"wkmq135-pin\">             <path fill=\"#c6bf95\" d=\"m29 4.6c0.382 0 0.748-0.152 1.02-0.422s0.422-0.636 0.422-1.02v-1e-3c0-0.382-0.152-0.748-0.422-1.02s-0.636-0.422-1.02-0.422h-26.1c-0.234 0-0.423 0.189-0.423 0.423v2.04c0 0.234 0.189 0.423 0.423 0.423h26.1z\"></path>             <rect x=\"0\" y=\"0\" width=\"6.9\" height=\"6.9\"></rect>           </g>         </defs>          <!-- Board -->         <path d=\"m113 0h-113v59.5h113zm-1.6 53.2c0 2.62-2.12 4.74-4.74 4.74s-4.74-2.12-4.74-4.74c0-2.62 2.12-4.74 4.74-4.74s4.74 2.12 4.74 4.74zm-110 0c0 2.62 2.12 4.74 4.74 4.74 2.62 0 4.74-2.12 4.74-4.74 0-2.62-2.12-4.74-4.74-4.74-2.62 0-4.74 2.12-4.74 4.74zm105-51.6c2.62 0 4.74 2.12 4.74 4.74 0 2.62-2.12 4.74-4.74 4.74s-4.74-2.12-4.74-4.74c0-2.62 2.12-4.74 4.74-4.74zm-101 0c-2.62 0-4.74 2.12-4.74 4.74 0 2.62 2.12 4.74 4.74 4.74 2.62 0 4.74-2.12 4.74-4.74 0-2.62-2.12-4.74-4.74-4.74z\" fill=\"#0664af\"></path>          <!-- Pins -->         <use xlink:href=\"#wkmq135-pin\" x=\"107\" y=\"12\"></use>         <use xlink:href=\"#wkmq135-pin\" x=\"107\" y=\"21.3\"></use>         <use xlink:href=\"#wkmq135-pin\" x=\"107\" y=\"31.1\"></use>         <use xlink:href=\"#wkmq135-pin\" x=\"107\" y=\"40.9\"></use>          <!-- Sensor -->         <circle cx=\"47.7\" cy=\"29.8\" r=\"31.2\" fill=\"none\" stroke=\"#fff\" stroke-width=\".4px\"></circle>         <circle cx=\"47.7\" cy=\"29.8\" r=\"28.8\" fill=\"#dedede\"></circle>         <circle cx=\"47.7\" cy=\"29.8\" r=\"25.8\" fill=\"#d0ccc4\"></circle>         <circle cx=\"47.7\" cy=\"29.8\" r=\"21.4\" fill=\"#bab3ad\"></circle>         <circle cx=\"47.7\" cy=\"29.8\" r=\"21.4\" fill=\"url(#wkmq135-a)\"></circle>          <text fill=\"#ffffff\" font-family=\"sans-serif\" font-size=\"3.72px\">           <tspan x=\"94.656\" y=\"16.729\">AOUT</tspan>           <tspan x=\"94.656\" y=\"26.098\">DOUT</tspan>           <tspan x=\"94.656\" y=\"35.911\">GND</tspan>           <tspan x=\"94.656\" y=\"45.696\">VCC</tspan>         </text>          <!-- LEDs -->          <rect style=\"opacity:1;fill:#999999;stroke-width:1.5747;paint-order:stroke markers fill\" id=\"wkmq135-rect17\" width=\"8.5262499\" height=\"3.8281121\" x=\"81.321793\" y=\"5.8179226\"></rect>         <rect style=\"opacity:1;fill:#e6e6e6;stroke-width:2.05589;paint-order:stroke markers fill\" id=\"wkmq135-rect18\" width=\"4.8444595\" height=\"3.8281121\" x=\"83.162689\" y=\"5.8179226\"></rect>         <!--?lit$527245838$-->false         <rect style=\"fill:#999999;stroke-width:1.5747;paint-order:stroke markers fill\" id=\"wkmq135-rect17-9\" width=\"8.5262499\" height=\"3.8281121\" x=\"81.018036\" y=\"48.700188\"></rect>         <rect style=\"fill:#e6e6e6;stroke-width:2.05589;paint-order:stroke markers fill\" id=\"wkmq135-rect18-0\" width=\"4.8444595\" height=\"3.8281121\" x=\"82.858932\" y=\"48.700188\"></rect>         <!--?lit$527245838$-->false         <text fill=\"#ffffff\" font-family=\"sans-serif\" font-size=\"3px\">           <tspan x=\"80.213432\" y=\"4.7265162\">PWR LED</tspan>           <tspan x=\"80.463821\" y=\"55.852409\">D0 LED</tspan>         </text>       </g>", "pins": [["VCC", 0], ["GND", 12], ["DO", 24], ["AO", 36]], "box": {"x": -23, "y": -173, "w": 83, "h": 177}}, "soundsensor": {"svg": "<g transform=\"translate(-13.75 0.00) rotate(270) scale(1.25048 1.25048) translate(-0.0 -0.0)\" clip-rule=\"evenodd\" fill-rule=\"evenodd\">         <defs>           <pattern id=\"wksoundsensor-pin-pattern\" height=\"3.6\" width=\"14\" patternUnits=\"userSpaceOnUse\">             <path d=\"m5.09 1.3c0-0.618-0.502-1.12-1.12-1.12h-3.97v2.6h3.97c0.618 0 1.12-0.502 1.12-1.12z\" fill=\"#eaecec\"></path>             <path d=\"m5.09 1.3c0-0.297-0.118-0.582-0.328-0.792-0.211-0.21-0.496-0.328-0.793-0.328h-1.14v2.6h1.14c0.297 0 0.582-0.118 0.793-0.328 0.21-0.21 0.328-0.495 0.328-0.793z\" fill=\"#adafb0\"></path>           </pattern>           <g id=\"wksoundsensor-header-pin\">             <path d=\"m3.4 1.8v-6.55h-6.55v6.55z\" fill=\"#433b38\"></path>             <path d=\"m0 0c0.382 0 0.748-0.152 1.02-0.422 0.27-0.27 0.421-0.637 0.421-1.02s-0.151-0.748-0.421-1.02c-0.271-0.27-0.637-0.422-1.02-0.422h-26.1c-0.233 0-0.423 0.19-0.423 0.424v2.04c0 0.233 0.19 0.423 0.423 0.423h26.1z\" fill=\"#9f9f9f\"></path>           </g>         </defs>          <!-- Board -->         <path d=\"m133 0h-113v50.4h113zm-84.3 16.8c4.65 0 8.43 3.78 8.43 8.43 0 4.65-3.78 8.43-8.43 8.43s-8.43-3.78-8.43-8.43c0-4.65 3.78-8.43 8.43-8.43z\" fill=\"#931917\"></path>         <path d=\"m48.8 13.9c6.24 0 11.3 5.07 11.3 11.3 0 6.24-5.07 11.3-11.3 11.3s-11.3-5.07-11.3-11.3c0-6.24 5.07-11.3 11.3-11.3zm0 2.88c4.65 0 8.43 3.78 8.43 8.43 0 4.65-3.78 8.43-8.43 8.43s-8.43-3.78-8.43-8.43c0-4.65 3.78-8.43 8.43-8.43z\" fill=\"#d6d6d2\"></path>          <!-- Chip -->         <rect transform=\"translate(87,26)\" width=\"5\" height=\"14.5\" fill=\"url(#wksoundsensor-pin-pattern)\"></rect>         <rect transform=\"translate(74,40) rotate(180)\" width=\"5\" height=\"14.5\" fill=\"url(#wksoundsensor-pin-pattern)\"></rect>         <rect x=\"73.5\" y=\"25.2\" width=\"13.9\" height=\"15.6\" fill=\"#3b3838\"></rect>         <path d=\"m88.7 40.9v3.24h-6.63c0-1.02-0.721-1.85-1.61-1.85s-1.61 0.827-1.61 1.85h-6.62v-3.24\" fill=\"none\" stroke=\"#fff\" stroke-width=\".4px\"></path>         <path d=\"m72.2 25.2v-1.74h16.5v1.74\" fill=\"none\" stroke=\"#fff\" stroke-width=\".4px\"></path>          <!-- PCB pins -->         <path d=\"m31 44.6v-38h-8.39v38z\" fill=\"none\" stroke=\"#fff\" stroke-width=\".4px\"></path>         <use xlink:href=\"#wksoundsensor-header-pin\" x=\"26.6\" y=\"12.4\"></use>         <use xlink:href=\"#wksoundsensor-header-pin\" x=\"26.6\" y=\"22.1\"></use>         <use xlink:href=\"#wksoundsensor-header-pin\" x=\"26.6\" y=\"31.9\"></use>         <use xlink:href=\"#wksoundsensor-header-pin\" x=\"26.6\" y=\"41.6\"></use>          <!-- Potentiometer -->         <rect x=\"65.3\" y=\"2.76\" width=\"28.2\" height=\"14.2\" fill=\"#4875ce\"></rect>         <path d=\"m94.9 2.1c0-0.221-0.179-0.4-0.4-0.4h-30.1c-0.221 0-0.4 0.179-0.4 0.4v15.5c0 0.221 0.179 0.4 0.4 0.4h30.1c0.221 0 0.4-0.179 0.4-0.4zm-0.4 0h-30.1v15.5h30.1z\" fill=\"#fff\"></path>         <circle cx=\"69.9\" cy=\"6.54\" r=\"2.31\" fill=\"#f1d99f\"></circle>         <path d=\"m69.3 4.34c0.196-0.066 0.405-0.096 0.622-0.096 0.216 0 0.426 0.03 0.622 0.096v4.42c-0.196 0.066-0.406 0.096-0.622 0.096-0.217 0-0.426-0.03-0.622-0.096z\" fill=\"#a4987a\"></path>          <!-- LED2 -->         <rect x=\"50.5\" y=\"1.4\" width=\"11.5\" height=\"4.72\" fill=\"#171514\" stroke=\"#fff\" stroke-width=\".4px\"></rect>         <rect x=\"51.5\" y=\"2.12\" width=\"9.56\" height=\"3.28\" fill=\"#a19e9e\"></rect>         <rect x=\"54.3\" y=\"2.12\" width=\"3.98\" height=\"3.28\" fill=\"#f1d99f\"></rect>          <filter id=\"wksoundsensor-ledFilter\" x=\"-0.8\" y=\"-0.8\" height=\"5.2\" width=\"5.8\">           <feGaussianBlur stdDeviation=\"2\"></feGaussianBlur>         </filter>         <!--?lit$527245838$-->false          <!-- LED1 -->         <rect x=\"50.5\" y=\"44.4\" width=\"11.5\" height=\"4.72\" fill=\"#171514\" stroke=\"#fff\" stroke-width=\".4px\"></rect>         <rect x=\"51.5\" y=\"45.1\" width=\"9.56\" height=\"3.28\" fill=\"#a19e9e\"></rect>         <rect x=\"54.3\" y=\"45.1\" width=\"3.98\" height=\"3.28\" fill=\"#f1d99f\"></rect>          <!--?lit$527245838$-->false          <!-- Resistors -->         <rect x=\"32.3\" y=\"1.4\" width=\"11.4\" height=\"4.72\" fill=\"#171514\" stroke=\"#fff\" stroke-width=\".4px\"></rect>         <rect x=\"33.2\" y=\"2.12\" width=\"9.56\" height=\"3.28\" fill=\"#a19e9e\"></rect>         <rect x=\"36\" y=\"2.52\" width=\"3.97\" height=\"2.47\" fill=\"#171514\"></rect>         <rect x=\"97.1\" y=\"1.92\" width=\"11.4\" height=\"4.72\" fill=\"#171514\" stroke=\"#fff\" stroke-width=\".4px\"></rect>         <rect x=\"98.1\" y=\"2.64\" width=\"9.56\" height=\"3.28\" fill=\"#a19e9e\"></rect>         <rect x=\"101\" y=\"3.05\" width=\"3.97\" height=\"2.47\" fill=\"#171514\"></rect>         <rect x=\"97.1\" y=\"43.9\" width=\"11.4\" height=\"4.72\" fill=\"#171514\" stroke=\"#fff\" stroke-width=\".4px\"></rect>         <rect x=\"98.1\" y=\"44.6\" width=\"9.56\" height=\"3.28\" fill=\"#a19e9e\"></rect>         <rect x=\"101\" y=\"45\" width=\"3.97\" height=\"2.47\" fill=\"#171514\"></rect>         <rect x=\"97.1\" y=\"9\" width=\"11.4\" height=\"4.72\" fill=\"#171514\" stroke=\"#fff\" stroke-width=\".4px\"></rect>         <rect x=\"98.1\" y=\"9.72\" width=\"9.56\" height=\"3.28\" fill=\"#a19e9e\"></rect>         <rect x=\"101\" y=\"10.1\" width=\"3.97\" height=\"2.47\" fill=\"#171514\"></rect>         <rect x=\"97.1\" y=\"36.8\" width=\"11.4\" height=\"4.72\" fill=\"#171514\" stroke=\"#fff\" stroke-width=\".4px\"></rect>         <rect x=\"98.1\" y=\"37.6\" width=\"9.56\" height=\"3.28\" fill=\"#a19e9e\"></rect>         <rect x=\"101\" y=\"38\" width=\"3.97\" height=\"2.47\" fill=\"#171514\"></rect>         <rect x=\"32.3\" y=\"44.4\" width=\"11.4\" height=\"4.72\" fill=\"#171514\" stroke=\"#fff\" stroke-width=\".4px\"></rect>         <rect x=\"33.2\" y=\"45.1\" width=\"9.56\" height=\"3.28\" fill=\"#a19e9e\"></rect>         <rect x=\"36\" y=\"45.5\" width=\"3.97\" height=\"2.47\" fill=\"#171514\"></rect>          <!-- Texts -->         <text fill=\"#ffffff\" font-family=\"sans-serif\" font-size=\"3.72px\">           <tspan x=\"33.049\" y=\"12.085\">AO</tspan>           <tspan x=\"33.049\" y=\"41.951\">DO</tspan>           <tspan x=\"33.049\" y=\"22.067\">G</tspan>           <tspan x=\"32.964001\" y=\"32.418999\" font-size=\"5.25px\">+</tspan>         </text>          <text transform=\"rotate(90 92.4 -43.2)\" fill=\"#ffffff\" font-family=\"sans-serif\" font-size=\"3.72px\" x=\"137.13\" y=\"3.60\">           L2         </text>          <text transform=\"rotate(90 92.4 -.394)\" fill=\"#ffffff\" font-family=\"sans-serif\" font-size=\"3.72px\" x=\"137.13\" y=\"46.38\">           L1         </text>          <!-- Microphone -->         <path d=\"m110 24.7c0-1.29-1.05-2.34-2.34-2.34h-1e-3c-1.29 0-2.34 1.05-2.34 2.34v0.989c0 1.3 1.05 2.34 2.34 2.34h1e-3c1.29 0 2.34-1.05 2.34-2.34v-0.989z\" fill=\"#f8f3e9\"></path>         <circle cx=\"108\" cy=\"25.2\" r=\"1.14\" fill=\"#3b3838\"></circle>         <path d=\"m115 6.29c1.29 0 2.34-1.05 2.34-2.34v-1e-3c0-1.29-1.05-2.34-2.34-2.34h-0.99c-1.29 0-2.34 1.05-2.34 2.34v1e-3c0 1.29 1.05 2.34 2.34 2.34h0.99z\" fill=\"#f8f3e9\"></path>         <path d=\"m116 3.95c0 0.631-0.513 1.14-1.14 1.14s-1.14-0.512-1.14-1.14c0-0.632 0.512-1.14 1.14-1.14s1.14 0.512 1.14 1.14z\" fill=\"#3b3838\"></path>         <path d=\"m118 27.8c0-0.622-0.247-1.22-0.686-1.66-0.44-0.44-1.04-0.687-1.66-0.687-0.621 0-1.22 0.247-1.66 0.687-0.44 0.439-0.687 1.04-0.687 1.66v3.03c0 0.622 0.247 1.22 0.687 1.66 0.439 0.439 1.04 0.686 1.66 0.686 0.622 0 1.22-0.247 1.66-0.686 0.439-0.44 0.686-1.04 0.686-1.66z\" fill=\"#f8f3e9\"></path>         <circle cx=\"115\" cy=\"29.3\" r=\"1.14\" fill=\"#3b3838\"></circle>         <path d=\"m129 47.7c0.621 0 1.22-0.247 1.66-0.686 0.439-0.44 0.686-1.04 0.686-1.66 0-0.621-0.247-1.22-0.686-1.66-0.44-0.44-1.04-0.687-1.66-0.687h-3.03c-0.621 0-1.22 0.247-1.66 0.687-0.44 0.439-0.687 1.04-0.687 1.66 0 0.622 0.247 1.22 0.687 1.66 0.439 0.439 1.04 0.686 1.66 0.686z\" fill=\"#f8f3e9\"></path>         <path d=\"m128 45.4c0 0.631-0.513 1.14-1.14 1.14s-1.14-0.513-1.14-1.14 0.512-1.14 1.14-1.14 1.14 0.512 1.14 1.14z\" fill=\"#3b3838\"></path>         <path d=\"m129 6.29c0.621 0 1.22-0.247 1.66-0.687 0.439-0.439 0.686-1.04 0.686-1.66v-1e-3c0-0.621-0.247-1.22-0.686-1.66-0.44-0.439-1.04-0.686-1.66-0.686h-3.03c-0.621 0-1.22 0.247-1.66 0.686-0.44 0.44-0.687 1.04-0.687 1.66v1e-3c0 0.621 0.247 1.22 0.687 1.66 0.439 0.44 1.04 0.687 1.66 0.687z\" fill=\"#f8f3e9\"></path>         <path d=\"m128 3.95c0 0.631-0.513 1.14-1.14 1.14s-1.14-0.512-1.14-1.14c0-0.632 0.512-1.14 1.14-1.14s1.14 0.512 1.14 1.14z\" fill=\"#3b3838\"></path>         <path d=\"m117 41.4c0.621 0 1.22-0.247 1.66-0.686 0.439-0.44 0.686-1.04 0.686-1.66s-0.247-1.22-0.686-1.66c-0.44-0.44-1.04-0.687-1.66-0.687h-3.03c-0.621 0-1.22 0.247-1.66 0.687-0.44 0.439-0.687 1.04-0.687 1.66s0.247 1.22 0.687 1.66c0.439 0.439 1.04 0.686 1.66 0.686z\" fill=\"#f8f3e9\"></path>         <path d=\"m114 39.1c0 0.631-0.512 1.14-1.14 1.14-0.631 0-1.14-0.513-1.14-1.14s0.512-1.14 1.14-1.14c0.632 0 1.14 0.512 1.14 1.14z\" fill=\"#3b3838\"></path>         <path d=\"m117 9.6c0.621 0 1.22 0.247 1.66 0.686 0.439 0.44 0.686 1.04 0.686 1.66 0 0.621-0.247 1.22-0.686 1.66-0.44 0.44-1.04 0.687-1.66 0.687h-3.03c-0.621 0-1.22-0.247-1.66-0.687-0.44-0.439-0.687-1.04-0.687-1.66 0-0.622 0.247-1.22 0.687-1.66 0.439-0.439 1.04-0.686 1.66-0.686z\" fill=\"#f8f3e9\"></path>         <path d=\"m114 11.9c0-0.631-0.512-1.14-1.14-1.14-0.631 0-1.14 0.513-1.14 1.14s0.512 1.14 1.14 1.14c0.632 0 1.14-0.512 1.14-1.14z\" fill=\"#3b3838\"></path>         <path d=\"m118 19.2c0-0.621-0.247-1.22-0.686-1.66-0.44-0.44-1.04-0.687-1.66-0.687-0.621 0-1.22 0.247-1.66 0.687-0.44 0.439-0.687 1.04-0.687 1.66v3.03c0 0.621 0.247 1.22 0.687 1.66 0.439 0.439 1.04 0.686 1.66 0.686 0.622 0 1.22-0.247 1.66-0.686 0.439-0.44 0.686-1.04 0.686-1.66z\" fill=\"#f8f3e9\"></path>         <circle cx=\"115\" cy=\"20.7\" r=\"1.14\" fill=\"#3b3838\"></circle>         <path d=\"m139 9.6h-16.2c-0.391 0-0.766 0.155-1.04 0.431-0.277 0.277-0.432 0.652-0.432 1.04v28.8c0 0.391 0.155 0.766 0.432 1.04 0.276 0.277 0.651 0.432 1.04 0.432h16.2z\" fill=\"#e1e0da\"></path>         <rect x=\"139\" y=\"9.6\" width=\"1.55\" height=\"31.8\" fill=\"#3b3838\"></rect>         <path d=\"m121 29.3 17.7-3.26v-16.5h-16.2c-0.391 0-0.766 0.155-1.04 0.431-0.277 0.277-0.432 0.652-0.432 1.04z\" fill=\"#f3f0f4\"></path>         <path d=\"m121 28.5h-4.93c-0.21 0-0.411 0.083-0.56 0.232-0.148 0.148-0.231 0.349-0.231 0.559v0.022c0 0.21 0.083 0.411 0.231 0.559 0.149 0.149 0.35 0.232 0.56 0.232h4.93z\" fill=\"#afafaf\"></path>         <path d=\"m121 20h-4.93c-0.21 0-0.411 0.084-0.56 0.232-0.148 0.148-0.231 0.35-0.231 0.559v0.022c0 0.21 0.083 0.411 0.231 0.559 0.149 0.149 0.35 0.232 0.56 0.232h4.93z\" fill=\"#afafaf\"></path>         <path d=\"m115 6.29c1.29 0 2.34-1.05 2.34-2.34v-1e-3c0-1.29-1.05-2.34-2.34-2.34h-0.99c-1.29 0-2.34 1.05-2.34 2.34v1e-3c0 1.29 1.05 2.34 2.34 2.34h0.99z\" fill=\"#f8f3e9\"></path>         <path d=\"m116 3.95c0 0.631-0.513 1.14-1.14 1.14s-1.14-0.512-1.14-1.14c0-0.632 0.512-1.14 1.14-1.14s1.14 0.512 1.14 1.14z\" fill=\"#3b3838\"></path>       </g>", "pins": [["AO", 0], ["GND", 12], ["VCC", 24], ["DO", 36]], "box": {"x": -16, "y": -177, "w": 67, "h": 181}}};

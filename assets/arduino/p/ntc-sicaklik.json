@@ -2,40 +2,45 @@
  "parts": [
   "Arduino Uno ve USB kablosu",
   "Breadboard",
-  "1 × 10 kΩ NTC termistör",
+  "1 × NTC termistör (10 kΩ)",
   "1 × 10 kΩ direnç",
-  "1 × LED",
+  "1 × LED (kırmızı)",
   "1 × 220 Ω direnç",
-  "Jumper kablolar"
+  "Jumper kablolar (6 adet)"
  ],
  "wiring": [
   [
    "5V",
-   "10 kΩ direncin bir ucu"
+   "a20 → 10 kΩ direnç (d20–d24)"
   ],
   [
-   "10 kΩ direncin diğer ucu",
-   "A0 ve NTC'nin bir ucu (aynı sütun)"
+   "A0",
+   "e24 → direnç ile NTC'nin birleştiği sütun"
   ],
   [
-   "NTC'nin diğer ucu",
-   "GND"
+   "NTC'nin diğer ucu (c25)",
+   "a25 → eksi rayı"
   ],
   [
    "D8",
-   "LED anot (uzun bacak)"
+   "a10 → LED anot (c10)"
   ],
   [
-   "LED katot (kısa bacak)",
-   "220 Ω direnç, direncin diğer ucu GND"
+   "LED katot (c11)",
+   "220 Ω direnç (d11–d15), e15 → eksi rayı"
+  ],
+  [
+   "GND (GND2)",
+   "Alttaki eksi (−) rayı"
   ]
  ],
  "img": "assets/devre/ntc-sicaklik.png",
  "steps": [
-  "Devreyi enerjisiz kur. 10 kΩ direnç ile NTC'yi breadboard'da aynı sütunda uç uça birleştir (gerilim bölücü).",
-  "10 kΩ direncin serbest ucunu 5V'a, NTC'nin serbest ucunu GND'ye bağla.",
-  "İki parçanın birleştiği sütundan A0'a kablo çek.",
-  "LED devresini kur: D8 → LED anot, LED katot → 220 Ω → GND.",
+  "Devreyi enerjisiz kur: USB kablosu takılı olmasın.",
+  "Arduino GND2 pinini alttaki eksi (−) rayına kablola.",
+  "10 kΩ direnci d20–d24, NTC'yi c24–c25 deliklerine tak; ikisi 24. sütunda birleşir (gerilim bölücü).",
+  "5V → a20, A0 → e24, a25 → eksi rayı.",
+  "LED'i c10 (anot) ve c11 (katot), 220 Ω direnci d11 ve d15 deliklerine tak. D8 → a10, e15 → eksi rayı.",
   "Kodu yükle ve Seri Çizici'yi aç. Parmağınla NTC'yi ısıt; değerin değiştiğini izle.",
   "Sıcaklık 30 °C'ye ulaşınca LED yanar."
  ],
@@ -56,6 +61,14 @@
   [
    "Kalibrasyon",
    "569 ve 355 değerleri B=3950 olan 10 kΩ bir NTC ve 10 kΩ direnç için hesaplandı. Farklı bir NTC kullanırsan bir termometreyle iki noktada ölçüp bu iki sayıyı kendin güncelle."
+  ],
+  [
+   "Sık yapılan hatalar",
+   "NTC ile 10 kΩ direncin yerini değiştirirsen sıcaklık arttıkça değer düşmek yerine artar ve hesap ters çıkar. A0 kablosu iki parçanın birleştiği sütunda (24) değilse değer hep 0 ya da 1023 kalır."
+  ],
+  [
+   "Dene",
+   "Eşik sıcaklığını 30 °C yerine oda sıcaklığının 2 °C üstüne ayarla; NTC'yi avucuna alıp LED'in ne kadar sürede yandığını ölç."
   ]
  ],
  "title": "NTC ile sıcaklık ölçme"

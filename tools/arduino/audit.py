@@ -30,7 +30,7 @@ def classify(t):
     if re.search(r'Ω\s*direnç', t): return 'resistor'
     for k, typ in [('esp32-?cam', 'esp32cam'), ('esp32', 'esp32'), ('ov7670', 'ov7670'), ('a4988', 'a4988'), ('step motor', 'stepper'), ('lazer', 'laser'), ('alev', 'flame'), ('ses tanıma', 'voicerec'), ('tfmini', 'tfmini'),
                    ('ir sensör dizisi', 'irarray'), ('ir çizgi', 'irarray'), ('ir alıcı', 'irreceiver'), ('mpu6050', 'mpu6050'), ('enkoderli', 'encmotor'), ('esp8266', 'esp8266'), ('esp-01', 'esp8266'),
-                   ('dht22', 'dht22'), ('bme280', 'bme280'), ('pn532', 'pn532'), ('tcs3200', 'tcs3200'), ('ds18b20', 'ds18b20'), ('güneş paneli', 'solarpanel'), ('hc-05', 'hc05'), ('l298n', 'l298n'), ('joystick', 'joystick'), ('rc522', 'rc522'), ('sd kart', 'sdcard'), ('ds3231', 'ds3231'), ('neo-6m', 'neo6m'),
+                   ('dht22', 'dht22'), ('bme280', 'bme280'), ('pn532', 'pn532'), ('tcs3200', 'tcs3200'), ('ds18b20', 'ds18b20'), ('ntc', 'thermistor'), ('termistör', 'thermistor'), ('güneş paneli', 'solarpanel'), ('hc-05', 'hc05'), ('l298n', 'l298n'), ('joystick', 'joystick'), ('rc522', 'rc522'), ('sd kart', 'sdcard'), ('ds3231', 'ds3231'), ('neo-6m', 'neo6m'),
                    ('nrf24', 'nrf24'), ('4 kanallı röle', 'relay4'), ('as608', 'as608'), ('hx711', 'hx711'), ('mq-135', 'mq135'), (r'mq-2\b', 'mq2'), ('sw-420', 'sw420'),
                    ('acs712', 'acs712'), ('ses sensörü', 'soundsensor'), ('ampul', 'bulb'), ('potansiyometre', 'pot'), ('rgb', 'rgbled'), (r'\bldr\b', 'ldr'), ('lm35', 'lm35'), ('dht11', 'dht11'), ('hc-sr04', 'hcsr04'), ('ttp223', 'ttp223'),
                    ('eğim', 'tilt'), ('tilt', 'tilt'), ('lcd', 'lcd16x2'), ('servo', 'servo'), (r'\bpir\b', 'pir'),

@@ -4,7 +4,7 @@
   "Breadboard",
   "1 × RC522 RFID okuyucu modülü (kart ve anahtarlık ile)",
   "1 × servo motor (SG90)",
-  "Jumper kablolar (12 adet)"
+  "Jumper kablolar (15 adet)"
  ],
  "wiring": [
   [
@@ -51,7 +51,7 @@
   "RC522'yi a4 (3.3V), a5 (RST), a6 (GND), a7 (IRQ, boş), a8 (MISO), a9 (MOSI), a10 (SCK), a11 (SDA) deliklerine tak.",
   "DİKKAT: RC522 yalnızca 3,3 V ile beslenir, 5 V verirsen bozulur. Arduino 3V3 pinini e4'e kablola.",
   "RC522 kabloları: e6 → eksi rayı (GND), D9 → e5 (RST), D12 → e8 (MISO), D11 → e9 (MOSI), D13 → e10 (SCK), D10 → e11 (SDA).",
-  "Servoyu d14 (SIG), d15 (VCC), d16 (GND) deliklerine tak. b14 → D6, b15 → artı rayı, b16 → eksi rayı.",
+  "Servo gerçek boyda çizildiği için breadboard dışında durur (takılı değil); üç telli kablosunu erkek-erkek jumper ile d14 (SIG, turuncu), d15 (VCC, kırmızı), d16 (GND, kahverengi) deliklerine bağla. b14 → D6, b15 → artı rayı, b16 → eksi rayı.",
   "Kodu yükle (simülatörde çalıştır): RC522'yi seç, \"kart yakın\" seçeneğini aç. Kart UID'si A1B2C3D4 ise servo 90°'ye döner; başka bir UID girersen servo kıpırdamaz."
  ],
  "code": "// RFID kartli kapi sistemi: RC522 kart UID'sini okur, kayitli kart servoyu acar (kapi kilidi)\n#include <SPI.h>\n#include <MFRC522.h>\n#include <Servo.h>\n\nconst int SS_PIN = 10;     // RC522 SDA (SS)\nconst int RST_PIN = 9;\nconst int SERVO_PIN = 6;\n\nMFRC522 rfid(SS_PIN, RST_PIN);\nServo kapi;\n\n// kayitli kartin UID'si (4 bayt)\nbyte kayitli[4] = {0xA1, 0xB2, 0xC3, 0xD4};\n\nbool kayitliMi() {\n  if (rfid.uid.size != 4) {\n    return false;\n  }\n  for (byte i = 0; i < 4; i++) {\n    if (rfid.uid.uidByte[i] != kayitli[i]) {\n      return false;\n    }\n  }\n  return true;\n}\n\nvoid setup() {\n  Serial.begin(9600);\n  SPI.begin();             // SPI: MOSI D11, MISO D12, SCK D13\n  rfid.PCD_Init();\n  kapi.attach(SERVO_PIN);\n  kapi.write(0);           // kapi kapali\n  Serial.println(\"Karti okutun\");\n}\n\nvoid loop() {\n  if (!rfid.PICC_IsNewCardPresent()) {\n    return;\n  }\n  if (!rfid.PICC_ReadCardSerial()) {\n    return;\n  }\n\n  Serial.print(\"UID:\");\n  for (byte i = 0; i < rfid.uid.size; i++) {\n    Serial.print(rfid.uid.uidByte[i] < 0x10 ? \" 0\" : \" \");\n    Serial.print(rfid.uid.uidByte[i], HEX);\n  }\n  Serial.println();\n\n  if (kayitliMi()) {\n    Serial.println(\"Kart kabul edildi: kapi acik\");\n    kapi.write(90);\n    delay(3000);           // 3 saniye acik kalir\n    kapi.write(0);\n    Serial.println(\"Kapi kapandi\");\n  } else {\n    Serial.println(\"Kart reddedildi\");\n  }\n\n  rfid.PICC_HaltA();       // karti durdur: ayni kart tekrar tekrar okunmasin\n  rfid.PCD_StopCrypto1();\n}\n",

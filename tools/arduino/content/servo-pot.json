@@ -1,0 +1,74 @@
+{
+ "sketch": "bas_servo_pot",
+ "d": "Potansiyometreyi çevirince servo kolu 0–180° arasında onu takip eder. Analog okuma, map() ve Servo kütüphanesi.",
+ "parts": [
+  "Arduino Uno ve USB kablosu",
+  "Breadboard",
+  "1 × servo motor (SG90)",
+  "1 × 10 kΩ potansiyometre",
+  "Jumper kablolar (7 adet)"
+ ],
+ "wiring": [
+  [
+   "5V",
+   "Alttaki artı (+) rayı"
+  ],
+  [
+   "Artı rayı",
+   "a20 → potansiyometre bir dış bacak (c20); servo kırmızı kablo (VCC)"
+  ],
+  [
+   "A0",
+   "a21 → potansiyometre orta bacak (c21)"
+  ],
+  [
+   "GND (GND1)",
+   "a22 → potansiyometre diğer dış bacak (c22)"
+  ],
+  [
+   "GND (GND2)",
+   "Servo kahverengi kablo (GND)"
+  ],
+  [
+   "D9",
+   "Servo turuncu kablo (sinyal)"
+  ]
+ ],
+ "steps": [
+  "Devreyi enerjisiz kur: USB kablosu takılı olmasın.",
+  "Arduino 5V pinini alttaki artı (+) rayına kablola.",
+  "Potansiyometreyi c20, c21, c22 deliklerine tak. Artı rayı → a20, A0 → a21, üst sıradaki GND pini (GND1) → a22.",
+  "Servo breadboard dışında durur (takılı değil). Kablolarını renklerine göre erkek-erkek jumper ile bağla: kırmızı → artı rayı, kahverengi → GND2, turuncu → D9.",
+  "Kodu yükle ve Seri Monitör'ü aç (9600 baud). Servo kütüphanesi Arduino IDE ile birlikte gelir, ayrıca kurmana gerek yok.",
+  "Potansiyometreyi yavaşça çevir: servo kolu 0°–180° arasında hareket eder, Seri Monitör'de açı yazılır."
+ ],
+ "notes": [
+  [
+   "map() ne yapar?",
+   "analogRead 0–1023 arasında değer verir. map(deger, 0, 1023, 0, 180) bu aralığı servonun 0–180° aralığına orantılar."
+  ],
+  [
+   "Servo nasıl çalışır?",
+   "Servo, sinyal pinindeki darbenin genişliğine göre açı alır (genelde 1–2 ms, 20 ms'de bir). Bu darbeleri Servo kütüphanesi üretir."
+  ],
+  [
+   "Güç uyarısı",
+   "Küçük servolar Uno'nun 5V'una bağlanabilir. Yük altında çok akım çekerlerse kart resetlenebilir. Daha büyük ya da birden fazla servo için ayrı 5V besleme kullan ve GND'leri ortak yap."
+  ],
+  [
+   "Uno'da PWM notu",
+   "Servo kütüphanesi Uno'da Timer1'i kullanır; kullanıldığı sürece 9 ve 10 numaralı pinlerde analogWrite() (PWM) çalışmaz."
+  ],
+  [
+   "Dene",
+   "Potansiyometre yerine LDR (önceki proje) ile servoyu ışığa göre hareket ettir."
+  ],
+  [
+   "Sık yapılan hatalar",
+   "Servo titriyor ya da kart resetleniyorsa USB'nin akımı yetmiyordur; başka USB portu ya da ayrı 5V kaynak dene. Servo kablolarının sırası markaya göre değişebilir: renklere bak, sıraya değil."
+  ]
+ ],
+ "free": [
+  "sv1"
+ ]
+}

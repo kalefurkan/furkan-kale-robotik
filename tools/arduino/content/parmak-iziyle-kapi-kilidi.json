@@ -6,7 +6,7 @@
   "Breadboard",
   "1 × AS608 parmak izi sensörü",
   "1 × servo motor (SG90)",
-  "Jumper kablolar (9 adet)"
+  "Jumper kablolar (12 adet)"
  ],
  "wiring": [
   [
@@ -35,7 +35,7 @@
   "Arduino 5V pinini alttaki artı (+) rayına, GND2 pinini alttaki eksi (−) rayına kablola.",
   "AS608'i a4 (VCC), a5 (TX), a6 (RX), a7 (GND) deliklerine tak. e4 → artı rayı, e7 → eksi rayı.",
   "AS608'in TX ucu Arduino'nun RX'ine, RX ucu TX'ine gider (çapraz): D2 → e5, D3 → e6. D0/D1 USB için ayrıldığından SoftwareSerial sensorSerial(2, 3) ile ikinci bir seri hat kuruldu.",
-  "Servoyu d12 (SIG), d13 (VCC), d14 (GND) deliklerine tak. Sinyal: b12 → D9. Güç: b13 → artı rayı, b14 → eksi rayı.",
+  "Servo gerçek boyda çizildiği için breadboard dışında durur (takılı değil); üç telli kablosunu erkek-erkek jumper ile d12 (SIG, turuncu), d13 (VCC, kırmızı), d14 (GND, kahverengi) deliklerine bağla. Sinyal: b12 → D9. Güç: b13 → artı rayı, b14 → eksi rayı.",
   "Kodu yükle (simülatörde çalıştır): AS608'i seç; \"parmak sensörde\" seçeneğini aç ve kimliği 1 ya da 2 yap (kayıtlı): servo kapıyı 90°'ye açar. Kimliği 9 yaparsan parmak tanımlı olmaz."
  ],
  "notes": [
@@ -59,5 +59,8 @@
    "Dene",
    "Yanlış parmak art arda 3 kez denenirse sistemi 10 saniye kilitle ya da kapı açıldığında buzzer çaldır."
   ]
+ ],
+ "free": [
+  "sv1"
  ]
 }

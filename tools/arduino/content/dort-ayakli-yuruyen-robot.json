@@ -7,7 +7,7 @@
   "8 × servo motor (SG90): 4 kalça, 4 diz",
   "Robot gövdesi, 4 bacak parçası, servo boynuzları ve vidalar (devre dışı mekanik parça: devre görüntüsünde yoktur)",
   "Harici 5 V güç kaynağı, en az 3 A (devre dışı mekanik parça: simülatörde servolar Arduino'nun 5V pininden beslenir)",
-  "Jumper kablolar (26 adet)"
+  "Jumper kablolar (50 adet)"
  ],
  "wiring": [
   [
@@ -54,7 +54,7 @@
  "steps": [
   "Devreyi enerjisiz kur: USB kablosu takılı olmasın.",
   "Arduino 5V pinini alttaki artı (+) rayına, GND2 pinini alttaki eksi (−) rayına kablola.",
-  "Servoları sırayla breadboard'un a satırına tak: servo 1 için a2 (SIG), a3 (VCC), a4 (GND); servo 2 için a5, a6, a7; servo 3 için a8, a9, a10 ... servo 8 için a23, a24, a25. Gerçek SG90 kablolarının renkleri turuncu/sarı (sinyal), kırmızı (VCC), kahverengi (GND)'dir. Simülatörde servo gövdeleri üst üste biner; bu yalnızca çizimdir, gerçekte servolar robotun bacaklarında durur ve 3'lü kablolarla breadboard'a ya da servo kalkanına bağlanır.",
+  "Servolar gerçek boyda çizildiği için breadboard'un üstünde, dışında durur (takılı değil). Her servonun üç telli kablosunu erkek-erkek jumper ile a satırına bağla: servo 1 için a2 (SIG), a3 (VCC), a4 (GND); servo 2 için a5, a6, a7; servo 3 için a8, a9, a10 ... servo 8 için a23, a24, a25. Gerçek SG90 kablolarının renkleri turuncu/sarı (sinyal), kırmızı (VCC), kahverengi (GND)'dir. Simülatörde servo gövdeleri üst üste biner; bu yalnızca çizimdir, gerçekte servolar robotun bacaklarında durur ve 3'lü kablolarla breadboard'a ya da servo kalkanına bağlanır.",
   "Her servo için üç kablo: sinyal D2…D9 pinlerinden e2, e5, e8, e11, e14, e17, e20, e23 deliklerine (servo 1 → D2, servo 2 → D3, ..., servo 8 → D9). VCC: e3, e6, e9, e12, e15, e18, e21, e24 → artı rayı. GND: e4, e7, e10, e13, e16, e19, e22, e25 → eksi rayı.",
   "Servo numaralarının görevi: 1–4 kalça (ön sol, ön sağ, arka sol, arka sağ), 5–8 diz (aynı sırayla).",
   "Kodu yükle (simülatörde çalıştır): servolar önce 90°'ye gider, 1,5 saniye sonra yürüyüş başlar. Servo modüllerinin açılarını izle."
@@ -84,5 +84,15 @@
    "Dene",
    "ILERI ve KALDIR değerlerini değiştirip simülatörde servo açılarının nasıl değiştiğine bak; geri yürüyüş için kalcaYaz'daki yön işaretini ters çevir; sağa dönüş için sol bacaklara sağ bacaklardan büyük adım ver."
   ]
+ ],
+ "free": [
+  "sv0",
+  "sv1",
+  "sv2",
+  "sv3",
+  "sv4",
+  "sv5",
+  "sv6",
+  "sv7"
  ]
 }

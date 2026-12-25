@@ -8,7 +8,7 @@
   "1 × analog joystick",
   "1 × ayarlanabilir güç kaynağı (12 V'a ayarlı; gerçekte 12 V adaptör, en az 2 A)",
   "Robot kol şasisi: taban, omuz ve gripper mekaniği (devre dışı mekanik parça: devre görüntüsünde yoktur)",
-  "Jumper kablolar (32 adet)"
+  "Jumper kablolar (35 adet)"
  ],
  "wiring": [
   [
@@ -61,7 +61,7 @@
   "Taban kabloları: D2 → a10 (STEP), D3 → a11 (DIR), f10 → artı rayı (VDD), f4 → üstteki artı rayı (VMOT, 12 V), f5 → eksi rayı (GND). Motor (breadboard dışında, takılı değil): bobin A uçları g8 (1A) ve g9 (1B), bobin B uçları g7 (2A) ve g6 (2B).",
   "Omuz A4988'i aynı şekilde j14–j21 sütunlarına tak: a18 → a19 (RST–SLP), D4 → a20 (STEP), D5 → a21 (DIR), f20 → artı rayı (VDD), f14 → üstteki artı rayı (VMOT), f15 → eksi rayı (GND); motor bobinleri g18, g19 (A) ve g17, g16 (B).",
   "Joystick'i a23 (GND), a24 (VCC), a25 (VRx), a26 (VRy), a27 (SW) deliklerine tak: e24 → artı rayı, e23 → eksi rayı, A0 → e25, A1 → e26, D7 → e27.",
-  "Servoyu a28 (SIG), a29 (VCC), a30 (GND) deliklerine tak: D9 → e28, e29 → artı rayı, e30 → eksi rayı.",
+  "Servo gerçek boyda çizildiği için breadboard dışında durur (takılı değil); üç telli kablosunu erkek-erkek jumper ile a28 (SIG, turuncu), a29 (VCC, kırmızı), a30 (GND, kahverengi) deliklerine bağla: D9 → e28, e29 → artı rayı, e30 → eksi rayı.",
   "Gerçek kolda her A4988'in VMOT-GND arasına 100 µF kapasitör tak (simülatörde yoktur), Vref'i ayarla ve kolun hareket sınırlarını mekanik olarak (tampon) koru.",
   "Kodu yükle (simülatörde çalıştır): joystick'i sağa iterek taban motorunun adım sayısını artır, yukarı-aşağı iterek omuzu çevir; joystick butonuna basınca servo gripper'ı kapatır, tekrar basınca açar."
  ],

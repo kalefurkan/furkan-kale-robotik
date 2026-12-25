@@ -8,7 +8,7 @@
   "4 × servo motor (SG90)",
   "Robot kol gövdesi: taban, kollar, kıskaç parçaları ve vidalar (devre dışı mekanik parça: devre görüntüsünde yoktur)",
   "Harici 5 V güç kaynağı, en az 2 A (devre dışı mekanik parça: simülatörde servolar Arduino'nun 5V pininden beslenir)",
-  "Jumper kablolar (19 adet)"
+  "Jumper kablolar (31 adet)"
  ],
  "wiring": [
   [
@@ -52,7 +52,7 @@
   "Devreyi enerjisiz kur: USB kablosu takılı olmasın.",
   "Arduino 5V pinini alttaki artı (+) rayına, GND2 pinini alttaki eksi (−) rayına kablola.",
   "Joystick'i a4 (GND), a5 (+5V), a6 (VRx), a7 (VRy), a8 (SW) deliklerine tak. e4 → eksi rayı, e5 → artı rayı, e6 → A0, e7 → A1, e8 → D2.",
-  "Servoları a12 (SIG), a13 (VCC), a14 (GND); a15, a16, a17; a18, a19, a20; a21, a22, a23 deliklerine sırayla tak (servo 1–4: taban, omuz, dirsek, kavrama).",
+  "Servolar breadboard dışında durur (takılı değil). Kablolarını erkek-erkek jumper ile a12 (SIG), a13 (VCC), a14 (GND); a15, a16, a17; a18, a19, a20; a21, a22, a23 deliklerine sırayla bağla (servo 1–4: taban, omuz, dirsek, kavrama).",
   "Servo sinyalleri: D3 → e12, D4 → e15, D5 → e18, D6 → e21. Servo güç kabloları: e13, e16, e19, e22 → artı rayı; e14, e17, e20, e23 → eksi rayı.",
   "Gerçek kolu kurarken servoları mekanik parçalara 90° konumunda tak.",
   "Kodu yükle (simülatörde çalıştır): joystick'i seçip yatay kaydırıcıyı sağa çek: taban servosu yavaşça artar. Joystick butonuna basınca mod 1'e geçer ve yatay eksen kavramayı, dikey eksen dirseği sürer."
@@ -82,5 +82,11 @@
    "Dene",
    "Hızı joystick'in itme miktarına göre değiştir (kıpırdama büyüklüğünü map ile 1–4 derece yap); ya da iki servonun açılarını EEPROM'a kaydedip kolu hareketi tekrarlatan bir mod ekle."
   ]
+ ],
+ "free": [
+  "sv0",
+  "sv1",
+  "sv2",
+  "sv3"
  ]
 }

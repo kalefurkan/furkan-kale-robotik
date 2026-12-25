@@ -5,7 +5,7 @@ const COLORS = ["green", "green", "green", "green", "yellow", "yellow", "yellow"
 const p: Project = {
   id: "led-bar-grafik",
   sketch: "led_bar",
-  builder: { bbX: 312 },
+  builder: { bbX: 360 },
   build(b: Builder) {
     NS.forEach((n, i) => {
       b.plug(`d${n}`, { id: `led${i + 1}`, type: "led", pin: "A", props: { color: COLORS[i] } });

@@ -4,32 +4,33 @@
   "Breadboard",
   "1 × RGB LED (ortak katot)",
   "3 × 220 Ω direnç",
-  "Jumper kablolar"
+  "Jumper kablolar (4 adet)"
  ],
  "wiring": [
   [
    "D9 (~)",
-   "220 Ω direnç, sonra RGB LED kırmızı (R) bacağı"
+   "j10 → 220 Ω (h10–e10) → kırmızı (R) bacak, c10"
   ],
   [
    "D10 (~)",
-   "220 Ω direnç, sonra RGB LED yeşil (G) bacağı"
+   "j12 → 220 Ω (h12–e12) → yeşil (G) bacak, c12"
   ],
   [
    "D11 (~)",
-   "220 Ω direnç, sonra RGB LED mavi (B) bacağı"
+   "j13 → 220 Ω (h13–e13) → mavi (B) bacak, c13"
   ],
   [
-   "RGB LED ortak katot (en uzun bacak)",
-   "GND"
+   "GND (GND1)",
+   "a11 → ortak katot (en uzun bacak, c11)"
   ]
  ],
  "img": "assets/devre/rgb-led.png",
  "steps": [
-  "Devreyi enerjisiz kur. RGB LED'i breadboard'a tak. Sırayla kırmızı, ortak katot (en uzun bacak), yeşil, mavi bacaklar yan yana gelir.",
-  "Ortak katot bacağını bir kabloyla GND'ye bağla.",
-  "Kırmızı, yeşil ve mavi bacakların her birine birer 220 Ω direnç tak.",
-  "Her direncin diğer ucunu sırayla D9, D10 ve D11'e kablola.",
+  "Devreyi enerjisiz kur: USB kablosu takılı olmasın.",
+  "RGB LED'i c10 (R), c11 (ortak katot, en uzun bacak), c12 (G), c13 (B) deliklerine tak.",
+  "Üç 220 Ω direnci dikey olarak e10–h10, e12–h12 ve e13–h13 deliklerine tak; breadboard'un ortasındaki kanalın üstünden geçerler.",
+  "Renk kabloları: D9 → j10, D10 → j12, D11 → j13.",
+  "a11'i Arduino'nun üst sıradaki GND pinine (GND1) kablola.",
   "Kodu yükle: LED sırayla kırmızı, yeşil, mavi, sarı, mor, turkuaz ve beyaz yanar."
  ],
  "code": "// RGB LED (ortak katot): renk karışımı\nconst int KIRMIZI = 9;\nconst int YESIL = 10;\nconst int MAVI = 11;\n\nvoid renk(int k, int y, int m) {\n  analogWrite(KIRMIZI, k);\n  analogWrite(YESIL, y);\n  analogWrite(MAVI, m);\n}\n\nvoid setup() {\n  pinMode(KIRMIZI, OUTPUT);\n  pinMode(YESIL, OUTPUT);\n  pinMode(MAVI, OUTPUT);\n}\n\nvoid loop() {\n  renk(255, 0, 0);       // kırmızı\n  delay(1000);\n  renk(0, 255, 0);       // yeşil\n  delay(1000);\n  renk(0, 0, 255);       // mavi\n  delay(1000);\n  renk(255, 255, 0);     // sarı\n  delay(1000);\n  renk(255, 0, 255);     // mor\n  delay(1000);\n  renk(0, 255, 255);     // turkuaz\n  delay(1000);\n  renk(255, 255, 255);   // beyaz\n  delay(1000);\n}\n",
@@ -49,6 +50,10 @@
   [
    "Dene",
    "Üç potansiyometre ile renk karıştırıcı yap: her biri bir kanalı kontrol etsin."
+  ],
+  [
+   "Sık yapılan hatalar",
+   "Ortak anotlu RGB LED kullanırsan renkler ters çalışır (yanması gereken söner); ortak bacak GND yerine 5V'a gider ve kodda değerler 255'ten çıkarılır. Ortak bacağı (c11) direnç olmadan doğrudan GND'ye bağla; dirençler renk bacaklarında olmalı."
   ]
  ],
  "title": "4. RGB LED Renk Oluşturucu"

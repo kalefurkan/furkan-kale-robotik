@@ -7,7 +7,7 @@
   "2 × DC motor (robotun sol ve sağ tekerleği)",
   "1 × ayarlanabilir güç kaynağı (6 V'a ayarlı; gerçekte 4 × AA pil kutusu)",
   "Robot şasisi, 2 tekerlek, bilyalı (sarhoş) tekerlek ve pil kutusu (devre dışı mekanik parça: devre görüntüsünde yoktur)",
-  "Jumper kablolar (20 adet)"
+  "Jumper kablolar (24 adet)"
  ],
  "wiring": [
   [
@@ -59,7 +59,7 @@
   "Güç kaynağı (breadboard dışında, takılı değil): + ucunu e4'e (12V), − ucunu e5'e (GND) kablola. Motorların ve Arduino'nun GND'si ortak olmalı: d5 → eksi rayı. e6 → artı rayı: bu bağlantıyla L298N'in mantık devresi Arduino'nun 5V'unu kullanır; kartın üzerindeki 5V jumper'ını çıkar.",
   "Kontrol kabloları: D5 → e7 (ENA), D7 → e8 (IN1), D8 → e9 (IN2), D9 → e10 (IN3), D10 → e11 (IN4), D6 → e12 (ENB).",
   "Motorlar (breadboard dışında, takılı değil): sol motor için e13 → motor A, e14 → motor B (OUT1, OUT2); sağ motor için e15 → motor A, e16 → motor B (OUT3, OUT4).",
-  "HC-SR04'ü a20 (VCC), a21 (TRIG), a22 (ECHO), a23 (GND) deliklerine tak. e20 → artı rayı, e23 → eksi rayı.",
+  "HC-SR04 breadboard dışında durur (takılı değil); dört pinini dişi-erkek kabloyla a20 (VCC), a21 (TRIG), a22 (ECHO), a23 (GND) deliklerine bağla. e20 → artı rayı, e23 → eksi rayı.",
   "Sensör sinyal kabloları: D2 → e21 (TRIG), D3 → e22 (ECHO).",
   "Gerçek robotta sensörü şasinin önüne, ileriye bakacak biçimde, yerden birkaç cm yukarıya monte et.",
   "Kodu yükle (simülatörde çalıştır): HC-SR04'ü seçip mesafe kaydırıcısını 15 cm'ye indir: robot durur, geri gider ve döner. Kaydırıcıyı 90 cm'ye çıkarınca yeniden ileri gider."

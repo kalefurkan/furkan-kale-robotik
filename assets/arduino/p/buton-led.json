@@ -1,43 +1,42 @@
 {
  "parts": [
-  "Arduino Uno (veya uyumlu kart) ve USB kablosu",
+  "Arduino Uno ve USB kablosu",
   "Breadboard",
-  "1 × LED (5 mm)",
+  "1 × LED (5 mm, kırmızı)",
   "1 × 220 Ω direnç",
-  "1 × push buton",
-  "Jumper kablolar"
+  "1 × buton",
+  "Jumper kablolar (5 adet)"
  ],
  "wiring": [
   [
    "D8",
-   "LED anot (uzun bacak)"
+   "a10 → LED anot (uzun bacak, c10)"
   ],
   [
-   "LED katot (kısa bacak)",
-   "220 Ω direncin bir ucu"
-  ],
-  [
-   "Direncin diğer ucu",
-   "GND"
+   "LED katot (c11)",
+   "220 Ω direnç (d11–d15), e15 → eksi rayı"
   ],
   [
    "D2",
-   "Butonun bir bacağı"
+   "a20 → butonun bir bacağı (c20)"
   ],
   [
-   "Butonun karşı bacağı",
-   "GND"
+   "Butonun karşı bacağı (c22)",
+   "e22 → eksi rayı"
+  ],
+  [
+   "GND (GND2)",
+   "Alttaki eksi (−) rayı"
   ]
  ],
  "img": "assets/devre/buton-led.png",
  "steps": [
-  "USB kablosunu çıkar; devreyi her zaman enerjisiz kur.",
-  "LED'i breadboard'a tak. Uzun bacak (anot) bir sütunda, kısa bacak (katot) başka bir sütunda olsun.",
-  "LED'in anot sütununa (uzun bacak) D8 pininden gelen bir kablo bağla.",
-  "LED'in katot sütunundan başlayarak 220 Ω direnci tak; direncin diğer ucunu bir kabloyla GND'ye ver.",
-  "Butonu breadboard'a tak; iki bacağı ayrı sütunlarda olsun. Bir bacağın sütunundan D2'ye, diğer bacağın sütunundan GND'ye kablo çek.",
+  "Devreyi enerjisiz kur: USB kablosu takılı olmasın.",
+  "Arduino GND2 pinini alttaki eksi (−) rayına kablola.",
+  "LED'i c10 (anot) ve c11 (katot) deliklerine, 220 Ω direnci d11 ve d15 deliklerine tak. D8 → a10, e15 → eksi rayı.",
+  "Butonu c20 ve c22 deliklerine tak. D2 → a20, e22 → eksi rayı.",
   "Arduino IDE'de kartı \"Arduino Uno\" seç, kodu yükle.",
-  "Butona bas: her basışta LED'in durumu değişir."
+  "Butona bas: her basışta LED'in durumu değişir (yanıyorsa söner, sönükse yanar)."
  ],
  "code": "// Butonla LED kontrolü: her basışta LED açılır / kapanır\nconst int BUTON = 2;   // butonun bir bacağı D2, diğeri GND\nconst int LED = 8;     // D8 -> LED -> 220 ohm direnç -> GND\n\nbool ledAcik = false;\nbool oncekiDurum = HIGH;   // INPUT_PULLUP: basılmamışken HIGH\n\nvoid setup() {\n  pinMode(BUTON, INPUT_PULLUP);\n  pinMode(LED, OUTPUT);\n}\n\nvoid loop() {\n  bool durum = digitalRead(BUTON);\n\n  // HIGH -> LOW geçişi = butona yeni basıldı\n  if (oncekiDurum == HIGH && durum == LOW) {\n    ledAcik = !ledAcik;\n    digitalWrite(LED, ledAcik);\n    delay(30);             // kontak titreşimini (bounce) atla\n  }\n  oncekiDurum = durum;\n}\n",
  "notes": [
@@ -56,6 +55,10 @@
   [
    "Dene",
    "İkinci bir LED ve ikinci bir buton ekle; biri LED'i açsın, diğeri kapatsın."
+  ],
+  [
+   "Sık yapılan hatalar",
+   "LED ters takılırsa yanmaz: uzun bacak (anot) Arduino pinine giden tarafta olmalı. Butonun iki bacağı aynı sütuna takılırsa hep basılı gibi davranır; bacaklar ayrı sütunlarda (20 ve 22) olmalı."
   ]
  ],
  "title": "3. Butonla LED Kontrolü"

@@ -10,7 +10,7 @@
   "2 × DC motor (robotun sol ve sağ tekerleği)",
   "1 × ayarlanabilir güç kaynağı (6 V'a ayarlı; gerçekte 4 × AA pil kutusu)",
   "Robot şasisi, 2 tekerlek, bilyalı (sarhoş) tekerlek ve pil kutusu (devre dışı mekanik parça: devre görüntüsünde yoktur)",
-  "Jumper kablolar (26 adet)"
+  "Jumper kablolar (30 adet)"
  ],
  "wiring": [
   [
@@ -71,7 +71,7 @@
   "Motorlar (breadboard dışında, takılı değil): sol motor için e13 → motor A, e14 → motor B (OUT1, OUT2); sağ motor için e15 → motor A, e16 → motor B (OUT3, OUT4).",
   "Sol IR sensörü a18 (VCC), a19 (GND), a20 (OUT) deliklerine tak. e18 → artı rayı, e19 → eksi rayı, D2 → e20.",
   "Sağ IR sensörü a23 (VCC), a24 (GND), a25 (OUT) deliklerine tak. e23 → artı rayı, e24 → eksi rayı, D3 → e25.",
-  "HC-SR04'ü a26 (VCC), a27 (TRIG), a28 (ECHO), a29 (GND) deliklerine tak. e26 → artı rayı, e29 → eksi rayı, D4 → e27, D11 → e28.",
+  "HC-SR04 breadboard dışında durur (takılı değil); dört pinini dişi-erkek kabloyla a26 (VCC), a27 (TRIG), a28 (ECHO), a29 (GND) deliklerine bağla. e26 → artı rayı, e29 → eksi rayı, D4 → e27, D11 → e28.",
   "Gerçek robotta IR sensörleri ön köşelerde yere, HC-SR04'ü ortada öne baktır.",
   "Kodu yükle (simülatörde çalıştır): 5 saniye bekledikten sonra robot döner. HC-SR04 kaydırıcısını 25 cm'ye getir: saldırır. Sol ya da sağ IR sensörün \"engel\" düğmesini aç: robot geri çekilip döner."
  ],
@@ -104,6 +104,7 @@
  "free": [
   "psu1",
   "m1",
-  "m2"
+  "m2",
+  "us1"
  ]
 }

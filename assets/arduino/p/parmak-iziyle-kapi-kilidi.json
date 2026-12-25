@@ -4,7 +4,7 @@
   "Breadboard",
   "1 × AS608 parmak izi sensörü",
   "1 × servo motor (SG90)",
-  "Jumper kablolar (9 adet)"
+  "Jumper kablolar (12 adet)"
  ],
  "wiring": [
   [
@@ -34,7 +34,7 @@
   "Arduino 5V pinini alttaki artı (+) rayına, GND2 pinini alttaki eksi (−) rayına kablola.",
   "AS608'i a4 (VCC), a5 (TX), a6 (RX), a7 (GND) deliklerine tak. e4 → artı rayı, e7 → eksi rayı.",
   "AS608'in TX ucu Arduino'nun RX'ine, RX ucu TX'ine gider (çapraz): D2 → e5, D3 → e6. D0/D1 USB için ayrıldığından SoftwareSerial sensorSerial(2, 3) ile ikinci bir seri hat kuruldu.",
-  "Servoyu d12 (SIG), d13 (VCC), d14 (GND) deliklerine tak. Sinyal: b12 → D9. Güç: b13 → artı rayı, b14 → eksi rayı.",
+  "Servo gerçek boyda çizildiği için breadboard dışında durur (takılı değil); üç telli kablosunu erkek-erkek jumper ile d12 (SIG, turuncu), d13 (VCC, kırmızı), d14 (GND, kahverengi) deliklerine bağla. Sinyal: b12 → D9. Güç: b13 → artı rayı, b14 → eksi rayı.",
   "Kodu yükle (simülatörde çalıştır): AS608'i seç; \"parmak sensörde\" seçeneğini aç ve kimliği 1 ya da 2 yap (kayıtlı): servo kapıyı 90°'ye açar. Kimliği 9 yaparsan parmak tanımlı olmaz."
  ],
  "code": "// Parmak iziyle kapi kilidi: AS608 sensoru kayitli parmagi taniyinca servo kapiyi acar\n#include <SoftwareSerial.h>\n#include <Adafruit_Fingerprint.h>\n#include <Servo.h>\n\nSoftwareSerial sensorSerial(2, 3);   // RX = D2 (AS608 TX), TX = D3 (AS608 RX)\nAdafruit_Fingerprint finger = Adafruit_Fingerprint(&sensorSerial);\nServo kapi;\n\nconst int SERVO_PIN = 9;\nconst int KAPALI_ACI = 0;\nconst int ACIK_ACI = 90;\n\n// Parmagi arar: kayitli kimligi, parmak yoksa -1, tanimsiz parmak icin -2 dondurur\nint parmakAra() {\n  uint8_t p = finger.getImage();            // sensorden goruntu al\n  if (p != FINGERPRINT_OK) {\n    return -1;                               // parmak yok\n  }\n  p = finger.image2Tz();                     // goruntuyu ozellik sablonuna cevir\n  if (p != FINGERPRINT_OK) {\n    return -1;\n  }\n  p = finger.fingerFastSearch();             // kayitli sablonlar arasinda ara\n  if (p == FINGERPRINT_NOTFOUND) {\n    return -2;\n  }\n  if (p != FINGERPRINT_OK) {\n    return -1;\n  }\n  return finger.fingerID;                    // eslesen kayit numarasi\n}\n\nvoid setup() {\n  Serial.begin(9600);\n  kapi.attach(SERVO_PIN);\n  kapi.write(KAPALI_ACI);\n  finger.begin(57600);                       // AS608 varsayilan hizi 57600\n  if (finger.verifyPassword()) {\n    Serial.println(\"Sensor bulundu\");\n  } else {\n    Serial.println(\"Sensor bulunamadi: kablolari kontrol et\");\n    while (true) {\n      delay(1);\n    }\n  }\n  finger.getTemplateCount();\n  Serial.print(\"Kayitli parmak sayisi: \");\n  Serial.println(finger.templateCount);\n}\n\nvoid loop() {\n  int sonuc = parmakAra();\n  if (sonuc >= 0) {\n    Serial.print(\"Parmak tanindi, kimlik=\");\n    Serial.println(sonuc);\n    Serial.println(\"Kapi acik\");\n    kapi.write(ACIK_ACI);\n    delay(3000);\n    kapi.write(KAPALI_ACI);\n    Serial.println(\"Kapi kapandi\");\n  } else if (sonuc == -2) {\n    Serial.println(\"Parmak tanimli degil: giris reddedildi\");\n    delay(1500);\n  }\n  delay(100);\n}\n",

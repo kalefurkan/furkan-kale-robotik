@@ -1,0 +1,56 @@
+{
+ "sketch": "bas_led_yakma",
+ "d": "Arduino'nun \"Merhaba Dünya\"sı: D13 pinine bağlı LED her saniye yanar ve söner. pinMode, digitalWrite ve delay komutlarını tanıtır.",
+ "parts": [
+  "Arduino Uno ve USB kablosu",
+  "Breadboard",
+  "1 × LED (5 mm, kırmızı)",
+  "1 × 220 Ω direnç",
+  "Jumper kablolar (2 adet)"
+ ],
+ "wiring": [
+  [
+   "D13",
+   "a10 → LED anot (uzun bacak, c10)"
+  ],
+  [
+   "LED katot (kısa bacak, c11)",
+   "220 Ω direnç (d11–d15)"
+  ],
+  [
+   "GND (GND1)",
+   "e15 (direncin diğer ucu)"
+  ]
+ ],
+ "steps": [
+  "Devreyi enerjisiz kur: USB kablosu takılı olmasın.",
+  "LED'i c10 (anot, uzun bacak) ve c11 (katot, kısa bacak) deliklerine tak.",
+  "220 Ω direnci d11 ve d15 deliklerine tak; bir ucu LED'in katot sütununa gelir.",
+  "Arduino D13 pinini a10'a kablola.",
+  "e15'i Arduino'nun üst sıradaki GND pinine (GND1) kablola.",
+  "Kodu yükle (Arduino IDE'de Dosya → Örnekler → 01.Basics → Blink ile aynıdır).",
+  "LED bir saniye yanıp bir saniye söner; kartın üzerindeki L ışığı da aynı anda yanar. delay değerlerini değiştirip hızı dene."
+ ],
+ "notes": [
+  [
+   "Komutlar",
+   "pinMode(LED, OUTPUT) pini çıkış yapar. digitalWrite(LED, HIGH) pine 5 V verir (LED yanar), LOW 0 V verir (söner). delay(1000) kodu 1000 milisaniye bekletir."
+  ],
+  [
+   "Neden D13?",
+   "Uno kartında D13 pini, kart üzerindeki küçük \"L\" LED'ine de bağlıdır. Dış LED bağlamasan bile o LED yanıp söner."
+  ],
+  [
+   "LED yönü",
+   "LED yalnızca bir yönde akım geçirir: uzun bacak (anot) artı, kısa bacak (katot) eksi tarafa gider. Ters takarsan yanmaz, zarar da görmez."
+  ],
+  [
+   "Dene",
+   "Üç kısa, üç uzun, üç kısa yanıp sönerek SOS sinyali ver."
+  ],
+  [
+   "Sık yapılan hatalar",
+   "LED ters takılırsa yanmaz: uzun bacak (anot) Arduino pinine giden tarafta olmalı. Direnç ile LED aynı sütunda değilse devre tamamlanmaz; direncin bir ucu mutlaka c11 ile aynı sütunda (11) olmalı."
+  ]
+ ]
+}

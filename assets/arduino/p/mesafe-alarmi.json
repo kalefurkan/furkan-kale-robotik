@@ -6,7 +6,7 @@
   "1 × aktif buzzer",
   "1 × LED (kırmızı)",
   "1 × 220 Ω direnç (LED için)",
-  "Jumper kablolar (8 adet)"
+  "Jumper kablolar (12 adet)"
  ],
  "wiring": [
   [
@@ -45,7 +45,7 @@
  "img": "assets/devre/mesafe-alarmi.png",
  "steps": [
   "Devreyi enerjisiz kur: USB kablosu takılı olmasın.",
-  "HC-SR04'ü c2 (VCC), c3 (TRIG), c4 (ECHO), c5 (GND) deliklerine tak; gövdesi aşağı doğru uzanır, bu yüzden kabloları a satırına bağla.",
+  "HC-SR04 breadboard dışında durur (takılı değil); dört pinini dişi-erkek kabloyla c2 (VCC), c3 (TRIG), c4 (ECHO), c5 (GND) deliklerine bağla.",
   "Kablolar: 5V → a2, D7 → a3 (TRIG), D6 → a4 (ECHO), GND2 → a5.",
   "Aktif buzzer'ı a10 (+) ve a11 (−) deliklerine tak. D8 → e10, GND3 → e11.",
   "LED'i c16 (anot) ve c17 (katot) deliklerine tak. 220 Ω direnci d17 ile d21 arasına tak. D9 → e16, GND1 → e21.",

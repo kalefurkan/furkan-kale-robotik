@@ -9,7 +9,7 @@
   "1 × servo motor (SG90)",
   "1 × güneş paneli (6 V, 200 mA)",
   "Panel ve LDR'leri taşıyan döner tabla (devre dışı mekanik parça: devre görüntüsünde yoktur)",
-  "Jumper kablolar (15 adet)"
+  "Jumper kablolar (18 adet)"
  ],
  "wiring": [
   [
@@ -42,7 +42,7 @@
   "Arduino 5V pinini alttaki artı (+) rayına, GND2 pinini alttaki eksi (−) rayına kablola.",
   "Sol LDR'yi c4 ve c5 deliklerine tak. 10 kΩ direnci d5 ile d9 arasına tak. e4 → artı rayı, A0 → e5, e9 → eksi rayı.",
   "Sağ LDR'yi c12 ve c13 deliklerine tak. 10 kΩ direnci d13 ile d17 arasına tak. e12 → artı rayı, A1 → e13, e17 → eksi rayı.",
-  "Servoyu a20 (SIG), a21 (VCC), a22 (GND) deliklerine tak. D9 → e20, e21 → artı rayı, e22 → eksi rayı.",
+  "Servo gerçek boyda çizildiği için breadboard dışında durur (takılı değil); üç telli kablosunu erkek-erkek jumper ile a20 (SIG, turuncu), a21 (VCC, kırmızı), a22 (GND, kahverengi) deliklerine bağla. D9 → e20, e21 → artı rayı, e22 → eksi rayı.",
   "Panel bölücüsü: 10 kΩ direnci d25 ile d29 arasına, ikinci 10 kΩ direnci dikey olarak e25 ile h25 arasına tak. A2 → a25 (orta nokta), j25 → eksi rayı.",
   "Güneş paneli (breadboard dışında, takılı değil): + ucunu e29'a, − ucunu eksi rayına kablola. Panel 6 V'a kadar verir; doğrudan analog pine bağlama, bölücü gerilimi yarıya indirir.",
   "Gerçek sistemde iki LDR'yi panelin sağ ve sol kenarına, aralarına ışığı ayıran bir bölme koyarak monte et.",
@@ -75,6 +75,7 @@
   ]
  ],
  "free": [
-  "sp1"
+  "sp1",
+  "sv1"
  ]
 }

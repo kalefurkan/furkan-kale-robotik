@@ -7,7 +7,7 @@
   "1 × servo motor (SG90, kalem kaldırıcı)",
   "1 × ayarlanabilir güç kaynağı (12 V'a ayarlı; gerçekte 12 V adaptör, en az 2 A)",
   "Plotter şasisi: 2 doğrusal eksen (kayış ya da vidalı mil), kalem tutucu ve kâğıt zemini (devre dışı mekanik parça: devre görüntüsünde yoktur)",
-  "Jumper kablolar (27 adet)"
+  "Jumper kablolar (30 adet)"
  ],
  "wiring": [
   [
@@ -48,7 +48,7 @@
   "X ekseni kabloları: D2 → a10 (STEP), D3 → a11 (DIR), f10 → artı rayı (VDD, 5V), f4 → üstteki artı rayı (VMOT, 12 V), f5 → eksi rayı (GND). EN, MS1, MS2, MS3 boş kalır (sürücü etkin, tam adım).",
   "X motoru (breadboard dışında, takılı değil): bobin A'nın uçlarını g8 (1A) ve g9 (1B), bobin B'nin uçlarını g7 (2A) ve g6 (2B) deliklerine kablola.",
   "Y ekseni için aynısını j14–j21 sütunlarında yap: a18 → a19 (RST–SLP), D4 → a20 (STEP), D5 → a21 (DIR), f20 → artı rayı (VDD), f14 → üstteki artı rayı (VMOT), f15 → eksi rayı (GND); motor bobinleri g18, g19 (A) ve g17, g16 (B).",
-  "Servoyu a24 (SIG), a25 (VCC), a26 (GND) deliklerine tak. D9 → e24, e25 → artı rayı, e26 → eksi rayı.",
+  "Servo gerçek boyda çizildiği için breadboard dışında durur (takılı değil); üç telli kablosunu erkek-erkek jumper ile a24 (SIG, turuncu), a25 (VCC, kırmızı), a26 (GND, kahverengi) deliklerine bağla. D9 → e24, e25 → artı rayı, e26 → eksi rayı.",
   "Gerçek makinede her A4988'in VMOT ve GND uçları arasına en az 100 µF'lık bir kapasitör tak (simülatörde kapasitör yoktur), Vref'i motorun akımına göre ayarla ve sürücüye soğutucu yapıştır.",
   "Kodu yükle (simülatörde çalıştır): \"Plotter hazir\" yazıldıktan sonra kalem iner, sırayla \"Nokta 1\" … \"Nokta 5\" yazılır ve çizim biter. Motor konumları sürücü ve motor üzerinde görünür."
  ],

@@ -2,32 +2,33 @@
  "parts": [
   "Arduino Uno ve USB kablosu",
   "Breadboard",
-  "1 × LED (5 mm)",
+  "1 × LED (5 mm, kırmızı)",
   "1 × 220 Ω direnç",
-  "2 × jumper kablo"
+  "Jumper kablolar (2 adet)"
  ],
  "wiring": [
   [
    "D13",
-   "LED anot (uzun bacak)"
+   "a10 → LED anot (uzun bacak, c10)"
   ],
   [
-   "LED katot (kısa bacak)",
-   "220 Ω direncin bir ucu"
+   "LED katot (kısa bacak, c11)",
+   "220 Ω direnç (d11–d15)"
   ],
   [
-   "Direncin diğer ucu",
-   "GND"
+   "GND (GND1)",
+   "e15 (direncin diğer ucu)"
   ]
  ],
  "img": "assets/devre/led-yakma.png",
  "steps": [
-  "USB kablosunu çıkar; devreyi her zaman enerjisiz kur.",
-  "LED'i breadboard'a tak: uzun bacağı (anot) bir sütuna, kısa bacağı (katot) yanındaki sütuna.",
-  "LED'in anot sütununa D13 pininden gelen bir kablo bağla.",
-  "LED'in katot sütunundan başlayarak 220 Ω direnci tak; direncin diğer ucunu bir kabloyla GND'ye ver.",
+  "Devreyi enerjisiz kur: USB kablosu takılı olmasın.",
+  "LED'i c10 (anot, uzun bacak) ve c11 (katot, kısa bacak) deliklerine tak.",
+  "220 Ω direnci d11 ve d15 deliklerine tak; bir ucu LED'in katot sütununa gelir.",
+  "Arduino D13 pinini a10'a kablola.",
+  "e15'i Arduino'nun üst sıradaki GND pinine (GND1) kablola.",
   "Kodu yükle (Arduino IDE'de Dosya → Örnekler → 01.Basics → Blink ile aynıdır).",
-  "LED bir saniye yanıp bir saniye söner. delay değerlerini değiştirip hızı dene."
+  "LED bir saniye yanıp bir saniye söner; kartın üzerindeki L ışığı da aynı anda yanar. delay değerlerini değiştirip hızı dene."
  ],
  "code": "// LED yakma: D13'teki LED her saniye yanar ve söner\nconst int LED = 13;\n\nvoid setup() {\n  pinMode(LED, OUTPUT);\n}\n\nvoid loop() {\n  digitalWrite(LED, HIGH);   // LED yansın\n  delay(1000);               // 1 saniye bekle\n  digitalWrite(LED, LOW);    // LED sönsün\n  delay(1000);\n}\n",
  "notes": [
@@ -46,6 +47,10 @@
   [
    "Dene",
    "Üç kısa, üç uzun, üç kısa yanıp sönerek SOS sinyali ver."
+  ],
+  [
+   "Sık yapılan hatalar",
+   "LED ters takılırsa yanmaz: uzun bacak (anot) Arduino pinine giden tarafta olmalı. Direnç ile LED aynı sütunda değilse devre tamamlanmaz; direncin bir ucu mutlaka c11 ile aynı sütunda (11) olmalı."
   ]
  ],
  "title": "1. LED Yakıp Söndürme"

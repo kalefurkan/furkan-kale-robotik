@@ -4,42 +4,43 @@
   "Breadboard",
   "1 × LDR (foto direnç)",
   "1 × 10 kΩ direnç",
-  "1 × LED",
+  "1 × LED (kırmızı)",
   "1 × 220 Ω direnç",
-  "Jumper kablolar"
+  "Jumper kablolar (6 adet)"
  ],
  "wiring": [
   [
    "5V",
-   "LDR'nin bir ucu"
+   "a20 → LDR'nin bir ucu (c20)"
   ],
   [
-   "LDR'nin diğer ucu",
-   "A0 ve 10 kΩ direncin bir ucu (aynı sütun)"
+   "A0",
+   "e21 → LDR ile 10 kΩ direncin birleştiği sütun"
   ],
   [
-   "10 kΩ direncin diğer ucu",
-   "GND"
+   "10 kΩ direncin diğer ucu (d25)",
+   "e25 → eksi rayı"
   ],
   [
    "D9",
-   "LED anot (uzun bacak)"
+   "a10 → LED anot (c10)"
   ],
   [
-   "LED katot (kısa bacak)",
-   "220 Ω direncin bir ucu"
+   "LED katot (c11)",
+   "220 Ω direnç (d11–d15), e15 → eksi rayı"
   ],
   [
-   "Direncin diğer ucu",
-   "GND"
+   "GND (GND2)",
+   "Alttaki eksi (−) rayı"
   ]
  ],
  "img": "assets/devre/akilli-lamba.png",
  "steps": [
-  "Devreyi enerjisiz kur. LDR ile 10 kΩ direnci breadboard'da aynı sütunda uç uça birleştir; bu bir gerilim bölücüdür.",
-  "LDR'nin serbest ucunu 5V'a, 10 kΩ direncin serbest ucunu GND'ye bağla.",
-  "İki parçanın birleştiği sütundan A0'a bir kablo çek.",
-  "LED devresini kur: D9 → LED anot, LED katot → 220 Ω direnç → GND.",
+  "Devreyi enerjisiz kur: USB kablosu takılı olmasın.",
+  "Arduino GND2 pinini alttaki eksi (−) rayına kablola.",
+  "LDR'yi c20–c21, 10 kΩ direnci d21–d25 deliklerine tak; ikisi 21. sütunda birleşir (gerilim bölücü).",
+  "5V → a20, A0 → e21, e25 → eksi rayı.",
+  "LED'i c10 (anot) ve c11 (katot), 220 Ω direnci d11 ve d15 deliklerine tak. D9 → a10, e15 → eksi rayı.",
   "Kodu yükle ve Arduino IDE'de Seri Çizici'yi aç (9600 baud).",
   "LDR'nin önünü elinle kapat ve aç. Okunan değerin nasıl değiştiğini izle.",
   "Karanlıkta okuduğun değerle aydınlıkta okuduğun değerin arasında bir sayı seç ve koddaki ESIK'e yaz."
@@ -61,6 +62,10 @@
   [
    "Eşikte titriyorsa",
    "Işık eşiğe çok yakınsa LED hızla yanıp sönebilir. İki farklı eşik kullan: biri yakmak, diğeri söndürmek için (histerezis)."
+  ],
+  [
+   "Sık yapılan hatalar",
+   "LDR ile direncin yeri değişirse karanlıkta değer artar ve lamba aydınlıkta yanar; ya parçaların yerini düzelt ya da koddaki karşılaştırmayı ters çevir. LED ters takılırsa yanmaz: uzun bacak (anot) Arduino pinine giden tarafta olmalı."
   ]
  ],
  "title": "7. Gece Lambası"
