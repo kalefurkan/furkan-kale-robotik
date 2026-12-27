@@ -178,6 +178,10 @@ dialog#detail::backdrop{background:rgba(5,20,13,.6)}
 .dlg dl.notes dd{margin:2px 0 0;color:var(--muted)}
 .post-foot{margin-top:auto;display:flex;justify-content:space-between;align-items:center;gap:8px;padding-top:8px;border-top:1px dashed var(--line);font-size:12px}
 .level{display:inline-flex;align-items:center;gap:6px;font:500 12px/1 var(--f-mono)}
+.mh-go{align-self:flex-start;font:600 12px/1.2 var(--f-body);color:var(--mask);text-decoration:none;border-bottom:1px solid transparent}
+.mh-go:hover,.mh-go:focus-visible{border-bottom-color:var(--mask)}
+.dlg .mh-cta{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+.dlg .mh-cta p{margin:0;color:var(--muted);max-width:52ch}
 .level i{display:inline-flex;gap:2px}
 .level i b{width:6px;height:10px;border-radius:1px;background:var(--line)}
 .level i b.on{background:var(--gold)}
@@ -686,6 +690,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   ];
   /* Arduino projeleri: indeks (assets/arduino/index.json) açılışta, ayrıntı (p/<id>.json) karta tıklanınca yüklenir */
   const ARD = { levels: [], byId: {}, list: [] };
+  const MH_REG = 'https://makershub.furkankale.com/login/desktop#kayit'; /* MakersHub kayıt ekranı */
+  const mhLink = cls => `<a class="${cls}" href="${MH_REG}" target="_blank" rel="noopener">MakersHub'da ücretsiz kayıt ol ↗</a>`;
   const PI = new Set();
   const DETAILS = {};
   const hasDetail = id => !!ARD.byId[id] || PI.has(id);
@@ -717,7 +723,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
         <div class="post-foot">
           <span class="level">${p.lvn ? `<i>${[1, 2, 3, 4, 5].map(i => `<b class="${i <= p.lvn ? 'on' : ''}"></b>`).join('')}</i>Seviye ${p.lvn}` : (p.lv ? `<i>${[1, 2, 3].map(i => `<b class="${i <= p.lv ? 'on' : ''}"></b>`).join('')}</i>${LV[p.lv]}` : '')}</span>
           <span class="fmt">${p.f}${hasDetail(p.id) ? ' · aç →' : (p.href ? ' · PyLearn ↗' : '')}</span>
-        </div>
+        </div>${p.tag === 'Arduino' ? mhLink('mh-go') : ''}
       </article>`).join('') : `<div class="empty">"${q.replace(/[<>&"]/g, '')}" için içerik bulunamadı. Başka bir kelime dene ya da filtreyi "Tümü" yap.</div>`;
     renderLvl();
     const more = document.getElementById('more');
@@ -737,10 +743,11 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
         <table class="wire"><tbody>${d.wiring.map(w => `<tr><td>${escH(w[0])}</td><td>${escH(w[1])}</td></tr>`).join('')}</tbody></table></section>
       <section><h4>Adım adım</h4><ol class="steps">${d.steps.map(x => `<li><span>${escH(x)}</span></li>`).join('')}</ol></section>
       <section><h4>Kod</h4><div class="codewrap"><button type="button" class="copy" data-copy>Kopyala</button><pre class="code"><code>${escH(d.code)}</code></pre></div></section>
-      <section><h4>Nasıl çalışıyor?</h4><dl class="notes">${d.notes.map(n => `<div><dt>${escH(n[0])}</dt><dd>${escH(n[1])}</dd></div>`).join('')}</dl></section>`;
+      <section><h4>Nasıl çalışıyor?</h4><dl class="notes">${d.notes.map(n => `<div><dt>${escH(n[0])}</dt><dd>${escH(n[1])}</dd></div>`).join('')}</dl></section>${PI.has(id) ? '' : `
+      <section class="mh-cta"><p>Bu devreyi kendin kur ve kodunu tarayıcıda çalıştır: MakersHub Studio'da ücretsiz hesap aç.</p>${mhLink('btn btn-primary')}</section>`}`;
     dlg.showModal(); dlg.scrollTo(0, 0);
   }
-  posts.addEventListener('click', e => { const a = e.target.closest('.has-detail'); if (a) openDetail(a.dataset.id); const l = e.target.closest('[data-href]'); if (l) window.open(l.dataset.href, '_blank', 'noopener'); });
+  posts.addEventListener('click', e => { if (e.target.closest('a')) return; const a = e.target.closest('.has-detail'); if (a) openDetail(a.dataset.id); const l = e.target.closest('[data-href]'); if (l) window.open(l.dataset.href, '_blank', 'noopener'); });
   posts.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.classList.contains('has-detail')) { e.preventDefault(); openDetail(e.target.dataset.id); } else if ((e.key === 'Enter' || e.key === ' ') && e.target.dataset && e.target.dataset.href) { e.preventDefault(); window.open(e.target.dataset.href, '_blank', 'noopener'); } });
   dlg.addEventListener('click', e => {
     if (e.target === dlg || e.target.closest('[data-close]')) { dlg.close(); return; }
