@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><defs>
+<linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#21433f"/><stop offset=".55" stop-color="#0e2022"/><stop offset="1" stop-color="#050b0c"/></linearGradient>
+<radialGradient id="halo" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffcf7a" stop-opacity=".5"/><stop offset="1" stop-color="#ffcf7a" stop-opacity="0"/></radialGradient>
+<linearGradient id="brass" x1=".1" y1="0" x2=".8" y2="1"><stop offset="0" stop-color="#ffe6ac"/><stop offset=".38" stop-color="#cf9a4a"/><stop offset="1" stop-color="#6b421a"/></linearGradient>
+<radialGradient id="eye" cx=".5" cy=".55" r=".6"><stop offset="0" stop-color="#fffbe6"/><stop offset=".6" stop-color="#ffdf8c"/><stop offset="1" stop-color="#e89b34"/></radialGradient>
+<clipPath id="r"><rect width="512" height="512" rx="112"/></clipPath></defs><g clip-path="url(#r)"><rect width="512" height="512" fill="url(#bg)"/><circle cx="256" cy="256" r="290" fill="url(#halo)" opacity=".55"/>
+<g transform="translate(256 262) scale(1.1) translate(-256 -256)"><path d="M256 40c60 44 164 22 160 148-4 128-62 212-160 288C158 400 100 316 96 188 92 62 196 84 256 40z" fill="#0b0604"/>
+<path d="M256 56c58 40 150 24 146 134-4 118-58 196-146 266-88-70-142-148-146-266C106 80 198 96 256 56z" fill="url(#brass)"/>
+<path d="M256 88c50 30 122 20 118 104-4 96-46 164-118 224-72-60-114-128-118-224-4-84 68-74 118-104z" fill="none" stroke="#5a3614" stroke-width="7"/>
+<path d="M256 92c50 30 120 21 115 101" fill="none" stroke="#fff0c4" stroke-width="4" opacity=".55"/>
+<path d="M256 118a92 92 0 0 1 48 170.500L334 396H178l30-107.500A92 92 0 0 1 256 118z" fill="#3a220e"/>
+<path d="M256 126a84 84 0 0 1 44 155.500L322 388H190l22-106.500A84 84 0 0 1 256 126z" fill="#050303"/>
+<g transform="translate(218 206) scale(0.64 0.64)"><path d="M-52-26L46 14C40 40 14 50-10 46-36 42-50 14-52-26z" fill="url(#eye)" stroke="#120905" stroke-width="5" stroke-linejoin="round"/><path d="M8 4C15 16 15 30 8 41 1 30 1 16 8 4z" fill="#120905" stroke="#120905" stroke-width="2"/></g><g transform="translate(294 206) scale(-0.64 0.64)"><path d="M-52-26L46 14C40 40 14 50-10 46-36 42-50 14-52-26z" fill="url(#eye)" stroke="#120905" stroke-width="5" stroke-linejoin="round"/><path d="M8 4C15 16 15 30 8 41 1 30 1 16 8 4z" fill="#120905" stroke="#120905" stroke-width="2"/></g>
+<g fill="#7a4d20"><circle cx="256" cy="84" r="8"/><circle cx="146" cy="172" r="8"/><circle cx="366" cy="172" r="8"/></g></g></g></svg>
